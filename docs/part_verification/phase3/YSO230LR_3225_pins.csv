@@ -1,0 +1,7 @@
+pin,name,type,active_low,strap,description,source
+1,OE,input,N (high = output enabled),-,"Output enable. VIH 70 % VDD min, VIL 30 % VDD max; OE = GND disables (10 uA max). Internal pull-up not stated: tie to VDD.",YXC YSO230LR datasheet (scan; no doc no./rev/date) p.2 'Pin Dimension' table + 'Figure 1. Pin Assignments' (top view); p.1 'Specifications'
+2,NC,no connect,-,-,No connection; left open in the p.3/p.4 test circuits.,YXC YSO230LR datasheet (scan; no doc no./rev/date) p.2 'Pin Dimension' table + 'Figure 1. Pin Assignments' (top view); p.1 'Specifications'
+3,GND,ground,-,-,Ground.,YXC YSO230LR datasheet (scan; no doc no./rev/date) p.2 'Pin Dimension' table + 'Figure 1. Pin Assignments' (top view); p.1 'Specifications'
+4,OUT+,output,-,-,"Differential output, true. LVDS for both MPNs per docs/parts.csv; LVDS load 100 ohm between OUT+ and OUT- (p.1 'Output Load Condition', p.3 LVDS test circuit).",YXC YSO230LR datasheet (scan; no doc no./rev/date) p.2 'Pin Dimension' table + 'Figure 1. Pin Assignments' (top view); p.1 'Specifications'
+5,OUT-,output,-,-,"Differential output, complement.",YXC YSO230LR datasheet (scan; no doc no./rev/date) p.2 'Pin Dimension' table + 'Figure 1. Pin Assignments' (top view); p.1 'Specifications'
+6,VDD,power,-,-,Supply: LVDS 1.8 V or 2.5 V to 3.3 V (p.1); 40 mA max for LVDS 3225. 0.01 uF to 0.1 uF bypass to GND as close as possible (p.2 notes).,YXC YSO230LR datasheet (scan; no doc no./rev/date) p.2 'Pin Dimension' table + 'Figure 1. Pin Assignments' (top view); p.1 'Specifications'

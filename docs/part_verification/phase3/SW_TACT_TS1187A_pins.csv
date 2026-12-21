@@ -1,0 +1,5 @@
+pin,name,type,active_low,strap,description,source
+A,A,passive (switch contact 1),-,-,Top-left terminal. Shorted internally to B. Pressing the key connects A/B to C/D.,"XKB TS-1187A-X-X-X drawing REV A0 p.1 (top view terminals A-D, circuit diagram, P.C.B LAYOUT TOP VIEW)"
+B,B,passive (switch contact 1),-,-,Top-right terminal. Shorted internally to A.,"XKB TS-1187A-X-X-X drawing REV A0 p.1 (top view terminals A-D, circuit diagram, P.C.B LAYOUT TOP VIEW)"
+C,C,passive (switch contact 2),-,-,Bottom-left terminal. Shorted internally to D.,"XKB TS-1187A-X-X-X drawing REV A0 p.1 (top view terminals A-D, circuit diagram, P.C.B LAYOUT TOP VIEW)"
+D,D,passive (switch contact 2),-,-,Bottom-right terminal. Shorted internally to C.,"XKB TS-1187A-X-X-X drawing REV A0 p.1 (top view terminals A-D, circuit diagram, P.C.B LAYOUT TOP VIEW)"

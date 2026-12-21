@@ -1,0 +1,9 @@
+pin,name,type,active_low,strap,description,source
+1,/CS,input,yes,,Chip Select Input,"W25Q128JV Rev J, §3.3 pin description table and Figure 1a, PDF p.6 (printed p.5)"
+2,DO (IO1),bidirectional,no,,Data Output (Data Input Output 1); IO0 and IO1 are used for Standard and Dual SPI instructions,"W25Q128JV Rev J, §3.3 pin description table and Figure 1a, PDF p.6 (printed p.5)"
+3,/WP (IO2),bidirectional,yes,,"Write Protect Input (Data Input Output 2); IO0-IO3 used for Quad SPI. QE is factory fixed to 1 on the IQ part, so this pin is IO2 and the /WP function is off (§7.1.4, PDF p.17)","W25Q128JV Rev J, §3.3 pin description table and Figure 1a, PDF p.6 (printed p.5)"
+4,GND,ground,no,,Ground,"W25Q128JV Rev J, §3.3 pin description table and Figure 1a, PDF p.6 (printed p.5)"
+5,DI (IO0),bidirectional,no,,Data Input (Data Input Output 0),"W25Q128JV Rev J, §3.3 pin description table and Figure 1a, PDF p.6 (printed p.5)"
+6,CLK,input,no,,Serial Clock Input,"W25Q128JV Rev J, §3.3 pin description table and Figure 1a, PDF p.6 (printed p.5)"
+7,/HOLD or /RESET (IO3),bidirectional,yes,,"Hold or Reset Input (Data Input Output 3); /HOLD (or /RESET) function is only available for Standard/Dual SPI. QE = 1 on the IQ part, so this pin is IO3 (§4.4 PDF p.10, §7.1.4 PDF p.17). §4.6 says the dedicated hardware /RESET pin exists only on SOIC-16 and TFBGA","W25Q128JV Rev J, §3.3 pin description table and Figure 1a, PDF p.6 (printed p.5)"
+8,VCC,power,no,,Power Supply,"W25Q128JV Rev J, §3.3 pin description table and Figure 1a, PDF p.6 (printed p.5)"

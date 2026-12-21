@@ -1,0 +1,5 @@
+pin,name,type,active_low,strap,description,source
+1,X'tal,passive,-,-,"Crystal terminal; the resonator is between pins 1 and 3 (diagonal). 12 MHz, CL 20 pF (p.3).","Hosonic SMD Crystal Unit Specifications E3SB12E00004KE, Version 10C0, issued 2015/9/6, p.4 'Pin / Connection' table and 'Top View'"
+2,GND,ground,-,-,Ground.,"Hosonic SMD Crystal Unit Specifications E3SB12E00004KE, Version 10C0, issued 2015/9/6, p.4 'Pin / Connection' table and 'Top View'"
+3,X'tal,passive,-,-,Crystal terminal (other end of the resonator).,"Hosonic SMD Crystal Unit Specifications E3SB12E00004KE, Version 10C0, issued 2015/9/6, p.4 'Pin / Connection' table and 'Top View'"
+4,GND,ground,-,-,Ground.,"Hosonic SMD Crystal Unit Specifications E3SB12E00004KE, Version 10C0, issued 2015/9/6, p.4 'Pin / Connection' table and 'Top View'"

@@ -1,0 +1,12 @@
+pin,name,type,active_low,strap,description,source
+1,REFIN,input,no,no,Reference input,"SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3"
+2,VLDOIN,power,no,no,Supply voltage for the LDO,"SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3"
+3,VO,output,no,no,Power output of the LDO (VTT),"SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3"
+4,PGND,ground,no,no,"Power ground for the LDO. The footnote calls it the thermal pad connection (Figure 7-12, Section 7.5.3)","SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3"
+5,VOSNS,input,no,no,"Voltage sense input for the LDO, connect to the positive terminal of the output capacitor or the load","SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3"
+6,REFOUT,output,no,no,"Reference output. Connect to GND through 0.1 uF, keep total REFOUT capacitance below 0.47 uF, must not be left open","SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3"
+7,EN,input,no,no,"Enable. For DDR VTT connect to SLP_S3, otherwise use as the on and off control","SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3"
+8,GND,ground,no,no,Signal ground,"SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3"
+9,PGOOD,open-drain,no,no,Open drain power good indicator,"SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3"
+10,VIN,power,no,no,"2.5 V or 3.3 V supply, needs a 1 uF to 4.7 uF ceramic decoupling capacitor","SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3"
+11,Thermal Pad,ground,no,no,"Thermal pad. Not listed in Table 4-1. Connect GND and PGND to it directly and place ground vias on it (Section 7.5.1, p.26). Number 11 comes from the DRC0010J drawing","SLUS812E Rev E (Sep 2025) Table 4-1 and Figure 4-1, PDF p.3, pad number from DRC0010J PDF p.37 to p.39, Section 7.5.1 PDF p.26"

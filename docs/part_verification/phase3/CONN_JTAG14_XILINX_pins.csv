@@ -1,0 +1,15 @@
+pin,name,type,active_low,strap,description,source
+1,---,no connect,-,-,"DS593 Figure 14 shows pin 1 as '---' with no signal, and Figure 15 note 2 does not list it as GND. Molex CKT #1.",Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+2,VREF,power (reference to cable),-,-,"Target reference voltage. It powers the cable's output buffers (DS593 p.15) and sets the status LED (p.10-11, green above 1.5 V). Tie to the JTAG I/O supply (bank 0 VCCO, 3.3 V here).",Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+3,GND,ground,-,-,Digital ground (DS593 Figure 15 note 2).,Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+4,TMS,passive (TMS from cable to FPGA),-,-,"JTAG TMS (PROG in slave serial, SS in SPI).",Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+5,GND,ground,-,-,Digital ground.,Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+6,TCK,passive (TCK from cable to FPGA),-,-,"JTAG TCK (CCLK in slave serial, SCK in SPI).",Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+7,GND,ground,-,-,Digital ground.,Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+8,TDO,passive (TDO from FPGA to cable),-,-,"JTAG TDO from the target (DONE in slave serial, MISO in SPI).",Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+9,GND,ground,-,-,Digital ground.,Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+10,TDI,passive (TDI from cable to FPGA),-,-,"JTAG TDI (DIN in slave serial, MOSI in SPI).",Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+11,GND,ground,-,-,Digital ground.,Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+12,NC,no connect,-,-,NC in all three modes (DS593 Figure 14).,Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+13,PGND,open-drain (from cable),Y (driven low while a tool uses the cable),-,"Pseudo ground: open-drain from the cable, low while a tool uses the cable and high-Z when idle (DS593 p.16). Optional; can be left open.",Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15
+14,HALT/INIT/WP,passive (mode dependent),-,-,"HALT in JTAG mode, INIT in slave serial, WP in SPI (DS593 Figure 14). Not needed for 7-series JTAG; leave unconnected unless used.",Molex SD-87831-0001 rev A14 sheet 9 (CKT #1/#2 positions); AMD DS593 v1.5.1 p.15 Figure 14 and p.16 Figure 15

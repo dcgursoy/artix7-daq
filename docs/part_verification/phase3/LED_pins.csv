@@ -1,0 +1,3 @@
+pin,name,type,active_low,strap,description,source
+1,K,passive,-,-,"Cathode; Wurth marks pin 1 '-' (polarity mark corner on top, triangle on the bottom pointing to terminal 1). Pad 1 at -x.","Wurth Elektronik WL-SMCW 150060GS75000 datasheet Rev. 002.009 (2019-02-26) p.1 schematic and dimensions, as recorded in the verified GaN_Joint_Drive F_chip_passives.json LED0603_WE entry (not re-read here)"
+2,A,passive,-,-,Anode; Wurth marks pin 2 '+'. Pad 2 at +x.,"Wurth Elektronik WL-SMCW 150060GS75000 datasheet Rev. 002.009 (2019-02-26) p.1 schematic and dimensions, as recorded in the verified GaN_Joint_Drive F_chip_passives.json LED0603_WE entry (not re-read here)"

@@ -1,0 +1,1583 @@
+[
+ {
+  "footprint": "TI_RGT0016C_VQFN16",
+  "parts": [
+   "TPS62130ARGTR"
+  ],
+  "refs": [
+   "U101",
+   "U102",
+   "U103",
+   "U104"
+  ],
+  "symbol": "TPS62130_RGT",
+  "source": {
+   "doc": "TI 'TPS6213x 3-V to 17-V, 3-A Step-Down Converter In 3-mm x 3-mm QFN Package' datasheet (TPS62130, TPS62130A, TPS62131, TPS62132, TPS62133), SLVSAG7F",
+   "rev": "Rev. F, November 2011, revised November 2021; package drawing RGT0016C 4222419/E 07/2025 (the PDF carries the newer drawing)",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62130.pdf",
+   "land_pattern_page": "p.41 EXAMPLE BOARD LAYOUT RGT0016C, 'Land Pattern Example' (scale 20X); stencil p.42",
+   "outline_page": "p.40 PACKAGE OUTLINE RGT0016C VQFN 3x3; pinout p.3 Figure 6-1 (top view) and Table 6-1"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": -0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": -0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": 0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "9",
+    "x": 1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": 1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": 1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "12",
+    "x": 1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "13",
+    "x": 0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "14",
+    "x": 0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "15",
+    "x": -0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "16",
+    "x": -0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "17",
+    "x": 0,
+    "y": 0,
+    "w": 1.68,
+    "h": 1.68,
+    "shape": "roundrect",
+    "corner_pct": 6,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0,
+    "y": 0,
+    "w": 1.55,
+    "h": 1.55
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.07 max all around), SMD alternative (0.07 min) (p.41). Paste (p.42) for a 0.125 mm stencil. Signal apertures equal the pads (0.6 x 0.24 R0.05). Exposed pad 17 gets one 1.55 x 1.55 aperture, which TI states is 85 % printed coverage.",
+  "thermal_vias": "Optional (note 5, p.41). 5 vias of 0.2 mm diameter at (0, 0) and (+/-0.58, +/-0.58) inside pad 17. All five sit under the 1.55 mm paste aperture, so TI recommends filling, plugging or tenting them. Section 11.3 (p.29) says internal ground layers can connect to vias directly under the IC for better thermal performance.",
+  "body": {
+   "x": 3.1,
+   "y": 3.1,
+   "h_max": 1.0
+  },
+  "pin1": "Pad 1 (SW) at (-1.4, +0.75), top of the left column. Pins run counter clockwise with 1 to 4 down the left, 5 to 8 along the bottom from left to right, 9 to 12 up the right and 13 to 16 along the top from right to left. The package has a PIN 1 INDEX AREA at the top left of the top surface and an optional pin 1 chamfer on the exposed pad (p.40).",
+  "min_pad_gap_mm": 0.26,
+  "flags": [
+   "Table 6-1 (p.3) lists the exposed pad as 'Exposed Thermal Pad' with no pin number. The stencil page (p.42) calls it 'EXPOSED PAD 17', so the pad is named 17. Table 6-1 says it must connect to AGND (6), PGND (15, 16) and the ground plane.",
+   "Min pad gap 0.26 mm, both between adjacent pads (0.5 pitch with 0.24 pads) and from the inner pad ends to pad 17 (1.1 minus 0.84).",
+   "The land pattern is dimension for dimension the same as the GaN project's TI_RTE0016C_WQFN16 (0.6 x 0.24 pads on a 2.8 mm span, 1.68 mm pad 17, 1.55 mm paste, five optional vias). It stays a separate footprint because RGT is 1.0 mm max height against 0.8 mm for RTE.",
+   "Part variant check. TPS62130A drives PG low while EN is low, the plain TPS62130 leaves it high impedance (Device Comparison Table, p.3). This affects anything that reads PG, not the footprint."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "TI_DRC0010J_VSON10",
+  "parts": [
+   "TPS51200DRCR"
+  ],
+  "refs": [
+   "U402"
+  ],
+  "symbol": "TPS51200_DRC",
+  "source": {
+   "doc": "TI 'TPS51200 Sink and Source DDR Termination Regulator' datasheet, SLUS812E",
+   "rev": "Rev. E, February 2008, revised September 2025; package drawing DRC0010J 4218878/B 07/2018",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51200.pdf",
+   "land_pattern_page": "p.38 EXAMPLE BOARD LAYOUT DRC0010J, 'Land Pattern Example' (scale 20X); stencil p.39",
+   "outline_page": "p.37 PACKAGE OUTLINE DRC0010J VSON 3x3; pinout p.3 Figure 4-1 (top view) and Table 4-1"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.4,
+    "y": 1.0,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.4,
+    "y": 0.5,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -1.4,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -1.4,
+    "y": -0.5,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": -1.4,
+    "y": -1.0,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 1.4,
+    "y": -1.0,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 1.4,
+    "y": -0.5,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": 1.4,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "9",
+    "x": 1.4,
+    "y": 0.5,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": 1.4,
+    "y": 1.0,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": 0,
+    "y": 0,
+    "w": 1.65,
+    "h": 2.4,
+    "shape": "roundrect",
+    "corner_pct": 6,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": -0.25,
+    "y": 1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": -0.25,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": 0.25,
+    "y": 1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": 0.25,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.4,
+    "y": 1.0,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": 0.5,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": -0.5,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": -1.0,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": -1.0,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": -0.5,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": 0.5,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": 1.0,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 0,
+    "y": 0.63,
+    "w": 1.5,
+    "h": 1.06
+   },
+   {
+    "x": 0,
+    "y": -0.63,
+    "w": 1.5,
+    "h": 1.06
+   },
+   {
+    "x": -0.25,
+    "y": 1.53,
+    "w": 0.25,
+    "h": 0.34
+   },
+   {
+    "x": -0.25,
+    "y": -1.53,
+    "w": 0.25,
+    "h": 0.34
+   },
+   {
+    "x": 0.25,
+    "y": 1.53,
+    "w": 0.25,
+    "h": 0.34
+   },
+   {
+    "x": 0.25,
+    "y": -1.53,
+    "w": 0.25,
+    "h": 0.34
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.07 max all around), SMD alternative (0.07 min) (p.38). Paste (p.39) for a 0.125 mm stencil. Signal apertures equal the pads (0.6 x 0.24 R0.05). Pad 11 is printed through two 1.5 x 1.06 apertures centred at y = +/-0.63 (0.2 mm web on the centre line) plus four 0.25 x 0.34 apertures centred at (+/-0.25, +/-1.53) on the tabs, which TI states is 80 % coverage. Pad 11 is built from five copper rectangles here, so in Altium its paste must be drawn as these explicit apertures (pad paste turned off for the five pad 11 primitives).",
+  "thermal_vias": "TI land pattern (p.38, note 5 says optional) shows 4 vias of 0.2 mm diameter at (0, +/-0.95) and (+/-0.575, 0). The two at (0, +/-0.95) sit under the paste apertures, so fill, plug or tent them. The two at (+/-0.575, 0) sit in the 0.2 mm web between the apertures and just touch the aperture edges. Section 7.5.1 (p.26) asks for 'numerous ground vias' on the thermal pad and a large ground pour over them, so the layout may need more than the four TI draws.",
+  "body": {
+   "x": 3.1,
+   "y": 3.1,
+   "h_max": 1.0
+  },
+  "pin1": "Pad 1 (REFIN) at (-1.4, +1.0), top of the left column. Pins 1 to 5 run down the left and 6 to 10 up the right (10 VIN at the top right). The package has a PIN 1 INDEX AREA at the top left (p.37) and Figure 4-1 shows the thermal pad chamfered at the pin 1 corner.",
+  "min_pad_gap_mm": 0.26,
+  "flags": [
+   "Pad 11 is not a plain rectangle. TI draws a 1.65 x 2.4 pad with two 0.25 mm wide tabs at each end, centred at x = +/-0.25 and reaching y = +/-1.7, which is 0.15 mm past the 3.1 mm maximum body edge (p.38, overall length (3.4), tab pitch (0.5), tab width (0.25)). It is built here from the 1.65 x 2.4 rectangle plus four 0.25 x 0.6 tab rectangles centred at (+/-0.25, +/-1.4). The tabs start at y = +/-1.1, inside the main pad, so the union has TI's square inner corners and no notch, and the exposed copper outline equals TI's. All five primitives are named 11.",
+   "Table 4-1 (p.3) has no row for the thermal pad. Figure 4-1 labels it 'Thermal Pad' and the package drawing pages (p.37 to p.39) number it 11, so the pad is named 11. The PGND footnote calls PGND the thermal pad connection and Section 7.5.1 (p.26) says to connect GND and PGND to the thermal pad directly.",
+   "CONFLICT inside SLUS812E. Figure 7-12 'Recommended Land Pad Pattern' (p.28) gives a land pad of 3 mm x 1.9 mm with four vias for an exposed die pad of 2.48 mm x 1.74 mm. The DRC0010J drawing gives an exposed pad of 1.65 +/-0.1 x 2.4 +/-0.1 (p.37) and the 1.65 x 2.4 land plus tabs used here (p.38). Figure 7-12 looks like an older package and would leave only 0.15 mm from a 1.9 mm wide land to the signal pads (inner ends at x = +/-1.1). The JSON follows the package drawing, and the choice needs confirmation.",
+   "Min pad gap 0.26 mm between adjacent signal pads (0.5 pitch with 0.24 pads). Signal pads to pad 11 are 0.275 mm (1.1 minus 0.825).",
+   "Decided on December 21, 2026: use the dimensioned DRC0010J land pattern (p.38), not the undimensioned Figure 7-12 sketch."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "TI_DBV0005A_SOT23_5",
+  "parts": [
+   "TPS7A2018PDBVR",
+   "TPS7A2033PDBVR",
+   "TLV73325PDBVR"
+  ],
+  "refs": [
+   "U105",
+   "U106",
+   "U107"
+  ],
+  "symbol": "TPS7A20_DBV for U105 and U106, TLV733P_DBV for U107",
+  "source": {
+   "doc": "TI 'TPS7A20 300mA, Ultra-Low-Noise, Low-IQ, High PSRR LDO' datasheet SBVS338H, and TI 'TLV733P Capacitor-Free, 300-mA, Low-Dropout Regulator in 1-mm x 1-mm X2SON Package' datasheet SBVS235C",
+   "rev": "SBVS338H Rev. H, March 2020, revised July 2024. SBVS235C Rev. C, October 2014, revised July 2019. Both PDFs carry package drawing DBV0005A 4214839/K 08/2024",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf and https://www.ti.com/lit/ds/symlink/tlv733p.pdf",
+   "land_pattern_page": "SBVS338H p.57 and SBVS235C p.37 EXAMPLE BOARD LAYOUT DBV0005A, 'Land Pattern Example' (scale 15X); stencil SBVS338H p.58 and SBVS235C p.38",
+   "outline_page": "SBVS338H p.56 and SBVS235C p.36 PACKAGE OUTLINE DBV0005A SOT-23; pinouts SBVS338H p.4 Figure 4-4 and 'Pin Functions: X2SON, SOT-23', SBVS235C p.4 DBV figure and 'Pin Functions'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.3,
+    "y": 0.95,
+    "w": 1.1,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.3,
+    "y": 0.0,
+    "w": 1.1,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -1.3,
+    "y": -0.95,
+    "w": 1.1,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 1.3,
+    "y": -0.95,
+    "w": 1.1,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 1.3,
+    "y": 0.95,
+    "w": 1.1,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.3,
+    "y": 0.95,
+    "w": 1.1,
+    "h": 0.6
+   },
+   {
+    "x": -1.3,
+    "y": 0.0,
+    "w": 1.1,
+    "h": 0.6
+   },
+   {
+    "x": -1.3,
+    "y": -0.95,
+    "w": 1.1,
+    "h": 0.6
+   },
+   {
+    "x": 1.3,
+    "y": -0.95,
+    "w": 1.1,
+    "h": 0.6
+   },
+   {
+    "x": 1.3,
+    "y": 0.95,
+    "w": 1.1,
+    "h": 0.6
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.07 max all around), SMD alternative (0.07 min) (SBVS338H p.57). Paste (p.58) apertures equal the pads (1.1 x 0.6 R0.05), 0.125 mm stencil.",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.75,
+   "y": 3.05,
+   "h_max": 1.45
+  },
+  "pin1": "Pad 1 (IN on both parts) at (-1.3, +0.95), top of the left column. Pins 1 to 3 run down the left, 4 is at the bottom right and 5 at the top right. The package has a PIN 1 INDEX AREA at the top left (SBVS338H p.56).",
+  "min_pad_gap_mm": 0.35,
+  "flags": [
+   "One footprint serves all three parts. The DBV0005A outline, land pattern and stencil pages of SBVS338H (p.56 to p.58) and SBVS235C (p.36 to p.38) are the same drawing revision 4214839/K 08/2024 and render pixel identical at 144 dpi. They also match the GaN project's TI_DBV0005A_SOT23_5 entry (same 4214839/K 08/2024 drawing, 1.1 x 0.6 pads at x = +/-1.3, 0.95 pitch, R0.05, NSMD 0.07, body 1.75 x 3.05 x 1.45). No differences found.",
+   "Pinouts. TPS7A20 DBV is 1 IN, 2 GND, 3 EN, 4 N/C, 5 OUT (SBVS338H p.4). TLV733P DBV is 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT (SBVS235C p.4). The pin functions are the same and only the no connect spelling differs. The parts still get separate symbols and pin tables as asked. One electrical difference matters for the schematic. TPS7A20 EN has an internal 500 kOhm pulldown (SBVS338H p.4), while TLV733P EN has none and must be driven or tied to IN (SBVS235C Section 7.3.2, p.14).",
+   "Outline note 5 (p.56) says a support pin may be present between pins 4 and 5 on the right side. It has no pad and needs none.",
+   "Min pad gap 0.35 mm between adjacent pads (0.95 pitch with 0.6 pads)."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "TI_RPW0010A_VQFNHR10",
+  "parts": [
+   "TPS259474LRPWR"
+  ],
+  "refs": [
+   "U100"
+  ],
+  "symbol": "TPS259474_RPW",
+  "source": {
+   "doc": "TI 'TPS25947xx, 2.7V to 23V, 5.5A, 28mOhm True Reverse Current Blocking eFuse with Input Reverse Polarity Protection' datasheet, SLVSFC9C",
+   "rev": "Rev. C, October 2020, revised May 2026; package drawing RPW0010A 4225183/A 08/2019",
+   "url": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+   "land_pattern_page": "p.73 EXAMPLE BOARD LAYOUT RPW0010A, 'Land Pattern Example' (scale 30X); stencil p.74",
+   "outline_page": "p.72 PACKAGE OUTLINE RPW0010A VQFN-HR 2x2; pinout p.5 Figure 5-1 (top view) and Table 5-1 (p.5 to p.6); variant names p.4 Device Comparison Table"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.9,
+    "y": 0.7,
+    "w": 0.6,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "1",
+    "x": -0.725,
+    "y": 0.875,
+    "w": 0.25,
+    "h": 0.65,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -0.9,
+    "y": 0.225,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -0.9,
+    "y": -0.225,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -0.9,
+    "y": -0.7,
+    "w": 0.6,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -0.725,
+    "y": -0.875,
+    "w": 0.25,
+    "h": 0.65,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": -0.25,
+    "y": 0.0,
+    "w": 0.3,
+    "h": 2.4,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 0.25,
+    "y": 0.0,
+    "w": 0.3,
+    "h": 2.4,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 0.9,
+    "y": -0.7,
+    "w": 0.6,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 0.725,
+    "y": -0.875,
+    "w": 0.25,
+    "h": 0.65,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": 0.9,
+    "y": -0.225,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "9",
+    "x": 0.9,
+    "y": 0.225,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": 0.9,
+    "y": 0.7,
+    "w": 0.6,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": 0.725,
+    "y": 0.875,
+    "w": 0.25,
+    "h": 0.65,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -0.9,
+    "y": 0.6875,
+    "w": 0.6,
+    "h": 0.275
+   },
+   {
+    "x": -0.7125,
+    "y": 0.875,
+    "w": 0.225,
+    "h": 0.65
+   },
+   {
+    "x": -0.9,
+    "y": 0.225,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": -0.9,
+    "y": -0.225,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": -0.9,
+    "y": -0.6875,
+    "w": 0.6,
+    "h": 0.275
+   },
+   {
+    "x": -0.7125,
+    "y": -0.875,
+    "w": 0.225,
+    "h": 0.65
+   },
+   {
+    "x": -0.25,
+    "y": 0.63,
+    "w": 0.28,
+    "h": 1.06
+   },
+   {
+    "x": -0.25,
+    "y": -0.63,
+    "w": 0.28,
+    "h": 1.06
+   },
+   {
+    "x": 0.25,
+    "y": 0.63,
+    "w": 0.28,
+    "h": 1.06
+   },
+   {
+    "x": 0.25,
+    "y": -0.63,
+    "w": 0.28,
+    "h": 1.06
+   },
+   {
+    "x": 0.9,
+    "y": -0.6875,
+    "w": 0.6,
+    "h": 0.275
+   },
+   {
+    "x": 0.7125,
+    "y": -0.875,
+    "w": 0.225,
+    "h": 0.65
+   },
+   {
+    "x": 0.9,
+    "y": -0.225,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 0.9,
+    "y": 0.225,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 0.9,
+    "y": 0.6875,
+    "w": 0.6,
+    "h": 0.275
+   },
+   {
+    "x": 0.7125,
+    "y": 0.875,
+    "w": 0.225,
+    "h": 0.65
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.05 max all around), SMD alternative (0.05 min) (p.73). Paste (p.74) for a 0.100 mm stencil. Pads 2, 3, 8 and 9 have apertures equal to the pads (0.6 x 0.25). Corner pads 1, 4, 7 and 10 have L shaped apertures made of a 0.6 x 0.275 bar and a 0.225 x 0.65 tab, 93 % coverage. IN (5) and OUT (6) each have two 0.28 x 1.06 apertures centred at y = +/-0.63, 82 % coverage. Because the corner pads are composites, set their paste as explicit apertures in Altium (pad paste off) so the printed shape matches TI.",
+  "thermal_vias": "None in the TI land pattern (p.73). Section 8.4.1 (p.63) says the IN and OUT pins carry the heat and asks for as much top and bottom copper as possible joined with thermal vias, and Figure 8-22 (p.63) shows four vias inside each of the IN and OUT pads. No via size or position is dimensioned. In a 0.3 mm wide pad such vias would have to be filled and capped via in pad, which is a fab option to decide at layout.",
+  "body": {
+   "x": 2.1,
+   "y": 2.1,
+   "h_max": 1.0
+  },
+  "pin1": "Pad 1 (EN/UVLO) is the L shaped pad at the top left (bar centred at (-0.9, +0.7), tab rising to y = +1.2). Pins 1 to 4 run down the left, 5 (IN) is the left centre bar, 6 (OUT) the right centre bar, and 7 to 10 run up the right (10 ITIMER at the top right). The package has a PIN 1 IDENTIFICATION area at the top left of the top surface and an optional pin 1 mark on the pin 1 terminal (p.72).",
+  "min_pad_gap_mm": 0.2,
+  "flags": [
+   "Corner pads 1, 4, 7 and 10 are L shaped. Each is a 0.6 x 0.3 bar centred at (+/-0.9, +/-0.7) plus a 0.25 x 0.65 tab centred at (+/-0.725, +/-0.875), both named with the pin number. The numbers come straight from p.73. Bar centres from (1.8)/2 = 0.9 and 0.225 + 0.475 = 0.7, tab centres from (1.45)/2 = 0.725 and (1.75)/2 = 0.875, tab length (0.65) and width (0.25), bar length (0.6) and height (0.3). The union reproduces TI's outline exactly, checked against the vector outlines in the PDF.",
+   "The corner tabs and the IN and OUT bars reach y = +/-1.2 ((2.4) on p.73), 0.15 mm past the 2.1 mm maximum body edge.",
+   "Min pad gap 0.20 mm. It occurs between IN and OUT (5 and 6), between IN or OUT and the corner tabs and the 2, 3, 8 and 9 pads, between each corner bar and its neighbour, and between 2 and 3 and between 8 and 9. With an NSMD opening of 0.05 per side the mask web between pads is 0.10 mm, which needs checking against JLCPCB's mask bridge capability at layout.",
+   "IN and OUT are 0.20 mm apart. On this board both sit near 5 V. Section 6.1 (p.7) allows IN up to 28 V while OUT can be as low as -0.3 V (-0.8 V pulsed), so TI's own 0.20 mm spacing must hold about 28 V between them (corrected after the independent review; the earlier 21 V figure only limits OUT above IN).",
+   "Variant pin names. Figure 5-1 (p.5) prints the shared labels 'OVLO/OVCSEL', 'PG/AUXOFF' and 'PGTH/FLT'. For TPS259474x, Table 5-1 (p.5) and the Device Comparison Table (p.4) give OVLO on pin 2, PG on pin 3 and PGTH on pin 4, so those names are used. The L suffix is the latch off version.",
+   "No exposed pad on this package. The 10 pads in Table 5-1 are all the terminals."
+  ],
+  "unverified": [
+   "Thermal via count, drill and position under IN and OUT. Figure 8-22 (p.63) shows four per pad but gives no dimensions, so any via pattern there is a layout choice, not a TI value."
+  ]
+ },
+ {
+  "footprint": "TI_DGK0008A_VSSOP8",
+  "parts": [
+   "LM7705MM/NOPB"
+  ],
+  "refs": [
+   "U504",
+   "U505"
+  ],
+  "symbol": "LM7705_DGK",
+  "source": {
+   "doc": "TI 'LM7705 Low-Noise Negative Bias Generator' datasheet, SNVS420D",
+   "rev": "Rev. D, November 2008, revised May 2018; package drawing DGK0008A 4214862/A 04/2023",
+   "url": "https://www.ti.com/lit/ds/symlink/lm7705.pdf",
+   "land_pattern_page": "p.26 EXAMPLE BOARD LAYOUT DGK0008A, 'Land Pattern Example' (scale 15X); stencil p.27",
+   "outline_page": "p.25 PACKAGE OUTLINE DGK0008A VSSOP; pinout p.3 'DGK Package 8-Pin VSSOP Top View' and Pin Functions table"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -2.2,
+    "y": 0.975,
+    "w": 1.4,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -2.2,
+    "y": 0.325,
+    "w": 1.4,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -2.2,
+    "y": -0.325,
+    "w": 1.4,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -2.2,
+    "y": -0.975,
+    "w": 1.4,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 2.2,
+    "y": -0.975,
+    "w": 1.4,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 2.2,
+    "y": -0.325,
+    "w": 1.4,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 2.2,
+    "y": 0.325,
+    "w": 1.4,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": 2.2,
+    "y": 0.975,
+    "w": 1.4,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -2.2,
+    "y": 0.975,
+    "w": 1.4,
+    "h": 0.45
+   },
+   {
+    "x": -2.2,
+    "y": 0.325,
+    "w": 1.4,
+    "h": 0.45
+   },
+   {
+    "x": -2.2,
+    "y": -0.325,
+    "w": 1.4,
+    "h": 0.45
+   },
+   {
+    "x": -2.2,
+    "y": -0.975,
+    "w": 1.4,
+    "h": 0.45
+   },
+   {
+    "x": 2.2,
+    "y": -0.975,
+    "w": 1.4,
+    "h": 0.45
+   },
+   {
+    "x": 2.2,
+    "y": -0.325,
+    "w": 1.4,
+    "h": 0.45
+   },
+   {
+    "x": 2.2,
+    "y": 0.325,
+    "w": 1.4,
+    "h": 0.45
+   },
+   {
+    "x": 2.2,
+    "y": 0.975,
+    "w": 1.4,
+    "h": 0.45
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.05 max all around), SMD alternative (0.05 min) (p.26). Paste (p.27) apertures equal the pads (1.4 x 0.45 R0.05). The stencil page states no stencil thickness.",
+  "thermal_vias": null,
+  "body": {
+   "x": 3.1,
+   "y": 3.1,
+   "h_max": 1.1
+  },
+  "pin1": "Pad 1 (CF+) at (-2.2, +0.975), top of the left column. Pins 1 to 4 run down the left and 5 to 8 up the right. The package has a PIN 1 INDEX AREA at the top left (p.25) and the pinout figure shows a notch at the pin 1 end (p.3).",
+  "min_pad_gap_mm": 0.2,
+  "flags": [
+   "The land pattern is inside SNVS420D (p.26), so TI's separate DGK0008A document (MPDS028) was not needed.",
+   "Min pad gap 0.20 mm between adjacent pads (0.65 pitch with 0.45 pads). Across the body the pads are 3.0 mm apart (4.4 minus 1.4).",
+   "The DGK0008A pages carry leftover PowerPAD boilerplate ('PowerPAD is a trademark' on p.25 and a TM mark in the titles) and the stencil notes jump from 9 to 11. The drawing shows no exposed pad and none is used.",
+   "Pin names carry subscripts in the datasheet (C with F+, V with SS, V with DD, V with OUT, C with RES, C with F-). They are written flat as CF+, VSS, VDD, VOUT, CRES and CF- in the pin table. VSS appears on pins 2 and 5."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "TI_DRV0006A_WSON6",
+  "parts": [
+   "TVS2200DRVR"
+  ],
+  "refs": [
+   "D101"
+  ],
+  "symbol": "TVS2200_DRV",
+  "source": {
+   "doc": "TI 'TVS2200 22-V Flat-Clamp Surge Protection Device' datasheet, SLVSED5C",
+   "rev": "Rev. C, December 2017, revised August 2023; package drawing DRV0006A 4222173/D 09/2026 (the PDF carries the newer drawing)",
+   "url": "https://www.ti.com/lit/ds/symlink/tvs2200.pdf",
+   "land_pattern_page": "p.19 EXAMPLE BOARD LAYOUT DRV0006A, 'Land Pattern Example' (scale 25X); stencil p.20",
+   "outline_page": "p.18 PACKAGE OUTLINE DRV0006A WSON 2x2; pinout p.3 Figure 6-1 (BOTTOM view) and Table 6-1"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.975,
+    "y": 0.65,
+    "w": 0.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -0.975,
+    "y": 0.0,
+    "w": 0.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -0.975,
+    "y": -0.65,
+    "w": 0.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 0.975,
+    "y": -0.65,
+    "w": 0.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 0.975,
+    "y": 0.0,
+    "w": 0.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 0.975,
+    "y": 0.65,
+    "w": 0.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 0,
+    "y": 0,
+    "w": 1.0,
+    "h": 1.6,
+    "shape": "roundrect",
+    "corner_pct": 10,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -0.975,
+    "y": 0.65,
+    "w": 0.45,
+    "h": 0.3
+   },
+   {
+    "x": -0.975,
+    "y": 0.0,
+    "w": 0.45,
+    "h": 0.3
+   },
+   {
+    "x": -0.975,
+    "y": -0.65,
+    "w": 0.45,
+    "h": 0.3
+   },
+   {
+    "x": 0.975,
+    "y": -0.65,
+    "w": 0.45,
+    "h": 0.3
+   },
+   {
+    "x": 0.975,
+    "y": 0.0,
+    "w": 0.45,
+    "h": 0.3
+   },
+   {
+    "x": 0.975,
+    "y": 0.65,
+    "w": 0.45,
+    "h": 0.3
+   },
+   {
+    "x": 0,
+    "y": 0.45,
+    "w": 1.0,
+    "h": 0.7
+   },
+   {
+    "x": 0,
+    "y": -0.45,
+    "w": 1.0,
+    "h": 0.7
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.07 max all around), SMD alternative (0.07 min) (p.19). Paste (p.20) for a 0.125 mm stencil. Signal apertures equal the pads (0.45 x 0.3 R0.05). Exposed pad 7 is printed through two 1.0 x 0.7 apertures centred at y = +/-0.45 with a 0.2 mm web on the centre line, which TI states is 88 % coverage.",
+  "thermal_vias": "Optional (note 6, p.19). 2 vias of 0.2 mm diameter at (0, +/-0.55) inside pad 7, both under the paste apertures, so fill, plug or tent them. The datasheet's layout section (Section 9.4, p.11 to p.12) gives no further via guidance.",
+  "body": {
+   "x": 2.1,
+   "y": 2.1,
+   "h_max": 0.8
+  },
+  "pin1": "Pad 1 (GND) at (-0.975, +0.65), top of the left column. In the top view pins 1 to 3 (GND) run down the left and 4 to 6 (IN) run up the right, with 6 at the top right (p.19). The package has a PIN 1 INDEX AREA at the top left of the top surface and an optional chamfer on the exposed pad at the pin 1 corner (p.18).",
+  "min_pad_gap_mm": 0.25,
+  "flags": [
+   "Figure 6-1 (p.3) is a BOTTOM view with pin 1 at the bottom left. TI's bottom views flip the part top to bottom, so the GND column stays on the left. The top view land pattern (p.19) puts pin 1 at the top left with 3 at the bottom left, 4 at the bottom right and 6 at the top right, which matches the bottom view outline on p.18. The footprint follows p.19.",
+   "Exposed pad named 7 from Figure 6-1 (labelled 7 and GND) and the stencil page ('EXPOSED PAD #7', p.20). Table 6-1 lists it as 'Exposed thermal pad', type GND, with no number.",
+   "Pad 7 copper is a plain 1.0 x 1.6 rectangle with R0.05 corners (p.19). The package pad has a pin 1 chamfer (p.18) but the land does not.",
+   "Min pad gap 0.25 mm from the signal pads to pad 7 (0.75 minus 0.5). Adjacent signal pads are 0.35 mm apart (0.65 pitch with 0.3 pads).",
+   "parts.csv lists TVS2200DRVR with 0 stock at JLCPCB on 2026-12-20 and marks D101 as footprint only, fitted only if stock appears at ordering."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "TI_DRL0005A_SOT5X3",
+  "parts": [
+   "TPD2E2U06DRLR"
+  ],
+  "refs": [
+   "U204"
+  ],
+  "symbol": "TPD2E2U06_DRL",
+  "source": {
+   "doc": "TI 'TPD2E2U06 Dual-Channel High-Speed ESD Protection Device' datasheet, SLLSEG9C",
+   "rev": "Rev. C, June 2013, revised December 2019; package drawing DRL0005A 4220753/E 11/2024",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf",
+   "land_pattern_page": "p.18 EXAMPLE BOARD LAYOUT DRL0005A, 'Land Pattern Example' (scale 30X); stencil p.19",
+   "outline_page": "p.17 PACKAGE OUTLINE DRL0005A SOT 0.6 mm max height; pinout p.3 'DRL Package 5-Pin SOT Top View' and Pin Functions table"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.74,
+    "y": 0.5,
+    "w": 0.67,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -0.74,
+    "y": 0.0,
+    "w": 0.67,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -0.74,
+    "y": -0.5,
+    "w": 0.67,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 0.74,
+    "y": -0.5,
+    "w": 0.67,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 0.74,
+    "y": 0.5,
+    "w": 0.67,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -0.74,
+    "y": 0.5,
+    "w": 0.67,
+    "h": 0.3
+   },
+   {
+    "x": -0.74,
+    "y": 0.0,
+    "w": 0.67,
+    "h": 0.3
+   },
+   {
+    "x": -0.74,
+    "y": -0.5,
+    "w": 0.67,
+    "h": 0.3
+   },
+   {
+    "x": 0.74,
+    "y": -0.5,
+    "w": 0.67,
+    "h": 0.3
+   },
+   {
+    "x": 0.74,
+    "y": 0.5,
+    "w": 0.67,
+    "h": 0.3
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.05 max around), SMD alternative (0.05 min) (p.18). Paste (p.19) apertures equal the pads (0.67 x 0.3 R0.05), 0.1 mm stencil.",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.3,
+   "y": 1.7,
+   "h_max": 0.6
+  },
+  "pin1": "Pad 1 (NC) at (-0.74, +0.5), top of the left column. Pins 1 to 3 run down the left, 4 is at the bottom right and 5 at the top right, and the middle right position has no lead and no pad. The package has a PIN 1 ID AREA at the top left (p.17).",
+  "min_pad_gap_mm": 0.2,
+  "flags": [
+   "Min pad gap 0.20 mm between adjacent left column pads (0.5 pitch with 0.3 pads). Across the body the pads are 0.81 mm apart (1.48 minus 0.67).",
+   "Body x is the 1.1 to 1.3 moulded width. The leads span 1.5 to 1.7 in x and the body is 1.5 to 1.7 long in y (p.17).",
+   "NC pins 1 and 2 may be left floating, grounded or tied to VCC (Pin Functions, p.3)."
+  ],
+  "unverified": []
+ }
+]

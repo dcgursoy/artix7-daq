@@ -1,0 +1,1321 @@
+[
+ {
+  "footprint": "HANRUN_HR911130A_RJ45_1000BT_MAGJACK_2LED_TH",
+  "parts": [
+   "HR911130A"
+  ],
+  "refs": [
+   "J701"
+  ],
+  "symbol": "HR911130A",
+  "source": {
+   "doc": "HanRun (Zhongshan HanRun Electronics) 'HR911130A, 100/1000Base-T Magnetics, Single Port RJ45 Connector with Integrated Magnetics and LED' drawing, 2 pages",
+   "rev": "Rev B, 4 pages, linked from the szlcsc (LCSC China) product page for C54408, uploaded 2025-08-12; it replaces the Rev A drawing (PDF 2008) first used. Every hole size and hole to hole distance is unchanged from Rev A",
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811141815_HANRUN-Zhongshan-HanRun-Elec-HR911130A_C54408.pdf",
+   "land_pattern_page": "Rev B p.3 PCB layout (hole positions and diameters only, layout tolerance +-0.08); no pad diameters",
+   "outline_page": "Rev B p.2 views: A 21.20, B 16.00, C 13.30, D 3.50 +-0.30; peg line 10.80 to the front face and 10.40 to the rear; p.1 schematic and LED table"
+  },
+  "land_pattern_status": "DERIVED (hole pattern and hole diameters from HanRun p.2 Mounting Pattern; pad diameters, pad shapes and plated/non-plated choice not given by HanRun)",
+  "pads": [
+   {
+    "name": "1",
+    "x": 5.715,
+    "y": -9.09,
+    "w": 1.5,
+    "h": 1.5,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.89,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "2",
+    "x": 4.445,
+    "y": -6.55,
+    "w": 1.5,
+    "h": 1.5,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.89,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "3",
+    "x": 3.175,
+    "y": -9.09,
+    "w": 1.5,
+    "h": 1.5,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.89,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "4",
+    "x": 1.905,
+    "y": -6.55,
+    "w": 1.5,
+    "h": 1.5,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.89,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "5",
+    "x": 0.635,
+    "y": -9.09,
+    "w": 1.5,
+    "h": 1.5,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.89,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "6",
+    "x": -0.635,
+    "y": -6.55,
+    "w": 1.5,
+    "h": 1.5,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.89,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "7",
+    "x": -1.905,
+    "y": -9.09,
+    "w": 1.5,
+    "h": 1.5,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.89,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "8",
+    "x": -3.175,
+    "y": -6.55,
+    "w": 1.5,
+    "h": 1.5,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.89,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "9",
+    "x": -4.445,
+    "y": -9.09,
+    "w": 1.5,
+    "h": 1.5,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.89,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "10",
+    "x": -5.715,
+    "y": -6.55,
+    "w": 1.5,
+    "h": 1.5,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.89,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "11",
+    "x": 6.625,
+    "y": 4.7,
+    "w": 1.7,
+    "h": 1.7,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.02,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "12",
+    "x": 4.085,
+    "y": 4.7,
+    "w": 1.7,
+    "h": 1.7,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.02,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "13",
+    "x": -4.085,
+    "y": 4.7,
+    "w": 1.7,
+    "h": 1.7,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.02,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "14",
+    "x": -6.625,
+    "y": 4.7,
+    "w": 1.7,
+    "h": 1.7,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.02,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "SH1",
+    "x": -7.745,
+    "y": -3.25,
+    "w": 2.4,
+    "h": 2.4,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.63,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "SH2",
+    "x": 7.745,
+    "y": -3.25,
+    "w": 2.4,
+    "h": 2.4,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.63,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "",
+    "x": -5.715,
+    "y": -0.2,
+    "w": 3.25,
+    "h": 3.25,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 3.25,
+     "plated": false,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "",
+    "x": 5.715,
+    "y": -0.2,
+    "w": 3.25,
+    "h": 3.25,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 3.25,
+     "plated": false,
+     "slot_len": null
+    }
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by HanRun. Through-hole pads with the default mask expansion. The two 3.25 mm peg holes are non-plated with no copper.",
+  "thermal_vias": null,
+  "body": {
+   "x": 16.25,
+   "y": 21.45,
+   "h_max": 13.55
+  },
+  "pin1": "Pad 1 (square) at (+5.715, -9.16): right end of the rear (odd) row 1-3-5-7-9 in the component-side view. The RJ45 opening faces +y (front face at y = +10.65). HanRun marks no pin 1 on the body; add silkscreen.",
+  "min_pad_gap_mm": 0.84,
+  "flags": [
+   "JLCPCB C54408, Extended, 29,127 in stock (JLCPCB parts API, 2026-12-20 local / 2026-12-21 00:01 UTC; jlcsearch mirror showed 29,329). Through-hole part, so JLCPCB solders it in its THT step.",
+   "Coordinates: HanRun dimensions everything from the peg line. Origin at the body centre, 0.20 above the peg line on Rev B (10.80 to the front, 10.40 to the rear). Pad y values: LED row +4.70, pegs -0.20, shield -3.25, even row -6.55, odd row -9.09 (updated to Rev B after the independent review).",
+   "Signal pin x: pin 5 is 0.64 right of the centre line, pin pitch 2.54 per row, rows offset half a pitch. 0.64 is read as 0.635 (1.27/2), which makes the ten pins symmetric at +/-5.715 = 11.43/2, the same x as the pegs. Odd row (y -9.16): 1 +5.715, 3 +3.175, 5 +0.635, 7 -1.905, 9 -4.445. Even row (y -6.62): 2 +4.445, 4 +1.905, 6 -0.635, 8 -3.175, 10 -5.715.",
+   "Orientation check: in the p.2 component-side view the RJ45 opening is at +y (the 10.92 side). Looking into the port from +y, +x is on the viewer's left, so pad 1 and the green LED pins 11/12 (both at +x) appear on the left. The p.2 front view agrees: P1 at the left, 'Left LED Green'.",
+   "Front face at y = +10.60 (Rev B: 10.80 from the peg line, peg line 0.20 below the body centre). Place it at or just past the board edge for panel mounting.",
+   "Pin-to-pair map from p.1 'Schematics': P2/P3 = MDI 0+/- to J1/J2 (A); P4/P7 = MDI 1+/- to J3/J6 (B); P5/P6 = MDI 2+/- to J4/J5 (C); P8/P9 = MDI 3+/- to J7/J8 (D). Pair 1 uses the non-adjacent pins 4 and 7, so route it as a pair across the pin field.",
+   "Centre taps: all four chip-side centre taps are joined inside the jack and brought out on one pin, P1. The cable-side centre taps each go through 75 ohm to one node, which reaches P10 through 1000 pF 2 kV (Bob Smith termination). HanRun gives no application circuit for P1 or P10, and RTL8211F Rev 1.7 says nothing about the magnetics centre taps (p.15, sec 7.7 only says the MDI has internal termination). For reference only, the Radxa ROCK 3A v1.31 schematic p.20 ties the jack's centre-tap pins to GND through 100 nF with an RTL8211F, but its HR911130C symbol uses different pin numbers from the HanRun drawing. The P1 and P10 treatment is open for the schematic phase.",
+   "LEDs from p.1 'Schematics' and the p.2 LED table: green LED = 11 (anode) to 12 (cathode), left LED in the front view, 568 nm. Yellow LED = 14 (anode) to 13 (cathode), right LED, 585 nm. Both are rated VF 1.8 V min / 2.8 V max at 20 mA. The RTL8211F LED pins double as CFG_EXT/CFG_LDO straps and the strap level sets the LED drive polarity (RTL8211F Rev 1.7 sec 7.9, PDF p.24), so how the anodes and cathodes connect is a schematic decision.",
+   "Pad sizes are not given by HanRun and were chosen for an annular ring of at least 0.254 mm. Signal holes dia 0.89 get 1.50 mm pads (ring 0.305; pad 1 square). LED holes dia 1.02 get 1.70 mm pads (ring 0.34). Shield holes dia 1.63 get 2.40 mm pads (ring 0.385). The dia 3.25 pegs have no copper.",
+   "Smallest copper gaps: 0.84 mm between LED pads 11-12 and 13-14 (2.54 - 1.70). Signal pads are 1.04 mm apart in a row (2.54 - 1.50) and at least 1.34 mm apart diagonally. Each NPTH peg edge is 0.84 mm from the nearest shield pad (SH1/SH2).",
+   "Board-level spacing: P10 (Bob Smith/chassis node) is 1.04 mm from chip-side pad 8 (MDI 3+) and 1.92 mm from shield pad SH1 (corrected in review; P10 is the chassis side node, so this is harmless). Pad 2 to SH2 is 2.72 mm.",
+   "HR911130C (C50933) has the same Rev B PCB layout and schematic as HR911130A (the 10.80 and 10.40 on its drawing are body dimensions and its 1.27 is the pin 6 to pin 5 stagger, corrected in review). It adds EMI springs (18.35 +-1.00 wide, 14.50 +-0.50 high), so it fits this footprint but needs more keep out around the jack.",
+   "Locating peg holes NP1 and NP2 renamed to empty names (non-plated, no symbol pin); shield legs SH1 and SH2 named SHIELD in the pin table."
+  ],
+  "unverified": [
+   "Pad diameters, the square pad 1 and the plated/non-plated choice are derived, not HanRun's. The dia 3.25 holes are taken as non-plated because the side view draws them as plastic posts. The dia 1.63 holes are taken as plated because the shield legs are metal and get soldered. HanRun states neither.",
+   "LED pin x positions: HanRun dimensions only 13.25 (outer pins 14 to 11) and 2.54 (12 to 11). I took 14 to 13 as 2.54 too and assumed the group is symmetric about the centre line, giving 14 -6.625, 13 -4.085, 12 +4.085, 11 +6.625. The derived inner spacing 13-12 is 13.25 - 2 x 2.54 = 8.17 mm. The drawing is not to scale here: the mounting pattern draws about 7.5 mm and the p.2 bottom view about 8.9 mm. Check against a sample or the HanRun 3D model before release.",
+   "HanRun's title block gives '.xx +/-0.25' as the default tolerance, and the drawing states no tighter tolerance for the hole positions. Body is taken at nominal + 0.25: 16.04 -> 16.29, 21.30 -> 21.55, 13.50 -> 13.75.",
+   "Shield leg names SH1 and SH2 are proposals; HanRun names neither and assigns no net to the shield. The peg holes are unnamed.",
+   "Which drawing revision JLCPCB's stock is built to is not stated."
+  ]
+ },
+ {
+  "footprint": "YXC_YSX321SL_SMD3225_4PAD",
+  "parts": [
+   "X322525MOB4SI"
+  ],
+  "refs": [
+   "Y701"
+  ],
+  "symbol": "XTAL_YSX321SL",
+  "source": {
+   "doc": "YXC 'Crystal Unit YSX321SL' datasheet (1 page, www.yxc.hk). Order code X322525MOB4SI = YSX321SL 25 MHz, 12 pF, +/-10 ppm, +/-20 ppm, -40 to 85 C per the JLCPCB/LCSC listing C9006 (the datasheet has no ordering-code table)",
+   "rev": "No revision or date printed; PDF modified 2025-05-08 (metadata); LCSC copy for C9006 downloaded 2026-12-20",
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2403291504_YXC-Crystal-Oscillators-X322525MOB4SI_C9006.pdf",
+   "land_pattern_page": "p.1 'Dimensions and Recommended Land Pattern', 'Top View Suggested Layout'",
+   "outline_page": "p.1 Top View (3.20+/-0.1 x 2.50+/-0.1), Side View (0.7+/-0.1), Bottom View, 'Top View Crystal Connection'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.1,
+    "y": -0.85,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 1.1,
+    "y": -0.85,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": 1.1,
+    "y": 0.85,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -1.1,
+    "y": 0.85,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by YXC. Default 1:1 / NSMD per board rules. No stencil recommendation (paste 1:1 by default).",
+  "thermal_vias": null,
+  "body": {
+   "x": 3.3,
+   "y": 2.6,
+   "h_max": 0.8
+  },
+  "pin1": "Pad 1 bottom-left (-1.10, -0.85) in the top view: the 'Top View Suggested Layout' draws the chamfered #1 terminal in the bottom-left pad, and 'Top View Crystal Connection' puts #1 bottom-left, #2 bottom-right (GND), #3 top-right, #4 top-left (GND). Crystal between #1 and #3.",
+  "min_pad_gap_mm": 0.5,
+  "flags": [
+   "JLCPCB C9006, BASIC, 287,458 in stock (JLCPCB parts API, 2026-12-20 local). JLCPCB part name 'YSX321SL 25MHZ 4P 3225 12PF +/-10PPM -40~85C (+/-20PPM)'. It is the only Basic 25 MHz 3225 crystal JLCPCB returned.",
+   "Checked against RTL8211F Rev 1.7 Table 56 (printed p.55, PDF p.62). (1) The part is AT fundamental, parallel resonant at CL 12 pF: OK. (2) Tolerance: +/-10 ppm at 25 C plus +/-20 ppm over -40 to 85 C (wider than 0 to 70 C) plus +/-3 ppm/year max aging (YXC p.1) gives +/-33 ppm worst case. That leaves 17 ppm of the +/-50 ppm budget for load-capacitor tolerance and PCB layout, which Table 56 Note 3 includes. (3) ESR is 50 ohm max (YXC p.1 ESR table, 16 to 31 MHz row), exactly the RTL8211F limit of 50 ohm with no margin. (4) Drive level 10 to 200 uW max (100 uW typical) is within 0.5 mW. (5) Shunt capacitance C0 is 3 pF max.",
+   "Pad geometry from p.1 'Top View Suggested Layout': x = 1.4 | 0.8 | 1.4 and y = 1.2 | 0.5 | 1.2. Pads 1.4 x 1.2 at x +/-(0.8/2 + 1.4/2) = +/-1.10 and y +/-(0.5/2 + 1.2/2) = +/-0.85. The smallest gap is 0.50 mm (pad 1 to 4 and 2 to 3), above the 0.20 mm mask-bridge limit.",
+   "#2 and #4 are GND (case) per 'Top View Crystal Connection'. The crystal sits between #1 and #3, which go diagonally across the package to the RTL8211F crystal pins."
+  ],
+  "unverified": [
+   "The 12 pF load capacitance, +/-10 ppm and +/-20 ppm come from the JLCPCB/LCSC listing of order code X322525MOB4SI. The YXC sheet lists only '10pF, 20pF, or specify' and '+/-10ppm, +/-20ppm, or specify', with no code table, so 12 pF is a 'specify' value that the sheet does not confirm. Size the two load capacitors in the schematic phase from CL = 12 pF and the estimated stray capacitance, then recheck the ppm budget.",
+   "YXC prints no revision or date (PDF modified 2025-05-08) and gives no stencil or mask recommendation."
+  ]
+ },
+ {
+  "footprint": "XUNPU_SMA-KE-347-H13.5-1.6_EDGE_1.6MM",
+  "parts": [
+   "SMA-KE-347-H13.5-1.6"
+  ],
+  "refs": [
+   "J501",
+   "J502"
+  ],
+  "symbol": "SMA_EDGE",
+  "source": {
+   "doc": "XUNPU (DongGuan XunPu Electronics) manufacture drawing SMA-KE-347-H13.5-1.6, title '偏脚1.6-半螺内孔-H13.5-L8' (offset legs for 1.6 mm board, half thread, inner hole); spec: 50 ohm, 0-3 GHz",
+   "rev": "REV:A, sheet 1F1, size A4, scale 1:1; no date printed; LCSC copy for C5723200 downloaded 2026-12-20",
+   "url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304281213_XUNPU-SMA-KE-347-H13-5-1-6_C5723200.pdf",
+   "land_pattern_page": "p.1 'RECOMMENDED P.C.B LAYOUT' (3-1.20, 4.20, 5.65, board 1.60)",
+   "outline_page": "p.1 top view (13.50+/-0.2, 9.50+/-0.1, 8.00+/-0.1, 4.00+/-0.1, pin dia 0.95+/-0.05), side view (slot 1.75+/-0.1), front view (6.50+/-0.1 square, 3.76+/-0.1, 5.51+/-0.1, leg 0.90+/-0.1)"
+  },
+  "land_pattern_status": "MANUFACTURER (top-layer pads) + DERIVED (two bottom-layer ground pads mirrored from the top ground pads; XUNPU draws only one board side)",
+  "pads": [
+   {
+    "name": "1",
+    "x": 0.0,
+    "y": 4.85,
+    "w": 1.2,
+    "h": 4.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -2.825,
+    "y": 4.85,
+    "w": 1.2,
+    "h": 4.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 2.825,
+    "y": 4.85,
+    "w": 1.2,
+    "h": 4.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -2.825,
+    "y": 4.85,
+    "w": 1.2,
+    "h": 4.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "bottom",
+    "hole": null,
+    "no_paste": true
+   },
+   {
+    "name": "2",
+    "x": 2.825,
+    "y": 4.85,
+    "w": 1.2,
+    "h": 4.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "bottom",
+    "hole": null,
+    "no_paste": true
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by XUNPU. Default 1:1. No stencil recommendation.",
+  "thermal_vias": null,
+  "body": {
+   "x": 6.6,
+   "y": 13.7,
+   "h_max": 3.86
+  },
+  "pin1": "Pad 1 = centre conductor (middle top pad at (0, +4.85)). Pads '2' = the four ground legs (two top, two bottom). XUNPU numbers no pins; names are a proposal. Origin = body centre (13.50 body incl. legs). Board edge at y = +2.75 (pad ends flush with the edge per the layout drawing); the connector mates toward -y and the origin lies off the board.",
+  "min_pad_gap_mm": 1.625,
+  "flags": [
+   "JLCPCB C5723200, Extended, 848 in stock (JLCPCB parts API, 2026-12-20 local; mirror 848). The board needs 2. JLCPCB lists it as SMD, 'offset pin' (edge mount).",
+   "Board thickness: the part is made for a 1.6 mm board. The part number ends in -1.6, the layout drawing shows the board as 1.60, and the side view gives 1.75 +/-0.1 between the centre pin / top legs and the bottom legs. The finished 6-layer board must fall inside that 1.65 to 1.85 mm gap, so check the ordered thickness and its tolerance. Read correctly, the board must be thinner than that 1.75 +-0.1 mm leg gap, ideally 1.60 to 1.65 mm, so a nominal 1.6 mm board leaves room for solder; JLCPCB's thickness tolerance must be checked at ordering (review note).",
+   "Pad geometry from p.1 'RECOMMENDED P.C.B LAYOUT': three pads 1.20 wide ('3-1.20') by 4.20 long, outer pad centres 5.65 apart, so x = 0 and +/-2.825. The pads start at the board edge and the flange back face sits against it. The 4.00 +/-0.1 legs (top view) end 0.20 short of the pad ends.",
+   "Origin = body centre, per the brief. Arithmetic: taking the board edge as 0, the body runs from -9.50 (mating end, top view 9.50 +/-0.1) to +4.00 (leg tips, 4.00 +/-0.1), 13.50 long with its centre at -2.75. In footprint coordinates the board edge is therefore at y = +2.75, the pads run from y = +2.75 to +6.95 (centre +4.85), the leg tips are at +6.75 and the mating end is at -6.75. The origin lies off the board, 2.75 mm beyond the edge.",
+   "Off-board extent: the body reaches 9.50 +/-0.1 beyond the board edge. The flange (6.50 square) stands 3.76 +/-0.1 above the top surface and 6.50 - 5.51 = 0.99 below the bottom surface. body.y = 13.7 is the full length including the legs (13.50 + 0.2).",
+   "The smallest copper gap is 1.625 mm, centre pad to ground pad on the top layer (2.825 - 1.20).",
+   "Assembly: JLCPCB places and reflows this part from the top. The two bottom ground legs need solder on the bottom side, so confirm with JLCPCB that they will hand-solder them, or plan to do it.",
+   "The 1.20 mm centre pad is much wider than a 50 ohm trace on L1. At the analog input band (below 62.5 MHz) that step is electrically very short, but it is worth checking ground clearance under the pad during layout. The connector is rated 0 to 3 GHz and 50 ohm (drawing notes 1 and 2).",
+   "Not chosen: BAT WIRELESS BWSMA-KE-P001 (C496550, 99,133 in stock) is also an edge mount, but its datasheet (July-2-2025-A01, p.6) gives no recommended PCB layout and no board thickness.",
+   "Bottom pad 2 has no paste: JLCPCB assembles from the top only, so the bottom legs are hand soldered."
+  ],
+  "unverified": [
+   "XUNPU shows only the top-side layout. The two bottom-layer ground pads mirror the top ground pads at x +/-2.825, y +4.85, 1.20 x 4.20. That follows from the front view, which puts the bottom legs below the top legs at the same x, but it is my derivation. Layer 'bottom' is outside the brief's top/multi schema.",
+   "Pad names are proposals: '1' for the centre conductor and '2' for all four ground legs. XUNPU numbers nothing.",
+   "No revision date, mask or stencil information on the drawing."
+  ]
+ },
+ {
+  "footprint": "MOLEX_87831-1420_2x7_P2.00_SHROUDED_VERT_TH",
+  "parts": [
+   "87831-1420"
+  ],
+  "refs": [
+   "J202"
+  ],
+  "symbol": "CONN_JTAG14_XILINX",
+  "source": {
+   "doc": "Molex SD-87831-0001 'Milligrid 2mm pitch, through hole vertical shrouded header' product customer drawing (13 sheets); target pinout from AMD/Xilinx DS593 'Platform Cable USB II' v1.5.1 (August 6, 2018)",
+   "rev": "Molex drawing REV A14, EC NO 601588, release 2018-07-26 (sheet 9 and 10 title block); DS593 v1.5.1",
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407081339_MOLEX-878311420_C240854.pdf ; https://docs.amd.com/v/u/en-US/ds593",
+   "land_pattern_page": "Molex sheet 9 of 13 'RECOMMENDED PCB LAYOUT' (14 to 50 circuits): holes dia 0.90+/-0.05 TYP, 2.00 TYP pitch, rows 2.00, A between first and last column; sheet 10 of 13 table, 14 CKT: A = 12.00, PEG = N.A for 87831-1420",
+   "outline_page": "Molex sheet 9 views (6.30 width, 6.40 height) and sheet 10 table (14 CKT: B 14.85, C 16.65, D 15.00, E 8.00, G 2.50, H 3.60+/-0.20); DS593 p.15 Figure 14 and Table 5"
+  },
+  "land_pattern_status": "DERIVED (hole pattern and hole diameter from Molex sheet 9/10 'RECOMMENDED PCB LAYOUT'; pad diameters not given by Molex)",
+  "pads": [
+   {
+    "name": "1",
+    "x": -6.0,
+    "y": -1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "2",
+    "x": -6.0,
+    "y": 1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "3",
+    "x": -4.0,
+    "y": -1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "4",
+    "x": -4.0,
+    "y": 1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "5",
+    "x": -2.0,
+    "y": -1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "6",
+    "x": -2.0,
+    "y": 1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "7",
+    "x": 0.0,
+    "y": -1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "8",
+    "x": 0.0,
+    "y": 1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "9",
+    "x": 2.0,
+    "y": -1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "10",
+    "x": 2.0,
+    "y": 1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "11",
+    "x": 4.0,
+    "y": -1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "12",
+    "x": 4.0,
+    "y": 1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "13",
+    "x": 6.0,
+    "y": -1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "14",
+    "x": 6.0,
+    "y": 1.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.9,
+     "plated": true,
+     "slot_len": null
+    }
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by Molex. Through-hole pads, default mask expansion.",
+  "thermal_vias": null,
+  "body": {
+   "x": 16.65,
+   "y": 6.3,
+   "h_max": 6.6
+  },
+  "pin1": "Pad 1 (square) at (-6.00, -1.00): CKT #1 bottom-left, CKT #2 above it (top-left) as Molex draws the top view and the recommended PCB layout. Odd circuits on the -y row; the 2.40 mm centre polarization slot is in the -y (CKT #1 side) wall. Matches DS593 Figure 14 (odd pins on the keyed side).",
+  "min_pad_gap_mm": 0.55,
+  "flags": [
+   "JLCPCB C240854, Extended, 4,347 in stock (JLCPCB parts API, 2026-12-20 local; mirror 4,352). AMD/Xilinx DS593 v1.5.1 Table 5 (p.15) names Molex 87831-1420 as the through-hole vertical mating connector for the Platform Cable USB II 14-pin 2 mm ribbon cable and says shrouded, keyed versions should always be used. The SMD version 87832-1420 (C492354, 1,865 in stock) has no datasheet link at JLCPCB, so the through-hole part was chosen.",
+   "Holes from sheet 9 'RECOMMENDED PCB LAYOUT': dia 0.90 +/-0.05 TYP, 2.00 pitch, 2.00 between rows. For 14 circuits A = 12.00 (sheet 10), so the 7 columns sit at x = -6, -4, -2, 0, 2, 4, 6 about the 'CL OF A' centre line. Odd circuits are on the y = -1.00 row and even circuits on y = +1.00 (CKT #1 bottom-left, CKT #2 above it).",
+   "87831-1420 has no board peg (sheet 10: PEG = N.A), so the dia 1.00 +/-0.05 peg hole is left out. That hole is only for the -1428, -1429 and -1435 variants.",
+   "Pinout check: DS593 Figure 14 (p.15) puts the odd pins on the keyed side of the shroud with 1 and 2 at the same end. Molex sheet 9 puts CKT #1 in the row next to the 2.40 mm centre polarization slot. The numbering therefore matches, which answers DS593 Table 5 note 1 (some makers number differently).",
+   "Pads are 1.45 mm round (pad 1 square), giving a 0.275 mm ring and a 0.55 mm gap at 2.00 mm pitch.",
+   "Body: C = 16.65 long (sheet 10) and 6.30 wide (sheet 9), matching DS593 Figure 14 (16.66 x 6.30). h_max 6.6 = 6.40 housing height (sheet 9) + 0.2 (the two-place general tolerance in the title block). The 2.50 mm tail (G) clears a 1.6 mm board."
+  ],
+  "unverified": [
+   "Pad diameter and the square pad 1 are derived. Molex gives only the hole size.",
+   "Molex does not label the 'RECOMMENDED PCB LAYOUT' as a top view. It uses the same CKT #1 and CKT #2 positions as the sheet 9 top view, so I treated it as one.",
+   "DS593 Figure 14 shows pin 1 as '---' with no signal, and Figure 15 note 2 lists only pins 3, 5, 7, 9 and 11 for ground. Pin 1 is entered as 'no connect' and not invented as GND."
+  ]
+ },
+ {
+  "footprint": "BOOMELE_BOX_HEADER_2x12_P2.54_VERT_TH",
+  "parts": [
+   "2.54-2*12P Straight IDC Header, No Ejector (BOOMELE, LCSC C9137)"
+  ],
+  "refs": [
+   "J301"
+  ],
+  "symbol": "CONN_02x12_BOX",
+  "source": {
+   "doc": "BOOMELE (Boom Precision Elec) drawing '简牛2.54-2xnP' (2.54 mm box header, 2 x n, 3 <= n <= 40), 1 page, with 'Technical data'",
+   "rev": "No revision or date printed (title block blank); PDF created 2013-01-10 (metadata); LCSC copy for C9137 downloaded 2026-12-20",
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_BOOMELE-Boom-Precision-Elec-2-54-2-12P_C9137.pdf",
+   "land_pattern_page": "p.1 'P.C.B Layout' (2xn-dia 1.0, pitch 2.54, rows 2.54, (n-1)x2.54+/-0.1)",
+   "outline_page": "p.1 top view ((n x 2.54+7.6)+/-0.5, (n x 2.54+5.3)+/-0.3, 9.0+/-0.1, 8.8+/-0.1, 6.57+/-0.1), front view (8.8+/-0.1 high, key window 4.5+/-0.1, pin-1 triangle), side view (tail 3.3+/-0.1), pin square 0.64"
+  },
+  "land_pattern_status": "DERIVED (hole pattern and hole diameter from the BOOMELE 'P.C.B Layout'; pad diameters, pin numbering and pin-1 row not given)",
+  "pads": [
+   {
+    "name": "1",
+    "x": -13.97,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "2",
+    "x": -13.97,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "3",
+    "x": -11.43,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "4",
+    "x": -11.43,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "5",
+    "x": -8.89,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "6",
+    "x": -8.89,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "7",
+    "x": -6.35,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "8",
+    "x": -6.35,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "9",
+    "x": -3.81,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "10",
+    "x": -3.81,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "11",
+    "x": -1.27,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "12",
+    "x": -1.27,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "13",
+    "x": 1.27,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "14",
+    "x": 1.27,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "15",
+    "x": 3.81,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "16",
+    "x": 3.81,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "17",
+    "x": 6.35,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "18",
+    "x": 6.35,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "19",
+    "x": 8.89,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "20",
+    "x": 8.89,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "21",
+    "x": 11.43,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "22",
+    "x": 11.43,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "23",
+    "x": 13.97,
+    "y": -1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "24",
+    "x": 13.97,
+    "y": 1.27,
+    "w": 1.6,
+    "h": 1.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 1.0,
+     "plated": true,
+     "slot_len": null
+    }
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by BOOMELE. Through-hole pads, default mask expansion.",
+  "thermal_vias": null,
+  "body": {
+   "x": 38.58,
+   "y": 9.1,
+   "h_max": 8.9
+  },
+  "pin1": "Proposed pad 1 (square) at (-13.97, -1.27): left end, in the row next to the keyed (-y) wall, at the end where the front view draws the pin-1 triangle. Odd pins on the -y row, even pins on the +y row (standard 2-row IDC numbering). BOOMELE numbers no pins; see unverified.",
+  "min_pad_gap_mm": 0.94,
+  "flags": [
+   "JLCPCB C9137, Extended, 14,928 in stock (JLCPCB parts API, 2026-12-20 local; mirror 14,938). JLCPCB lists the model as '2.54-2*12PStraight IDC Header, No Ejector' (BOOMELE). No other manufacturer part number is given.",
+   "A shrouded, keyed box header was chosen so a ribbon cable or daughterboard cannot be plugged in reversed onto the power pins. The unshrouded alternative is HanElectricity 2541WV-2x12P (C5383110, 2,323 in stock, same dia 1.0 holes; drawing rev A 2015/5/3).",
+   "Holes from p.1 'P.C.B Layout': 2 x n holes, dia 1.0, at 2.54 pitch with rows 2.54 apart, (n-1) x 2.54 +/-0.1 = 27.94 for n = 12. Pins sit at x = -13.97 + 2.54 k (k = 0 to 11) and y = +/-1.27 about the body centre.",
+   "Body for n = 12: length (12 x 2.54 + 7.6) = 38.08 +/-0.5, so 38.58 max. Width 9.0 +/-0.1, so 9.1. Height 8.8 +/-0.1, so 8.9. Tail 3.3 +/-0.1. The key window is 4.5 +/-0.1 wide at the middle of one long wall.",
+   "Pads are 1.60 mm round (pad 1 square), giving a 0.30 mm ring and a 0.94 mm gap."
+  ],
+  "unverified": [
+   "BOOMELE numbers no pins. The front view draws the pin-1 triangle on the keyed face at one end. I put pin 1 at that end in the row next to the keyed wall, with odd pins in that row and even pins across (the usual 2-row IDC numbering). Which row is pin 1 relative to the key is my reading, not the drawing's. Check it against the IDC socket or daughterboard that will mate before the pinout is frozen.",
+   "Pad diameter derived. The drawing is generic for 3 <= n <= 40 and has no revision or date (PDF 2013-01-10).",
+   "Pin field assumed centred in the body. The drawing gives both body lengths as n x 2.54 plus a constant, which implies symmetry, but it does not dimension that."
+  ]
+ },
+ {
+  "footprint": "XKB_TS-1187A_SMD_5.1x5.1_4PAD",
+  "parts": [
+   "TS-1187A-B-A-B"
+  ],
+  "refs": [
+   "SW301",
+   "SW302"
+  ],
+  "symbol": "SW_TACT_TS1187A",
+  "source": {
+   "doc": "XKB Industrial Precision 'TACT SWITCH' drawing, DWG NO. TS-1187A-X-X-X (operating force A/B/C, height Code-X A..J, keystake A/B)",
+   "rev": "REVISION A0, sheet 1/1; PDF created 2020-01-09 (metadata); LCSC copy for C318884 downloaded 2026-12-20",
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
+   "land_pattern_page": "p.1 'P.C.B LAYOUT TOP VIEW' (7.0, 5.0, 4.5, 3.0)",
+   "outline_page": "p.1 top view (5.1+/-0.05 square, terminals A/B/C/D, 3.7+/-0.05, 6.5+/-0.25, 0.5), side view (H+/-0.05, 1.2, 0.9, actuator dia 2.0), Code-X table (A = 1.5), circuit diagram"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "A",
+    "x": -3.0,
+    "y": 1.875,
+    "w": 1.0,
+    "h": 0.75,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "B",
+    "x": 3.0,
+    "y": 1.875,
+    "w": 1.0,
+    "h": 0.75,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "C",
+    "x": -3.0,
+    "y": -1.875,
+    "w": 1.0,
+    "h": 0.75,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "D",
+    "x": 3.0,
+    "y": -1.875,
+    "w": 1.0,
+    "h": 0.75,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by XKB. Default 1:1 / NSMD. No stencil recommendation.",
+  "thermal_vias": null,
+  "body": {
+   "x": 5.15,
+   "y": 5.15,
+   "h_max": 1.55
+  },
+  "pin1": "No pin 1; terminals named A (top-left), B (top-right), C (bottom-left), D (bottom-right) as in the XKB top view. A-B are one contact, C-D the other.",
+  "min_pad_gap_mm": 3.0,
+  "flags": [
+   "JLCPCB C318884, BASIC, 674,427 in stock (JLCPCB parts API, 2026-12-20 local; mirror 408,858). The order code TS-1187A-B-A-B decodes from the drawing's PART NO table as 160 gf operating force (B), Code-X A = 1.5 mm height, and brass keystake (B).",
+   "Pad geometry from p.1 'P.C.B LAYOUT TOP VIEW': 7.0 outer and 5.0 inner across, so pads are (7.0 - 5.0)/2 = 1.0 wide at x +/-(7.0 + 5.0)/4 = +/-3.0. Vertically 4.5 outer and 3.0 inner, so pads are 0.75 tall at y +/-1.875. The terminals are at 3.7 +/-0.05 pitch (y +/-1.85), so the pads sit 0.025 outward, which is negligible. The 6.5 +/-0.25 terminal span lies inside the 7.0 pad span.",
+   "Circuit (p.1): A-B is one contact and C-D the other, and pressing the key closes A/B to C/D. Use A or B for one net and C or D for the other, and solder all four pads.",
+   "Contact rating 50 mA at 12 V DC; travel 0.25 mm (p.1 SPECIFICATION)."
+  ],
+  "unverified": [
+   "No mask or stencil recommendation on the drawing."
+  ]
+ }
+]

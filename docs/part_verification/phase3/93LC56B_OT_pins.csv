@@ -1,0 +1,7 @@
+pin,name,type,active_low,strap,description,source
+1,DO,output,no,,Data Out; also Ready/Busy status during erase/write when CS is brought high (§3.4),"DS21794G, Table 3-1 p.12 (SOT-23 column) and Package Types p.2"
+2,VSS,ground,no,,Ground,"DS21794G, Table 3-1 p.12 (SOT-23 column) and Package Types p.2"
+3,DI,input,no,,"Data In; clocks in start bit, opcode, address and data with CLK (§3.3)","DS21794G, Table 3-1 p.12 (SOT-23 column) and Package Types p.2"
+4,CLK,input,no,,Serial Clock; data clocked on the positive edge (§3.2),"DS21794G, Table 3-1 p.12 (SOT-23 column) and Package Types p.2"
+5,CS,input,no,,"Chip Select, active high: a high level selects the device, a low level deselects it into standby (§3.1)","DS21794G, Table 3-1 p.12 (SOT-23 column) and Package Types p.2"
+6,VCC,power,no,,Power Supply,"DS21794G, Table 3-1 p.12 (SOT-23 column) and Package Types p.2"

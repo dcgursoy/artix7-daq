@@ -1,0 +1,3 @@
+pin,name,type,active_low,strap,description,source
+1,1,passive,-,-,"Start (short) lead, the terminal under the top-side marking bar (pad at +x). Coilcraft: connect the high dv/dt node here for lowest EMI, so the buck SW node goes to pin 1. Pin number is a proposal; Coilcraft prints none.","Coilcraft XGL4030 datasheet Document 1575-4 Revised 02/19/26, PDF p.4 top view and note on the marking bar"
+2,2,passive,-,-,"Finish lead (pad at -x), to the converter output. Pin number is a proposal; Coilcraft prints none.","Coilcraft XGL4030 datasheet Document 1575-4 Revised 02/19/26, PDF p.4 top view and note on the marking bar"

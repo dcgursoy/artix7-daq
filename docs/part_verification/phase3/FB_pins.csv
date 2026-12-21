@@ -1,0 +1,3 @@
+pin,name,type,active_low,strap,description,source
+1,1,passive,-,-,"Ferrite bead terminal, unpolarised (pad 1 at -x).",Murata JENF243A-0003AJ-01 P.4/12 '4. Style and Dimensions' and '5. Marking: No marking'
+2,2,passive,-,-,"Ferrite bead terminal, unpolarised (pad 2 at +x).",Murata JENF243A-0003AJ-01 P.4/12 '4. Style and Dimensions' and '5. Marking: No marking'

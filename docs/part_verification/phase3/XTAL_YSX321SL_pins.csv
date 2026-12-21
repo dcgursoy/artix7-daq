@@ -1,0 +1,5 @@
+pin,name,type,active_low,strap,description,source
+1,#1,passive (crystal terminal),-,-,Crystal terminal. The datasheet labels it only '#1'; the crystal is between #1 and #3. To one RTL8211F crystal pin (XTAL_IN or XTAL_OUT) with its load capacitor to GND.,YXC YSX321SL datasheet (no rev printed) p.1 'Top View Crystal Connection' and 'Top View Suggested Layout'
+2,GND,ground (case),-,-,Labelled GND. Connect to GND.,YXC YSX321SL datasheet (no rev printed) p.1 'Top View Crystal Connection' and 'Top View Suggested Layout'
+3,#3,passive (crystal terminal),-,-,Crystal terminal (labelled '#3'). To the other RTL8211F crystal pin with its load capacitor to GND.,YXC YSX321SL datasheet (no rev printed) p.1 'Top View Crystal Connection' and 'Top View Suggested Layout'
+4,GND,ground (case),-,-,Labelled GND. Connect to GND.,YXC YSX321SL datasheet (no rev printed) p.1 'Top View Crystal Connection' and 'Top View Suggested Layout'

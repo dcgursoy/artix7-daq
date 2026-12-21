@@ -1,0 +1,3659 @@
+[
+ {
+  "footprint": "TI_RGT0016A_VQFN16",
+  "parts": [
+   "THS4541QRGTRQ1"
+  ],
+  "refs": [
+   "U502",
+   "U503"
+  ],
+  "symbol": "THS4541Q1_RGT",
+  "source": {
+   "doc": "TI 'THS4541-Q1 Negative-Rail Input, Rail-to-Rail Output, Precision, 850MHz Fully Differential Amplifier' datasheet, SLOS930C",
+   "rev": "Rev. C, November 2015, revised October 2024; package drawing RGT0016A 4219032/A 02/2017 (the PDF also carries RGT0016H for the wettable-flank THS4541W-Q1)",
+   "url": "https://www.ti.com/lit/ds/symlink/ths4541-q1.pdf",
+   "land_pattern_page": "p.58 EXAMPLE BOARD LAYOUT RGT0016A, 'Land Pattern Example' (scale 20X); stencil p.59",
+   "outline_page": "p.57 PACKAGE OUTLINE RGT0016A VQFN 3x3; pinout p.3 Figure 5-1 and Table 5-1"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": -0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": -0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": 0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "9",
+    "x": 1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": 1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": 1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "12",
+    "x": 1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "13",
+    "x": 0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "14",
+    "x": 0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "15",
+    "x": -0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "16",
+    "x": -0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "17",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.45,
+    "h": 1.45,
+    "shape": "roundrect",
+    "corner_pct": 7,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.34,
+    "h": 1.34
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.07 max all around), SMD alternative (0.07 min) (p.58). Paste (p.59, 0.125 mm stencil): signal apertures equal to the pads (0.6 x 0.24 R0.05); EP one 1.34 x 1.34 aperture. TI states 86 % printed coverage; 1.34^2 / 1.45^2 = 85.4 % by my arithmetic (TI may round differently).",
+  "thermal_vias": "Optional (note 6, p.58): 4 vias, Ø0.2 drill, at (±0.475, ±0.475) inside pad 17; TI recommends vias under paste be filled, plugged or tented. The datasheet asks to solder the pad to a heat-spreading power or ground plane (Table 5-1 note 1, p.3; §9.3, p.48).",
+  "body": {
+   "x": 3.1,
+   "y": 3.1,
+   "h_max": 1.0
+  },
+  "pin1": "Pad 1 (FB-) at (-1.4, +0.75), top of the left column; counter-clockwise 1-4 left, 5-8 bottom, 9-12 right, 13-16 top. Package: 'PIN 1 INDEX AREA' top-left on the top surface; optional pin-1 chamfer on the exposed pad (p.57).",
+  "min_pad_gap_mm": 0.26,
+  "flags": [
+   "Package drawing used: RGT0016A (4219032/A). The TPS62130 datasheet carries RGT0016C, so the two RGT land patterns are separate drawings. Per group A's A_power.json, TI_RGT0016C has the same 16 signal pads (0.6 x 0.24 at ±1.4, 0.5 pitch) but a 1.68 mm exposed pad versus 1.45 mm here, so the two parts should keep separate footprints.",
+   "Pad 17 is not listed in Table 5-1; its number comes from the drawings (p.57-59). Table 5-1 note 1 (p.3) and §9.3 (p.48): the pad is electrically isolated from the die and must be connected to a power or ground plane, not floated. GND is the simplest choice even if Vs- is a negative rail.",
+   "Table 5-1 lists an NC row with pin number '—': there is no NC pin on this package.",
+   "Min pad gap 0.26 mm between adjacent signal pads (0.5 pitch, 0.24 pads); signal pad to EP 0.375 mm.",
+   "If the part were built on RGT0016H instead (the wettable flank THS4541W-Q1 drawing, p.61), the exposed pad would be 1.66, the signal pads 0.25 wide, four L-shaped corner pads A1 to A4 would be added and the vias would move to +-0.58. No TI document maps the drawing to THS4541QRGTRQ1; the evidence (W-Q1 is the wettable flank part, NiPdAu finish, RGT0016A in the catalog datasheet) favours RGT0016A (independent review)."
+  ],
+  "unverified": [
+   "Which RGT drawing applies to THS4541QRGTRQ1 is inferred, not stated. SLOS930C p.57-62 carries both RGT0016A (EP 1.45, pads 0.24) and RGT0016H (EP 1.66, pads 0.25, wettable-flank step '0.1 MIN', section A-A) without mapping them to orderables. RGT0016A is taken for the non-W part because RGT0016H has the wettable-flank features and the catalog THS4541 datasheet SLOS375B carries only RGT0016A. TI's part page links only the generic RGT view MPQF119H (4203495), which does not settle it."
+  ]
+ },
+ {
+  "footprint": "TI_RGC0064H_VQFN64",
+  "parts": [
+   "ADS4245IRGCR",
+   "ADS4225IRGCT"
+  ],
+  "refs": [
+   "U501"
+  ],
+  "symbol": "ADS4245_RGC",
+  "source": {
+   "doc": "TI 'ADS42xx Dual-Channel, 14-Bit, 12-Bit, 160, 125, 65 MSPS Ultralow-Power ADC' datasheet (ADS4222/25/26/42/45/46), SBAS533E",
+   "rev": "Rev. E, March 2011, revised February 2023; package drawing RGC0064H 4219011/A 05/2018",
+   "url": "https://www.ti.com/lit/ds/symlink/ads4245.pdf (same SBAS533E document)",
+   "land_pattern_page": "p.96 EXAMPLE BOARD LAYOUT RGC0064H, 'Land Pattern Example' (scale 10X); stencil p.97",
+   "outline_page": "p.95 PACKAGE OUTLINE RGC0064H VQFN 9x9; pinout p.5 Figures 6-1 (ADS4245) and 6-2 (ADS4225), Table 6-1 p.5-6"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -4.4,
+    "y": 3.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -4.4,
+    "y": 3.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -4.4,
+    "y": 2.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -4.4,
+    "y": 2.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": -4.4,
+    "y": 1.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": -4.4,
+    "y": 1.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": -4.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": -4.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "9",
+    "x": -4.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": -4.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": -4.4,
+    "y": -1.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "12",
+    "x": -4.4,
+    "y": -1.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "13",
+    "x": -4.4,
+    "y": -2.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "14",
+    "x": -4.4,
+    "y": -2.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "15",
+    "x": -4.4,
+    "y": -3.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "16",
+    "x": -4.4,
+    "y": -3.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "17",
+    "x": -3.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "18",
+    "x": -3.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "19",
+    "x": -2.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "20",
+    "x": -2.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "21",
+    "x": -1.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "22",
+    "x": -1.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "23",
+    "x": -0.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "24",
+    "x": -0.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "25",
+    "x": 0.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "26",
+    "x": 0.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "27",
+    "x": 1.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "28",
+    "x": 1.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "29",
+    "x": 2.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "30",
+    "x": 2.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "31",
+    "x": 3.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "32",
+    "x": 3.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "33",
+    "x": 4.4,
+    "y": -3.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "34",
+    "x": 4.4,
+    "y": -3.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "35",
+    "x": 4.4,
+    "y": -2.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "36",
+    "x": 4.4,
+    "y": -2.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "37",
+    "x": 4.4,
+    "y": -1.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "38",
+    "x": 4.4,
+    "y": -1.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "39",
+    "x": 4.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "40",
+    "x": 4.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "41",
+    "x": 4.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "42",
+    "x": 4.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "43",
+    "x": 4.4,
+    "y": 1.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "44",
+    "x": 4.4,
+    "y": 1.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "45",
+    "x": 4.4,
+    "y": 2.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "46",
+    "x": 4.4,
+    "y": 2.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "47",
+    "x": 4.4,
+    "y": 3.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "48",
+    "x": 4.4,
+    "y": 3.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "49",
+    "x": 3.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "50",
+    "x": 3.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "51",
+    "x": 2.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "52",
+    "x": 2.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "53",
+    "x": 1.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "54",
+    "x": 1.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "55",
+    "x": 0.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "56",
+    "x": 0.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "57",
+    "x": -0.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "58",
+    "x": -0.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "59",
+    "x": -1.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "60",
+    "x": -1.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "61",
+    "x": -2.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "62",
+    "x": -2.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "63",
+    "x": -3.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "64",
+    "x": -3.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "65",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 7.4,
+    "h": 7.4,
+    "shape": "roundrect",
+    "corner_pct": 1,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -4.4,
+    "y": 3.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": 3.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": 2.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": 2.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": 1.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": 1.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": -1.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": -1.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": -2.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": -2.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": -3.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -4.4,
+    "y": -3.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -3.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -3.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -2.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -2.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -1.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -1.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 1.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 1.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 2.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 2.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 3.25,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 3.75,
+    "y": -4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 4.4,
+    "y": -3.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": -3.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": -2.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": -2.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": -1.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": -1.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": 1.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": 1.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": 2.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": 2.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": 3.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 4.4,
+    "y": 3.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 3.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 3.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 2.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 2.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 1.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 1.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -1.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -1.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -2.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -2.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -3.25,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -3.75,
+    "y": 4.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -2.9,
+    "y": 2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -2.9,
+    "y": 1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -2.9,
+    "y": 0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -2.9,
+    "y": -0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -2.9,
+    "y": -1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -2.9,
+    "y": -2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -1.74,
+    "y": 2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -1.74,
+    "y": 1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -1.74,
+    "y": 0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -1.74,
+    "y": -0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -1.74,
+    "y": -1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -1.74,
+    "y": -2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -0.58,
+    "y": 2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -0.58,
+    "y": 1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -0.58,
+    "y": 0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -0.58,
+    "y": -0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -0.58,
+    "y": -1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": -0.58,
+    "y": -2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 0.58,
+    "y": 2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 0.58,
+    "y": 1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 0.58,
+    "y": 0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 0.58,
+    "y": -0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 0.58,
+    "y": -1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 0.58,
+    "y": -2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 1.74,
+    "y": 2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 1.74,
+    "y": 1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 1.74,
+    "y": 0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 1.74,
+    "y": -0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 1.74,
+    "y": -1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 1.74,
+    "y": -2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 2.9,
+    "y": 2.9,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 2.9,
+    "y": 1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 2.9,
+    "y": 0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 2.9,
+    "y": -0.58,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 2.9,
+    "y": -1.74,
+    "w": 0.96,
+    "h": 0.96
+   },
+   {
+    "x": 2.9,
+    "y": -2.9,
+    "w": 0.96,
+    "h": 0.96
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.07 max all around), SMD alternative (0.07 min) (p.96). Paste (p.97, 0.125 mm stencil): signal apertures equal to the pads (0.6 x 0.24 R0.05); EP 65 as a 6 x 6 array of 0.96 x 0.96 squares on a 1.16 pitch, centres at ±0.58, ±1.74, ±2.90 in x and y; TI states 61 % printed coverage (36 x 0.96^2 / 7.4^2 = 60.6 %).",
+  "thermal_vias": "Optional (note 5, p.96): 45 vias, Ø0.2 drill, inside pad 65 on a 1.16 TYP grid at x, y in {0, ±1.16, ±2.32, ±3.45} with the four corner positions (±3.45, ±3.45) empty; TI recommends vias under paste be filled, plugged or tented. The pad is internally connected to digital ground (DRGND) and must be soldered to the ground plane (§9.4.1.3, p.85; Table 6-1 'DRGND 49, PAD').",
+  "body": {
+   "x": 9.15,
+   "y": 9.15,
+   "h_max": 1.0
+  },
+  "pin1": "Pad 1 (DRVDD) at (-4.4, +3.75), top of the left column; counter-clockwise 1-16 left, 17-32 bottom, 33-48 right, 49-64 top. Package: 'PIN 1 INDEX AREA' top-left on the top surface; 'PIN 1 ID' chamfer on the exposed pad corner nearest pin 1 (p.95).",
+  "min_pad_gap_mm": 0.26,
+  "flags": [
+   "One footprint for both parts: ADS4245 (Figure 6-1) and ADS4225 (Figure 6-2) share RGC0064H and the pin frame; only the LVDS pin names differ (see ADS4245_RGC_pins.csv description column). Pins 40, 41, 60, 61 are DA0M, DA0P, DB0M, DB0P on the ADS4245 and NC ('do not connect, must be floated') on the ADS4225, so if the ADS4225 is fitted those four nets must have no other driver or termination that conflicts with a floating pin.",
+   "Exposed pad: Table 6-1 names it 'PAD' under DRGND (pins 49, PAD); the drawing numbers it 65. The symbol pin is 65 named DRGND.",
+   "Table 6-1 NC row for the ADS424x column says 'Refer to Figure 7-28, Figure 7-29, and Figure 7-45'; those are FFT and clock duty-cycle plots (p.28, p.30) with no NC guidance, so this looks like a stale cross-reference. NC pins 38, 39, 58, 59 are treated as 'do not connect, must be floated'.",
+   "Min pad gap 0.26 mm between adjacent signal pads; signal pad to EP 0.40 mm."
+  ],
+  "unverified": [
+   "Via positions at ±2.32 are not dimensioned on their own: taken as 2 x the '(1.16) TYP' pitch; the outer row/column at ±3.45 uses the '(3.45) TYP' dimension; the via count (45, corners empty) was counted on the 10X drawing (p.96) and checked by scaling (1.16 mm = 82 px, 3.45 mm = 244 px at the rendered scale).",
+   "EP corner radius: '(R0.05) TYP' on p.96 is drawn on a signal pad; applied to the EP as well (corner_pct 1 on 7.4 mm), which is negligible either way."
+  ]
+ },
+ {
+  "footprint": "FTDI_LQFP64_10X10_P050",
+  "parts": [
+   "FT2232HL-REEL"
+  ],
+  "refs": [
+   "U201"
+  ],
+  "symbol": "FT2232HL_LQFP64",
+  "source": {
+   "doc": "FTDI 'FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC Datasheet', Document No. FT_000061, Clearance No. FTDI#77",
+   "rev": "Version 2.6",
+   "url": "FTDI DS_FT2232H",
+   "land_pattern_page": "FTDI TN_166 'FTDI Example IC Footprints' v1.0 (2016-04-27), Figure 26.2 p.32, LQFP-64: pads 1.65 x 0.30 with rounded ends, 0.50 pitch, 11.15 mm between opposite pad centres. FT_000061 v2.6 Section 8 (p.57) points to TN_166 for PCB footprints. Copy from the dtsheet.com mirror; the current v1.2 (2019) could not be downloaded from ftdichip.com",
+   "outline_page": "p.58 Section 8.2 'FT2232HL, LQFP-64 Package Dimensions', Figure 8.2 (JEDEC MS-026 BCD); pinout p.8 Figure 3.1 and p.9-11 Tables 3.1-3.4"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -5.575,
+    "y": 3.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -5.575,
+    "y": 3.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -5.575,
+    "y": 2.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -5.575,
+    "y": 2.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": -5.575,
+    "y": 1.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": -5.575,
+    "y": 1.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": -5.575,
+    "y": 0.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": -5.575,
+    "y": 0.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "9",
+    "x": -5.575,
+    "y": -0.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": -5.575,
+    "y": -0.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": -5.575,
+    "y": -1.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "12",
+    "x": -5.575,
+    "y": -1.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "13",
+    "x": -5.575,
+    "y": -2.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "14",
+    "x": -5.575,
+    "y": -2.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "15",
+    "x": -5.575,
+    "y": -3.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "16",
+    "x": -5.575,
+    "y": -3.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "17",
+    "x": -3.75,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "18",
+    "x": -3.25,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "19",
+    "x": -2.75,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "20",
+    "x": -2.25,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "21",
+    "x": -1.75,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "22",
+    "x": -1.25,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "23",
+    "x": -0.75,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "24",
+    "x": -0.25,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "25",
+    "x": 0.25,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "26",
+    "x": 0.75,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "27",
+    "x": 1.25,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "28",
+    "x": 1.75,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "29",
+    "x": 2.25,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "30",
+    "x": 2.75,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "31",
+    "x": 3.25,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "32",
+    "x": 3.75,
+    "y": -5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "33",
+    "x": 5.575,
+    "y": -3.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "34",
+    "x": 5.575,
+    "y": -3.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "35",
+    "x": 5.575,
+    "y": -2.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "36",
+    "x": 5.575,
+    "y": -2.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "37",
+    "x": 5.575,
+    "y": -1.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "38",
+    "x": 5.575,
+    "y": -1.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "39",
+    "x": 5.575,
+    "y": -0.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "40",
+    "x": 5.575,
+    "y": -0.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "41",
+    "x": 5.575,
+    "y": 0.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "42",
+    "x": 5.575,
+    "y": 0.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "43",
+    "x": 5.575,
+    "y": 1.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "44",
+    "x": 5.575,
+    "y": 1.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "45",
+    "x": 5.575,
+    "y": 2.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "46",
+    "x": 5.575,
+    "y": 2.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "47",
+    "x": 5.575,
+    "y": 3.25,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "48",
+    "x": 5.575,
+    "y": 3.75,
+    "w": 1.65,
+    "h": 0.3,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "49",
+    "x": 3.75,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "50",
+    "x": 3.25,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "51",
+    "x": 2.75,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "52",
+    "x": 2.25,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "53",
+    "x": 1.75,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "54",
+    "x": 1.25,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "55",
+    "x": 0.75,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "56",
+    "x": 0.25,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "57",
+    "x": -0.25,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "58",
+    "x": -0.75,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "59",
+    "x": -1.25,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "60",
+    "x": -1.75,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "61",
+    "x": -2.25,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "62",
+    "x": -2.75,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "63",
+    "x": -3.25,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "64",
+    "x": -3.75,
+    "y": 5.575,
+    "w": 0.3,
+    "h": 1.65,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Not given by FTDI. Use the board's default NSMD mask expansion and paste apertures equal to the pads.",
+  "thermal_vias": null,
+  "body": {
+   "x": 10.1,
+   "y": 10.1,
+   "h_max": 1.6
+  },
+  "pin1": "Pad 1 (GND) at (-5.675, +3.75), top of the left column; counter-clockwise 1-16 left, 17-32 bottom, 33-48 right, 49-64 top (p.58 top view: 1 and 64 at the top-left corner, 16/17 bottom-left, 32/33 bottom-right, 48/49 top-right). Package: pin-1 dimple near the top-left corner (Figure 8.2).",
+  "min_pad_gap_mm": 0.2,
+  "flags": [
+   "IPC-7351B nominal arithmetic (pitch 0.5 <= 0.625, gull-wing Table 3-3 density B goals JT 0.35, JH 0.35, JS -0.02; F 0.05, P 0.025): lead span E/D 11.75-12.25 (CL 0.50), foot L 0.45-0.75 (CT 0.30), lead b 0.17-0.27 (CW 0.10). Smin = 11.75 - 2x0.75 = 10.25, Smax = 12.25 - 2x0.45 = 11.35, CS(RMS) = sqrt(0.50^2 + 2x0.30^2) = 0.656, Smax(RMS) = 11.35 - (1.10 - 0.656)/2 = 11.128. Z = 11.75 + 0.70 + sqrt(0.50^2 + 0.05^2 + 0.025^2) = 12.953 -> 12.95; G = 11.128 - 0.70 - sqrt(0.656^2 + 0.05^2 + 0.025^2) = 9.770 -> 9.75; X = 0.17 - 0.04 + sqrt(0.10^2 + 0.05^2 + 0.025^2) = 0.245 -> 0.25 (rounded to the nearest 0.05). Pad = (Z - G)/2 = 1.60 long x 0.25 wide, centre C/2 = (12.95 + 9.75)/4 = 5.675.",
+   "Pads reach 0.475 beyond the nominal lead tip (6.00) and their inner ends sit at 4.875, inside the 5.05 max body edge.",
+   "Min pad gap 0.25 mm between adjacent pads (0.5 pitch, 0.25 pads); corner pads 1/64 etc. are 1.0 mm apart in x and y.",
+   "FTDI gives no exposed pad on the LQFP-64; no thermal pad or vias.",
+   "Switched from the IPC-7351B derived pads (1.60 x 0.25 at +-5.675) to FTDI's TN_166 land (1.65 x 0.30 at +-5.575) after the independent review found TN_166 (Dec 20, 2026). Pad gap is now 0.20 mm."
+  ],
+  "unverified": [
+   "TN_166 v1.0 was read from a mirror; check against FTDI's current v1.2 before ordering."
+  ]
+ },
+ {
+  "footprint": "MCHP_OT_SOT23_6",
+  "parts": [
+   "93LC56BT-I/OT"
+  ],
+  "refs": [
+   "U202"
+  ],
+  "symbol": "93LC56B_OT",
+  "source": {
+   "doc": "Microchip '93AA56A/B/C, 93LC56A/B/C, 93C56A/B/C 2K Microwire Compatible Serial EEPROM' datasheet, DS21794G",
+   "rev": "DS21794G (2003-2011); outline drawing C04-028B, recommended land pattern C04-2028A",
+   "url": "Microchip DS21794G",
+   "land_pattern_page": "p.18 '6-Lead Plastic Small Outline Transistor (OT) [SOT-23]' RECOMMENDED LAND PATTERN, drawing C04-2028A",
+   "outline_page": "p.17 '6-Lead Plastic Small Outline Transistor (OT) [SOT-23]' drawing C04-028B; pinout p.2 Package Types (SOT-23 (OT)) and p.12 Table 3-1"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.95,
+    "y": -1.4,
+    "w": 0.6,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.0,
+    "y": -1.4,
+    "w": 0.6,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": 0.95,
+    "y": -1.4,
+    "w": 0.6,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 0.95,
+    "y": 1.4,
+    "w": 0.6,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 0.0,
+    "y": 1.4,
+    "w": 0.6,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": -0.95,
+    "y": 1.4,
+    "w": 0.6,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by Microchip. Use the board's default NSMD mask expansion and paste apertures equal to the pads.",
+  "thermal_vias": null,
+  "body": {
+   "x": 3.1,
+   "y": 1.8,
+   "h_max": 1.45
+  },
+  "pin1": "Drawn as Microchip shows it (p.17 and p.18): pads along x, pin 1 at (-0.95, -1.40), bottom-left, with the land-pattern pin-1 dot at the bottom-left; 1-3 along the bottom left to right, 4-6 along the top right to left. Rotating the footprint -90° (clockwise) gives the usual pin-1-top-left SOT-23 view. Package: 'PIN 1 ID BY LASER MARK' near pin 1 (p.17).",
+  "min_pad_gap_mm": 0.35,
+  "flags": [
+   "Land pattern table (p.18): E 0.95 BSC, C 2.80 NOM, X 0.60 MAX, Y 1.10 MAX, G 1.70 MIN, GX 0.35 MIN, Z 3.90 MAX. Pads built at X x Y = 0.60 x 1.10 with centres at y = ±C/2 = ±1.40; check C - Y = 1.70 = G and C + Y = 3.90 = Z, and E - X = 0.35 = GX.",
+   "Pin order on the OT package differs from the 8-pin packages: 1 DO, 2 VSS, 3 DI, 4 CLK, 5 CS, 6 VCC; there is no ORG pin on the SOT-23 (Table 3-1 p.12, Package Types p.2). The 'B' version is fixed x16 organisation (p.12 §3.5).",
+   "Min pad gap 0.35 mm within a row (GX); 1.70 mm between rows (G).",
+   "Rotation note corrected after the independent review: the usual SOT-23 view needs -90 degrees (clockwise), not +90."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "WINBOND_S_SOIC8_208MIL",
+  "parts": [
+   "W25Q128JVSIQ"
+  ],
+  "refs": [
+   "U203"
+  ],
+  "symbol": "W25Q128JVS_SOIC8",
+  "source": {
+   "doc": "Winbond 'W25Q128JV 3V 128M-bit Serial Flash Memory with Dual/Quad SPI' datasheet",
+   "rev": "Revision J, publication release date April 25, 2024",
+   "url": "Winbond W25Q128JV datasheet",
+   "land_pattern_page": "none given by Winbond; land pattern derived to IPC-7351B nominal from the outline on PDF p.68 (printed p.67)",
+   "outline_page": "PDF p.68 (printed p.67) §10.1 '8-Pin SOIC 208-mil (Package Code S)'; pinout PDF p.6 (printed p.5) Figure 1a and §3.3 table"
+  },
+  "land_pattern_status": "DERIVED (IPC-7351B nominal from outline p.67)",
+  "pads": [
+   {
+    "name": "1",
+    "x": -3.6,
+    "y": 1.905,
+    "w": 1.6,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -3.6,
+    "y": 0.635,
+    "w": 1.6,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -3.6,
+    "y": -0.635,
+    "w": 1.6,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -3.6,
+    "y": -1.905,
+    "w": 1.6,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 3.6,
+    "y": -1.905,
+    "w": 1.6,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 3.6,
+    "y": -0.635,
+    "w": 1.6,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 3.6,
+    "y": 0.635,
+    "w": 1.6,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": 3.6,
+    "y": 1.905,
+    "w": 1.6,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Not given by Winbond. Use the board's default NSMD mask expansion and paste apertures equal to the pads.",
+  "thermal_vias": null,
+  "body": {
+   "x": 5.38,
+   "y": 5.38,
+   "h_max": 2.16
+  },
+  "pin1": "Pad 1 (/CS) at (-3.60, +1.905), top of the left column; 1-4 down the left, 5-8 up the right, matching Figure 1a (top view, pin 1 top-left). The §10.1 outline is drawn rotated (leads top and bottom, 'PIN 1 INDENT' at the bottom-left); this footprint uses the Figure 1a / IPC zero orientation.",
+  "min_pad_gap_mm": 0.72,
+  "flags": [
+   "IPC-7351B nominal arithmetic (pitch 1.27 > 0.625, gull-wing Table 3-2 density B goals JT 0.35, JH 0.35, JS 0.03; F 0.05, P 0.025): lead span H 7.70-8.10 (CL 0.40), foot L 0.50-0.80 (CT 0.30), lead b 0.35-0.48 (CW 0.13). Smin = 7.70 - 1.60 = 6.10, Smax = 8.10 - 1.00 = 7.10, CS(RMS) = sqrt(0.40^2 + 2x0.30^2) = 0.583, Smax(RMS) = 7.10 - (1.00 - 0.583)/2 = 6.892. Z = 7.70 + 0.70 + sqrt(0.40^2 + 0.05^2 + 0.025^2) = 8.804 -> 8.80; G = 6.892 - 0.70 - sqrt(0.583^2 + 0.05^2 + 0.025^2) = 5.606 -> 5.60; X = 0.35 + 0.06 + sqrt(0.13^2 + 0.05^2 + 0.025^2) = 0.552 -> 0.55. Pad 1.60 x 0.55, centres at x = ±(8.80 + 5.60)/4 = ±3.60, y = ±0.635, ±1.905.",
+   "Outline table oddities (p.67): it lists both D (5.18-5.38) and D1 (5.13-5.33) and both E (5.18-5.38) and E1 (5.13-5.33) as body dimensions, with H 7.70-8.10 as the lead span; body taken as the larger 5.38 x 5.38. Its note cites JEDEC MS-012, which is the 150 mil SOIC, while this is the 208 mil EIAJ-width body; the dimensions in the table are used as printed.",
+   "Ordering suffix IQ: the Quad Enable bit QE is 'factory fixed default' 1 for 'IQ/IN' parts (§7.1.4, PDF p.17, printed p.16), so pins 3 and 7 work as IO2 and IO3 and the /WP and /HOLD functions are disabled ('When the QE bit of Status Register-2 is set for Quad I/O, the /HOLD pin function is not available', §4.4, PDF p.10).",
+   "Datasheet ambiguity on pin 7: Figure 1a and the §3.3 table name it '/HOLD or /RESET (IO3)', but §4.6 (PDF p.10) and §6.4 say a dedicated hardware /RESET pin exists only on SOIC-16 and TFBGA, and Figure 4c shows a 'HOLD/RST' bit (S23) that no section describes. Pin name kept exactly as Figure 1a; with QE = 1 on the IQ part the pin is IO3 either way.",
+   "Min pad gap 0.72 mm between adjacent pads; 5.60 mm between columns."
+  ],
+  "unverified": [
+   "Land pattern DERIVED by me, not from Winbond: check it in the Altium IPC Compliant Footprint Wizard (SOIC, 1.27 pitch, 7.90 nominal span, nominal density) before use.",
+   "IPC-7351B fillet goals (Table 3-2: JT 0.35, JH 0.35, JS 0.03) and the F = 0.05 / P = 0.025 tolerances are quoted from memory, not from a copy of the standard."
+  ]
+ },
+ {
+  "footprint": "REALTEK_QFN40_5X5_P040",
+  "parts": [
+   "RTL8211F-CG"
+  ],
+  "refs": [
+   "U701"
+  ],
+  "symbol": "RTL8211F_QFN40",
+  "source": {
+   "doc": "Realtek 'RTL8211F(I)-CG / RTL8211FD(I)-CG Integrated 10/100/1000M Ethernet Precision Transceiver' datasheet, Track ID JATR-8275-15",
+   "rev": "Rev. 1.7, 28 December 2016",
+   "url": "copy from chipdip, DOC042595102",
+   "land_pattern_page": "none given by Realtek; land pattern derived to IPC-7351B nominal from the outline on PDF p.68 (printed p.61)",
+   "outline_page": "PDF p.68 (printed p.61) §11 Mechanical Dimensions and §11.1 notes table; pinout PDF p.13 (printed p.6) Figure 4, pin tables PDF p.14-18 (printed p.7-11) Tables 1-9"
+  },
+  "land_pattern_status": "DERIVED (IPC-7351B nominal from outline p.61)",
+  "pads": [
+   {
+    "name": "1",
+    "x": -2.425,
+    "y": 1.8,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -2.425,
+    "y": 1.4,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -2.425,
+    "y": 1.0,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -2.425,
+    "y": 0.6,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": -2.425,
+    "y": 0.2,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": -2.425,
+    "y": -0.2,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": -2.425,
+    "y": -0.6,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": -2.425,
+    "y": -1.0,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "9",
+    "x": -2.425,
+    "y": -1.4,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": -2.425,
+    "y": -1.8,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": -1.8,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "12",
+    "x": -1.4,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "13",
+    "x": -1.0,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "14",
+    "x": -0.6,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "15",
+    "x": -0.2,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "16",
+    "x": 0.2,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "17",
+    "x": 0.6,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "18",
+    "x": 1.0,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "19",
+    "x": 1.4,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "20",
+    "x": 1.8,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "21",
+    "x": 2.425,
+    "y": -1.8,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "22",
+    "x": 2.425,
+    "y": -1.4,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "23",
+    "x": 2.425,
+    "y": -1.0,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "24",
+    "x": 2.425,
+    "y": -0.6,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "25",
+    "x": 2.425,
+    "y": -0.2,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "26",
+    "x": 2.425,
+    "y": 0.2,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "27",
+    "x": 2.425,
+    "y": 0.6,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "28",
+    "x": 2.425,
+    "y": 1.0,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "29",
+    "x": 2.425,
+    "y": 1.4,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "30",
+    "x": 2.425,
+    "y": 1.8,
+    "w": 0.8,
+    "h": 0.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "31",
+    "x": 1.8,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "32",
+    "x": 1.4,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "33",
+    "x": 1.0,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "34",
+    "x": 0.6,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "35",
+    "x": 0.2,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "36",
+    "x": -0.2,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "37",
+    "x": -0.6,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "38",
+    "x": -1.0,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "39",
+    "x": -1.4,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "40",
+    "x": -1.8,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "41",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 3.6,
+    "h": 3.6,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -2.425,
+    "y": 1.8,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": -2.425,
+    "y": 1.4,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": -2.425,
+    "y": 1.0,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": -2.425,
+    "y": 0.6,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": -2.425,
+    "y": 0.2,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": -2.425,
+    "y": -0.2,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": -2.425,
+    "y": -0.6,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": -2.425,
+    "y": -1.0,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": -2.425,
+    "y": -1.4,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": -2.425,
+    "y": -1.8,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": -1.8,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": -1.4,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": -1.0,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": -0.6,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": -0.2,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": 0.2,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": 0.6,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": 1.0,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": 1.4,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": 1.8,
+    "y": -2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": 2.425,
+    "y": -1.8,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": 2.425,
+    "y": -1.4,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": 2.425,
+    "y": -1.0,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": 2.425,
+    "y": -0.6,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": 2.425,
+    "y": -0.2,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": 2.425,
+    "y": 0.2,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": 2.425,
+    "y": 0.6,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": 2.425,
+    "y": 1.0,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": 2.425,
+    "y": 1.4,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": 2.425,
+    "y": 1.8,
+    "w": 0.8,
+    "h": 0.2
+   },
+   {
+    "x": 1.8,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": 1.4,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": 1.0,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": 0.6,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": 0.2,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": -0.2,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": -0.6,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": -1.0,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": -1.4,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": -1.8,
+    "y": 2.425,
+    "w": 0.2,
+    "h": 0.8
+   },
+   {
+    "x": -1.2,
+    "y": -1.2,
+    "w": 1.0,
+    "h": 1.0
+   },
+   {
+    "x": -1.2,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   },
+   {
+    "x": -1.2,
+    "y": 1.2,
+    "w": 1.0,
+    "h": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": -1.2,
+    "w": 1.0,
+    "h": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 1.2,
+    "w": 1.0,
+    "h": 1.0
+   },
+   {
+    "x": 1.2,
+    "y": -1.2,
+    "w": 1.0,
+    "h": 1.0
+   },
+   {
+    "x": 1.2,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   },
+   {
+    "x": 1.2,
+    "y": 1.2,
+    "w": 1.0,
+    "h": 1.0
+   }
+  ],
+  "mask": "Not given by Realtek. Signal pads NSMD with the board's default expansion. EP paste is not specified: a reduced, windowed EP aperture (IPC-7525 style, about 50-80 % coverage) should be chosen at layout; signal apertures equal to the pads.",
+  "thermal_vias": "Not given by Realtek. The E-Pad (pin 41) is analog and digital ground (Table 9, printed p.11) and needs a solid connection to the ground plane; a via array inside the EP is a layout decision, with vias under paste filled, plugged or tented.",
+  "body": {
+   "x": 5.0,
+   "y": 5.0,
+   "h_max": 0.9
+  },
+  "pin1": "Pad 1 (MDIP0) at (-2.425, +1.80), top of the left column; counter-clockwise 1-10 left, 11-20 bottom, 21-30 right, 31-40 top (IPC zero orientation, matching the §11 top view with the 'PIN#1 IDENTIFY: Laser Mark' at the top-left and the bottom view with pin 1 / pin 40 at one corner). Figure 4 (printed p.6) shows the same pinout rotated 90° (pin 1 at the left end of the bottom row, pin 40 at the bottom of the left column).",
+  "min_pad_gap_mm": 0.177,
+  "flags": [
+   "IPC-7351B nominal arithmetic (QFN density B goals JT 0.30, JH 0.00, JS -0.04; F 0.05, P 0.025): body D/E 5.00 BSC with no tolerance given (CL taken as 0), terminal L 0.30-0.50 (CT 0.20), b 0.15-0.25 (CW 0.10). Smin = 5.00 - 1.00 = 4.00, Smax = 5.00 - 0.60 = 4.40, CS(RMS) = sqrt(0 + 2x0.20^2) = 0.283, Smax(RMS) = 4.40 - (0.40 - 0.283)/2 = 4.341. Z = 5.00 + 0.60 + sqrt(0.05^2 + 0.025^2) = 5.656 -> 5.65; G = 4.341 - 0 - sqrt(0.283^2 + 0.05^2 + 0.025^2) = 4.053 -> 4.05; X = 0.15 - 0.08 + sqrt(0.10^2 + 0.05^2 + 0.025^2) = 0.185 -> 0.20. Pad 0.80 x 0.20 at ±(5.65 + 4.05)/4 = ±2.425, pitch 0.40, positions ±0.2, ±0.6, ±1.0, ±1.4, ±1.8.",
+   "Sensitivity: had Realtek given D/E 5.00 ±0.10, Z would be 5.70 and G 4.00 (pad 0.85 long at the same ±2.425 centre).",
+   "Exposed pad land = D2/E2 nominal 3.60 x 3.60 (range 3.45-3.75). Gap from the signal pad inner ends (2.025) to the EP edge (1.80) is 0.225 mm; a 3.75 EP land would cut it to 0.15 mm.",
+   "Corner pads (for example 1 and 40, 10 and 11) are 0.125 mm apart in both x and y, a 0.177 mm diagonal gap, which is the footprint minimum; adjacent pads along a side are 0.20 mm apart. If the board's rules need more, chamfer or shorten the inner corners of the end pads.",
+   "Strap pins (RXD0-3, RXC, RXCTL, LED0-2) are latched at power-up or reset; §7.8 (printed p.16) asks for an external pull-up or pull-down on each, and §7.9 (printed p.17) says they must not be tied directly to GND or VCC (4.7 k example).",
+   "With only the internal pulls, the straps would give PHYAD = 001, PLLOFF 0, TXDLY 0, RXDLY 1, CFG_EXT 0 (internal LDO) and CFG_LDO[1:0] = 01, which is a 2.5 V RGMII I/O pad. The board must strap these to match the FPGA bank voltage (Tables 6, 7, 11, printed p.9-10 and p.16-17).",
+   "Pin 30 is REG_OUT (1.0 V switching regulator output, needs a 2.2 or 4.7 µH inductor) on the RTL8211F-CG; the name LDO_OUT applies to the RTL8211FD (Table 8, printed p.10).",
+   "ENGINEERING CHOICE (Dec 20, 2026): Realtek gives no stencil guidance, so the 3.6 mm exposed pad gets a 3 x 3 windowpane of 1.0 mm squares on a 1.2 mm pitch (9.0 / 12.96 = 69 percent coverage) to limit voids and float; the signal pads keep 1:1 paste."
+  ],
+  "unverified": [
+   "Land pattern DERIVED by me, not from Realtek: check it in the Altium IPC Compliant Footprint Wizard (QFN 5x5, 0.4 pitch, nominal density) before use.",
+   "IPC-7351B QFN fillet goals (JT 0.30, JH 0.00, JS -0.04 at density B) and the F = 0.05 / P = 0.025 tolerances are quoted from memory, not from a copy of the standard.",
+   "Realtek gives the body as 5.00 BSC with no tolerance, and A3 0.20 REF; the EP land size (3.60 nominal) is my choice.",
+   "Exposed pad paste windowpane is an engineering choice, not a Realtek value."
+  ]
+ }
+]

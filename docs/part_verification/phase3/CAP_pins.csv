@@ -1,0 +1,3 @@
+pin,name,type,active_low,strap,description,source
+1,1,passive,-,-,"Capacitor terminal, unpolarised MLCC (pad 1 at -x).","Murata GRM reference sheets '2. Land Dimensions' Table 2 (GRM188/GRM21B, Jun. 2026); unpolarised MLCC per the verified GaN_Joint_Drive F_chip_passives.json C0402-C1210 entries (not re-read here)"
+2,2,passive,-,-,"Capacitor terminal, unpolarised MLCC (pad 2 at +x).","Murata GRM reference sheets '2. Land Dimensions' Table 2 (GRM188/GRM21B, Jun. 2026); unpolarised MLCC per the verified GaN_Joint_Drive F_chip_passives.json C0402-C1210 entries (not re-read here)"

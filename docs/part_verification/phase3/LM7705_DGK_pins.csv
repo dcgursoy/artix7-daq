@@ -1,0 +1,9 @@
+pin,name,type,active_low,strap,description,source
+1,CF+,analog,no,no,CFLY positive capacitor connection (written C with subscript F+ in the datasheet),"SNVS420D Rev D (May 2018) Pin Functions table and DGK pinout, PDF p.3"
+2,VSS,ground,no,no,Power ground (V with subscript SS),"SNVS420D Rev D (May 2018) Pin Functions table and DGK pinout, PDF p.3"
+3,SD,input,no,no,"Shutdown. Low turns the device on, high turns it off","SNVS420D Rev D (May 2018) Pin Functions table and DGK pinout, PDF p.3"
+4,VDD,power,no,no,Positive supply voltage (V with subscript DD),"SNVS420D Rev D (May 2018) Pin Functions table and DGK pinout, PDF p.3"
+5,VSS,ground,no,no,"Power ground, same name as pin 2","SNVS420D Rev D (May 2018) Pin Functions table and DGK pinout, PDF p.3"
+6,VOUT,output,no,no,"Output voltage, the negative rail (V with subscript OUT)","SNVS420D Rev D (May 2018) Pin Functions table and DGK pinout, PDF p.3"
+7,CRES,analog,no,no,Reserve capacitor connection (C with subscript RES),"SNVS420D Rev D (May 2018) Pin Functions table and DGK pinout, PDF p.3"
+8,CF-,analog,no,no,CFLY negative capacitor connection (C with subscript F-),"SNVS420D Rev D (May 2018) Pin Functions table and DGK pinout, PDF p.3"

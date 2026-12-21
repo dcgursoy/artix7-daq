@@ -1,0 +1,3 @@
+pin,name,type,active_low,strap,description,source
+1,1,passive,-,-,"Resistor terminal, unpolarised (pad 1 at -x).","Yageo 'Chip Resistors Mounting' V.10 (Feb. 13, 2018) p.4 Fig. 4; unpolarised per the verified GaN_Joint_Drive F_chip_passives.json R0402 entry (not re-read here)"
+2,2,passive,-,-,"Resistor terminal, unpolarised (pad 2 at +x).","Yageo 'Chip Resistors Mounting' V.10 (Feb. 13, 2018) p.4 Fig. 4; unpolarised per the verified GaN_Joint_Drive F_chip_passives.json R0402 entry (not re-read here)"

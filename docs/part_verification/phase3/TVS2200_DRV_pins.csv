@@ -1,0 +1,8 @@
+pin,name,type,active_low,strap,description,source
+1,GND,ground,no,no,Ground,"SLVSED5C Rev C (Aug 2023) Table 6-1 and Figure 6-1 (bottom view), PDF p.3"
+2,GND,ground,no,no,Ground,"SLVSED5C Rev C (Aug 2023) Table 6-1 and Figure 6-1 (bottom view), PDF p.3"
+3,GND,ground,no,no,Ground,"SLVSED5C Rev C (Aug 2023) Table 6-1 and Figure 6-1 (bottom view), PDF p.3"
+4,IN,input,no,no,ESD and surge protected channel,"SLVSED5C Rev C (Aug 2023) Table 6-1 and Figure 6-1 (bottom view), PDF p.3"
+5,IN,input,no,no,ESD and surge protected channel,"SLVSED5C Rev C (Aug 2023) Table 6-1 and Figure 6-1 (bottom view), PDF p.3"
+6,IN,input,no,no,ESD and surge protected channel,"SLVSED5C Rev C (Aug 2023) Table 6-1 and Figure 6-1 (bottom view), PDF p.3"
+7,Exposed thermal pad,ground,no,no,"Ground. Figure 6-1 labels this pad 7 and GND, Table 6-1 lists it without a number","SLVSED5C Rev C (Aug 2023) Table 6-1 and Figure 6-1 (bottom view), PDF p.3, pad number also on DRV0006A stencil PDF p.20"

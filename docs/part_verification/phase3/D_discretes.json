@@ -1,0 +1,1398 @@
+[
+ {
+  "footprint": "COILCRAFT_XGL4030_SMD4040",
+  "parts": [
+   "XGL4030-222MEC"
+  ],
+  "refs": [
+   "L101",
+   "L102",
+   "L103",
+   "L104",
+   "L701"
+  ],
+  "symbol": "XGL4030",
+  "source": {
+   "doc": "Coilcraft 'Shielded Power Inductors - XGL4030' datasheet: Document 1575-1 (ratings), 1575-2/-3 (L vs current), 1575-4 (Typical L vs Frequency + dimensions + Recommended Land Pattern)",
+   "rev": "Document 1575-1 to 1575-4, all Revised 02/19/26 (4 pages)",
+   "url": "https://www.coilcraft.com/getmedia/032d9c73-4222-482f-b6bc-7808590e27c9/xgl4030.pdf",
+   "land_pattern_page": "PDF p.4 (Document 1575-4) 'Recommended Land Pattern': 0.038 in / 0,98 mm pad width, 0.134 / 3,4 pad length, 0.093 / 2,37 centre-to-centre",
+   "outline_page": "PDF p.4 (Document 1575-4): 0.157 +/-0.012 / 4,0 +/-0,3 square; 0.122 / 3,1 max* height; terminals 0.032 +/-0.002 / 0,82 +/-0,05 wide, 0.062 +/-0.010 / 1,57 +/-0,25 apart (inner edges), 0.128 / 3,25 typ long; top-view bar = 'direction of terminals and start (short) lead'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": 1.185,
+    "y": 0.0,
+    "w": 0.98,
+    "h": 3.4,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.185,
+    "y": 0.0,
+    "w": 0.98,
+    "h": 3.4,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by Coilcraft. Copper-defined (NSMD) pads with the board default mask expansion; no stencil recommendation (paste 1:1 with the pads is the default).",
+  "thermal_vias": null,
+  "body": {
+   "x": 4.3,
+   "y": 4.3,
+   "h_max": 3.1
+  },
+  "pin1": "Pad 1 = start (short) lead = the terminal under the marking bar, at +x (right) where Coilcraft's top view draws the bar (bar at about +1.4 mm on a 4.0 mm body, over the right terminal). Coilcraft prints no terminal numbers; pad 2 = finish lead at -x. Silkscreen a bar or dot on the pad-1 side.",
+  "min_pad_gap_mm": 1.39,
+  "flags": [
+   "2.37 is a centre-to-centre dimension: its dashed extension lines run through the pad centres (400 dpi render: pads at 202-279 px and 391-469 px, extension lines at 240 and 430 px). Pad x = +/-2.37/2 = +/-1.185; inner gap 2.37 - 0.98 = 1.39; outer span 2.37 + 0.98 = 3.35.",
+   "Terminal coverage: terminal inner edges at +/-1.57/2 = +/-0.785, outer edges at +/-(0.785 + 0.82) = +/-1.605; pads span +/-0.695 to +/-1.675, so 0.09 mm margin inside and 0.07 mm outside. Pad length 3.4 vs terminal length 3.25 typ.",
+   "Pad numbering is a proposal: Coilcraft does not number the terminals. Pad 1 = start (short) lead, which Coilcraft says to connect to the high dv/dt node 'for lowest EMI' (p.4): put the buck SW node on pad 1. Polarity affects EMI only, not function; the JLCPCB placement rotation must put the part's bar over pad 1.",
+   "Height 3.1 max applies to the standard 'E' tin-silver termination (part ends ...MEC). The '*' note (p.4) applies to the optional tin-lead and tin-silver-copper terminations: mounted-part dimensions, up to 0.13 mm more before mounting. Not relevant to XGL4030-222MEC.",
+   "Coilcraft prints the land pattern in inch/mm with decimal commas (0,98 / 3,4 / 2,37); values read as 0.98 / 3.4 / 2.37 mm."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "YXC_YSO230LR_3225_6PAD",
+  "parts": [
+   "OB3225125MLDB6SI-00",
+   "OB2EL89CLIB112YLC-100M"
+  ],
+  "refs": [
+   "Y601",
+   "Y602"
+  ],
+  "symbol": "YSO230LR_3225",
+  "source": {
+   "doc": "YXC 'Differential Oscillator YSO230LR' series datasheet (4 pages, www.yxc.hk; scanned, no text layer, read from the page images)",
+   "rev": "No document number, revision or date printed",
+   "url": "https://www.lcsc.com/datasheet/C5173622.pdf (LCSC datasheet page for OB3225125MLDB6SI-00); same series sheet listed for C27636948: https://www.lcsc.com/datasheet/lcsc_datasheet_2407091531_YXC-Crystal-Oscillators-OB2EL89CLIB112YLC-100M_C27636948.pdf",
+   "land_pattern_page": "p.2 'Dimensions and Recommended Land Pattern', row '3.2*2.5mm', right column 'Recommended soldering Pattern' (2.4, 0.9, 1.1, 0.5)",
+   "outline_page": "p.2 same row, left column: Top View 3.2+/-0.1 x 2.5+/-0.1 (#1 #2 #3 bottom, #6 #5 #4 top), Side View 1.2Max, Bottom View terminal pitch 1.2, terminal 0.6 x 0.8; pinout p.2 'Pin Dimension' table and 'Figure 1. Pin Assignments' (Top View)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.2,
+    "y": -0.8,
+    "w": 0.9,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.0,
+    "y": -0.8,
+    "w": 0.9,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": 1.2,
+    "y": -0.8,
+    "w": 0.9,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 1.2,
+    "y": 0.8,
+    "w": 0.9,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 0.0,
+    "y": 0.8,
+    "w": 0.9,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": -1.2,
+    "y": 0.8,
+    "w": 0.9,
+    "h": 1.1,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by YXC. Copper-defined (NSMD) pads with the board default mask expansion; no stencil recommendation.",
+  "thermal_vias": null,
+  "body": {
+   "x": 3.3,
+   "y": 2.6,
+   "h_max": 1.2
+  },
+  "pin1": "Pad 1 (OE) at (-1.2, -0.8), bottom-left; counter-clockwise 1-2-3 along the bottom, 4-5-6 right to left along the top, as the p.2 3225 Top View numbers them. The land-pattern drawing shows the package's chamfered pin-1 terminal (dashed) on the bottom-left pad; the bottom view shows #1 top-left with the chamfer (mirror image). Figure 1 (portrait) is the same order rotated 90 degrees: 1 OE, 2 NC, 3 GND down the left, 4 OUT+, 5 OUT-, 6 VDD up the right.",
+  "min_pad_gap_mm": 0.3,
+  "flags": [
+   "Arithmetic: 2.4 runs between the centres of the two outer pads (extension lines through the pad centres), so the pitch is 1.2, the same as the bottom-view terminal pitch 1.2. 0.9 = pad width (x), 1.1 = pad height (y, its extension lines are the bottom pad's edges), 0.5 = gap between the two rows. Pad centres x = -1.2, 0, +1.2; y = +/-(0.5/2 + 1.1/2) = +/-0.80. Pattern extent 3.3 x 2.7. Gap between pads in a row 1.2 - 0.9 = 0.30.",
+   "The drawing is not to scale: at the 2.4 mm scale the drawn pads measure about 0.63 x 0.78 mm and the row gap about 0.39 mm. The labelled values are used.",
+   "Used the '3.2*2.5mm' row; the sheet also gives 2.5*2.0, 5.0*3.2 and 7.0*5.0 patterns, which differ.",
+   "OE (pin 1): VIH 70 % VDD min, VIL 30 % VDD max; OE = GND is the disabled state (10 uA max disable current); current consumption is specified with OE = VDD (p.1). The sheet does not say whether OE has an internal pull-up (the p.3/p.4 test circuits switch OE between H, OPEN and L without a stated result for OPEN): tie OE to VDD.",
+   "NC (pin 2) is left unconnected (marked X) in all p.3/p.4 test circuits.",
+   "Bypass 0.01 uF to 0.1 uF between VDD and GND as close as possible to the part (p.2 notes; p.3 note 1 'or higher ... is required').",
+   "One footprint and one pin table cover both Y601 (125 MHz) and Y602 (100 MHz)."
+  ],
+  "unverified": [
+   "The datasheet has no ordering-code table, so neither MPN can be decoded from it. The 3225 package comes from '3225' in OB3225125MLDB6SI-00 and from the JLCPCB/LCSC package field 'SMD3225-6P' for both C5173622 and C27636948 (docs/parts.csv). design_log.md says JLCPCB links this same YSO230LR sheet for C27636948; I did not compare that PDF with the local copy.",
+   "Terminal positions on the package bottom are not dimensioned from the body edge (only the 1.2 pitch and the 0.6 x 0.8 terminal size), so the pad-to-terminal overlap cannot be checked exactly. With terminals at the package edge (y 0.45 to 1.25) the 0.25 to 1.35 pads leave 0.2 mm inside and 0.1 mm outside; in x the pads (+/-0.45 around each terminal centre) leave 0.15 mm each side of the 0.6 mm terminal.",
+   "No document revision is available to cite; check the sheet again if YXC or LCSC updates it."
+  ]
+ },
+ {
+  "footprint": "HOSONIC_HCX-3SB_3225_4PAD",
+  "parts": [
+   "E3SB12E00004KE"
+  ],
+  "refs": [
+   "Y201"
+  ],
+  "symbol": "E3SB_XTAL",
+  "source": {
+   "doc": "Hosonic Electronic Co. 'SMD Crystal Unit Specifications', Hosonic P/N E3SB12E00004KE, 3225 Seam Sealing Crystal, 12.000000 MHz, package type HCX-3SB (customer field: LCSC)",
+   "rev": "Version 10C0, issue date 2015/9/6; revised record Rev 1.0 2015-09-06 initial release; form HOS-4-058 Ver. C/0 (9 pages)",
+   "url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2106062307_Hosonic-Elec-E3SB12E00004KE_C2757519.pdf",
+   "land_pattern_page": "p.4 'Recommended Solder Pattern' (x: 1.40 / 0.80 / 1.40; y: 1.20 / 0.40 / 1.20)",
+   "outline_page": "p.4 'Outline Dimensions': 3.20+/-0.10 x 2.50+/-0.10, 0.75MAX; 'Top View' terminals 1.00 x 0.90 with 1.20 / 0.70 gaps; 'Pin / Connection' table (#1,#3 X'tal; #2,#4 GND)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.1,
+    "y": -0.8,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 1.1,
+    "y": -0.8,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": 1.1,
+    "y": 0.8,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -1.1,
+    "y": 0.8,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by Hosonic. Copper-defined (NSMD) pads with the board default mask expansion; no stencil recommendation.",
+  "thermal_vias": null,
+  "body": {
+   "x": 3.3,
+   "y": 2.6,
+   "h_max": 0.75
+  },
+  "pin1": "Pad 1 (X'tal) at (-1.1, -0.8), bottom-left; counter-clockwise 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left, as both p.4 drawings number them. The pin-1 terminal has a chamfered corner (p.4 Top View); the lid marking (12.000, logo, date code) has no pin-1 mark, so add a silkscreen dot.",
+  "min_pad_gap_mm": 0.4,
+  "flags": [
+   "Pin assignment confirmed: p.4 table 'Pin / Connection': #1,#3 = X'tal, #2,#4 = GND; the p.4 Top View draws the crystal blank between #1 and #3 (diagonal). The lid outline drawing and the terminal drawing ('Top View') both put #1 bottom-left, so they agree.",
+   "Arithmetic: pad centres x = +/-(0.80/2 + 1.40/2) = +/-1.10, y = +/-(0.40/2 + 1.20/2) = +/-0.80; pattern extent 3.60 x 2.80. Terminals (p.4 Top View): x from 1.20/2 = 0.60 to 1.60 (1.00 from the edge), y from 0.70/2 = 0.35 to 1.25 (0.90 from the edge); the pads (x 0.40 to 1.80, y 0.20 to 1.40) overlap them by 0.20 in x and 0.15 in y on each side.",
+   "Smallest gap 0.40 mm, between the rows: each crystal pad (1, 3) sits 0.40 mm from a GND pad (4, 2).",
+   "The solder-pattern drawing carries no pad numbers; it is symmetric, so pad numbering follows the Top View."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "HRO_TYPE-C-31-M-12_USBC16",
+  "parts": [
+   "TYPE-C-31-M-12"
+  ],
+  "refs": [
+   "J101"
+  ],
+  "symbol": "TYPE-C-31-M-12",
+  "source": {
+   "doc": "Korean Hroparts (HRO Electronics Co., Ltd) product drawing, PART NO. TYPE-C-31-M-12 (title field reads 'DETECTOR SWITCHS', a template leftover); 1 sheet with top/front/side/bottom views, recommended PCB layout, pin table and notes",
+   "rev": "Rev. A 'NEW'; drawn LIUCAN 2020.12.08; unit mm, scale 1:1, sheet 1 of 1; general tolerances ~5: +/-0.10, 5~10: +/-0.15, 10~30: +/-0.20",
+   "url": "https://www.lcsc.com/datasheet/C165948.pdf (LCSC datasheet page for C165948; the PDF itself was saved earlier as the local copy)",
+   "land_pattern_page": "p.1 'RECOMMEND P.C.B LAYOUT(COMPONENT SIDE)', 'TOLERANCE FOR PCB LAYOUT IS +/- 0.05'",
+   "outline_page": "p.1: top view 8.94 x 7.35, contacts 0.40+/-0.10 beyond the rear, '16-0.20+/-0.05' tails; front view shell 8.34 +0.06/-0.02 x 2.56+/-0.04, '2-o0.50' pegs at 5.78, 8.64; side view 2.60, 6.77, '2-0.80', '2-1.10', '4-1.01', 3.26; bottom view tail pitches 0.50/1.50/2.50/3.50/4.55/5.05/6.15/6.65 and 6.28; pin table 'PIN / SIGNAL NAME'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "A1",
+    "x": -3.2,
+    "y": 3.675,
+    "w": 0.6,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "B12",
+    "x": -3.2,
+    "y": 3.675,
+    "w": 0.6,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "A4",
+    "x": -2.4,
+    "y": 3.675,
+    "w": 0.6,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "B9",
+    "x": -2.4,
+    "y": 3.675,
+    "w": 0.6,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "B8",
+    "x": -1.75,
+    "y": 3.675,
+    "w": 0.3,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "A5",
+    "x": -1.25,
+    "y": 3.675,
+    "w": 0.3,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "B7",
+    "x": -0.75,
+    "y": 3.675,
+    "w": 0.3,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "A6",
+    "x": -0.25,
+    "y": 3.675,
+    "w": 0.3,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "A7",
+    "x": 0.25,
+    "y": 3.675,
+    "w": 0.3,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "B6",
+    "x": 0.75,
+    "y": 3.675,
+    "w": 0.3,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "A8",
+    "x": 1.25,
+    "y": 3.675,
+    "w": 0.3,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "B5",
+    "x": 1.75,
+    "y": 3.675,
+    "w": 0.3,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "B4",
+    "x": 2.4,
+    "y": 3.675,
+    "w": 0.6,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "A9",
+    "x": 2.4,
+    "y": 3.675,
+    "w": 0.6,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "B1",
+    "x": 3.2,
+    "y": 3.675,
+    "w": 0.6,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "A12",
+    "x": 3.2,
+    "y": 3.675,
+    "w": 0.6,
+    "h": 1.14,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "SH1",
+    "x": -4.325,
+    "y": -1.075,
+    "w": 0.9,
+    "h": 1.7,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.6,
+     "plated": true,
+     "slot_len": 1.4
+    }
+   },
+   {
+    "name": "SH2",
+    "x": 4.325,
+    "y": -1.075,
+    "w": 0.9,
+    "h": 1.7,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.6,
+     "plated": true,
+     "slot_len": 1.4
+    }
+   },
+   {
+    "name": "SH3",
+    "x": -4.325,
+    "y": 3.105,
+    "w": 0.9,
+    "h": 2.0,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.6,
+     "plated": true,
+     "slot_len": 1.7
+    }
+   },
+   {
+    "name": "SH4",
+    "x": 4.325,
+    "y": 3.105,
+    "w": 0.9,
+    "h": 2.0,
+    "shape": "oval",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.6,
+     "plated": true,
+     "slot_len": 1.7
+    }
+   },
+   {
+    "name": "",
+    "x": -2.89,
+    "y": 2.605,
+    "w": 0.6,
+    "h": 0.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.6,
+     "plated": false,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "",
+    "x": 2.89,
+    "y": 2.605,
+    "w": 0.6,
+    "h": 0.6,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.6,
+     "plated": false,
+     "slot_len": null
+    }
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by HRO. Copper-defined (NSMD) SMD pads with the board default mask expansion. No stencil recommendation; paste on the SMD pads only (stacked pads share one aperture). The PTH shell slots are not pasted unless pin-in-paste is chosen.",
+  "thermal_vias": null,
+  "body": {
+   "x": 9.09,
+   "y": 7.5,
+   "h_max": 3.36
+  },
+  "body_note": "Nominal 8.94 x 7.35 (top view) x 3.26 above the board (side view), none toleranced; the title-block general tolerances (5~10: +/-0.15, ~5: +/-0.10) give 9.09 x 7.50 x 3.36 max. Shell 8.34 +0.06/-0.02 wide, 2.56+/-0.04 high (front view).",
+  "pin1": "No pin 1; contact A1 (GND, stacked with B12) is the left-most pad at (-3.20, +3.675) looking at the component side with the mating face toward -y (the PCB edge). Left/right order agrees with the top view (A1 left), the front view (A1 left looking into the receptacle) and the layout labels.",
+  "min_pad_gap_mm": 0.2,
+  "flags": [
+   "Frame: origin = centre of the 8.94 x 7.35 top-view outline (layout and body are both symmetric about x = 0). -y = mating face; the PCB edge is at y = -3.185 and the receptacle front face at y = -3.675, so the body overhangs the board edge by 0.49 mm. Arithmetic: front face to peg/hole line 6.28 (bottom view) = 2.60 (side view, front face to front tab) + 4.18 - 0.50 (layout); peg line to PCB edge 5.79 (layout); 6.28 - 5.79 = 0.49.",
+   "y positions from the layout: front slot centre -3.675 + 2.60 = -1.075; rear slot centre -1.075 + 4.18 = +3.105; NPTH centre 3.105 - 0.50 = 2.605; signal pad top edge 2.605 + 1.64 = 4.245; signal pad bottom edge = rear-slot centre line 3.105; pad length 4.245 - 3.105 = 1.14, pad centre y = 3.675 (= the body's rear face; tails end at 3.675 + 0.40 = 4.075, 0.17 mm inside the pad end).",
+   "x positions: narrow pads (8 x 0.30) at 0.50 pitch: +/-0.25, +/-0.75 ('1.50' = B7 to B6 centres), +/-1.25 ('2.50' = A5 to A8), +/-1.75 ('3.50' = B8 to B5); wide pads (4 x 0.60): A4/B9 and B4/A9 at +/-2.40 ('4.80'), A1/B12 and B1/A12 at +/-3.20 ('6.40'). Every pad-to-pad gap is 0.20. NPTH +/-2.89 ('5.78'); shell slots +/-4.325 ('8.65').",
+   "The '6.40' extension lines also pass within 0.02 mm of the outer edges of the two o0.60 holes (5.78 + 0.60 = 6.38). Read as the A1/B12 to B1/A12 pad pitch because the bottom view puts the A1 and B12 tails at 6.15 and 6.65 (centre 6.40) and the A4 and B9 tails at 4.55 and 5.05 (centre 4.80), and because this gives the same 0.20 gap everywhere.",
+   "Stacked pads: each 0.60 pad carries two contacts (A1+B12 GND, A4+B9 VBUS, B4+A9 VBUS, B1+A12 GND). The JSON lists two identical coincident pads per position (e.g. 'A1' and 'B12') so every symbol pin has its own pad; both always share one net. Alternative: one pad per position with the second symbol pin stacked/hidden on it.",
+   "Shell slots, plated (hatched copper ring in the drawing): front pair SH1/SH2 near the board edge, hole 0.60 x 1.40 slot, copper 0.90 x 1.70 oval; rear pair SH3/SH4 next to the contact row, hole 0.60 x 1.70 slot, copper 0.90 x 2.00 oval. Slots run along y (hole.d = width, hole.slot_len = length, same orientation as the pad's long side). Annular ring 0.15 mm all round: check against the fab's plated-slot and annular-ring minimums. Tabs: front 0.80 and rear 1.10 long (side view '2-0.80', '2-1.10') in 1.40 and 1.70 slots; they reach 1.01 below the seating plane ('4-1.01'), so they do not pass through a 1.6 mm board.",
+   "Locating pegs: two o0.60 holes, non-plated (plain circle, no copper ring in the drawing), for the 2-o0.50 pegs (front view), named NP1/NP2 (names are proposals, no symbol pins). The NPTH edge is 0.20 mm from pads A1/B12 and A4/B9 (hole top edge 2.905, pad bottom edge 3.105).",
+   "Shell slot copper to the nearest signal pad: 0.375 mm (SH3 to A1/B12, SH4 to B1/A12). Front slots to the board edge: pad edge at y = -1.925, 1.26 mm from the edge line.",
+   "Side view puts the rear tab 6.77 from the front face; the layout gives 2.60 + 4.18 = 6.78. 0.01 mm difference; the layout value (4.18) is used.",
+   "Rating (note 4-1): 5 A, 20 V; the board uses it as a 5 V / 3 A sink (power_tree.md).",
+   "Non-plated hole NP1 renamed to an empty name so it needs no symbol pin.",
+   "Non-plated hole NP2 renamed to an empty name so it needs no symbol pin."
+  ],
+  "unverified": [
+   "The rear-slot centre and the signal-pad bottom edge share one drawn line at y = 3.105; the '0.50' (to the hole line) and '4.18' (to the front slot) dimensions both start from it. The drawing does not dimension the two features separately; they are taken as coincident. The side view (4.17 tab to tab) supports 4.18 as slot-to-slot.",
+   "Plating is read from the drawing graphics only (hatched copper ring = plated slot; plain circle = non-plated hole); the drawing has no PTH/NPTH text.",
+   "The o0.60 hole callout has no count prefix and the slot widths (0.60 / 0.90) are dimensioned on the front-left slot only; both are applied to the mirrored features, which are drawn identically.",
+   "Shell pad names SH1-SH4 are proposals; HRO gives the shell no pin name or net. Tie to GND directly or through an RC (designer's choice)."
+  ]
+ },
+ {
+  "footprint": "FB0603_BLM18",
+  "parts": [
+   "BLM18PG121SN1D"
+  ],
+  "refs": [
+   "FB101",
+   "FB102",
+   "FB103"
+  ],
+  "symbol": "FB",
+  "source": {
+   "doc": "Murata reference specification 'Chip Ferrite Bead BLM18_N Series', Spec. No. JENF243A-0003AJ-01 (12 pages + 1); footprint copied from the verified GaN_Joint_Drive entry FB0603_BLM18 (docs/part_verification/phase4/F_chip_passives.json), itself from JENF243A_0021U-01 p.7 and JENF243A_0003AN-01 p.10",
+   "rev": "JENF243A-0003AJ-01 (local copy); GaN source revisions JENF243A_0021U-01 and JENF243A_0003AN-01",
+   "url": "https://www.lcsc.com/datasheet/C14709.pdf (LCSC copy is the old Murata catalog C31E12, not the reference spec); GaN source: https://pim.murata.com/asset/pim4/ferriteBeadInductortypefilter/ENFA0003_PDF_FERRITEBEADINDUCTORTYPEFILTER",
+   "land_pattern_page": "JENF243A-0003AJ-01 P.9/12 '10-1. Land pattern designing', '< For BLM18P/BLM18S/BLM18K type >': Reflow a 0.7, b 2.0, c 0.7; d table by rated current and copper thickness",
+   "outline_page": "JENF243A-0003AJ-01 P.4/12 '4. Style and Dimensions': 1.6+/-0.15 x 0.8+/-0.15, T 0.8+/-0.15 for BLM18*****SN1*, electrode 0.4+/-0.2; '5. Marking: No marking'; rating P.1/12"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "a_gap": 0.7,
+   "b_outer": 2.0,
+   "c_width": 0.7,
+   "pad_length_derived": "(2.0-0.7)/2 = 0.65"
+  },
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.675,
+    "y": 0.0,
+    "w": 0.65,
+    "h": 0.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.675,
+    "y": 0.0,
+    "w": 0.65,
+    "h": 0.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": "As GaN: land = c x (b-a)/2. JENF243A-0003AJ-01 P.9: where the connecting pattern width d exceeds c, the extra copper is covered by solder resist. BLM18PG121SN1D is rated 2000 mA at 85 C (P.1), the '1.7 to 2.5' A row: d = 1.2 / 0.7 / 0.7 mm for 18 / 35 / 70 um copper.",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.75,
+   "y": 0.95,
+   "h_max": 0.95
+  },
+  "body_note": "BLM18*****SN1*: 1.6+/-0.15 x 0.8+/-0.15, T 0.8+/-0.15 (JENF243A-0003AJ-01 P.4/12); max 1.75 x 0.95 x 0.95, same as the GaN entry.",
+  "pin1": "Pad 1 at -x. Unpolarised; no marking (P.4/12 section 5).",
+  "min_pad_gap_mm": 0.7,
+  "flags": [
+   "Re-check passed: GaN FB0603_BLM18 (0.65 x 0.70 pads at +/-0.675) = Murata reflow a 0.7 (gap), b 2.0 (outer), c 0.7 (width) on JENF243A-0003AJ-01 P.9/12 for BLM18P types: pad length (2.0 - 0.7)/2 = 0.65, centre 0.7/2 + 0.65/2 = 0.675. Copied unchanged.",
+   "Copper thickness sets d (trace width into the pad) for this 2 A part: with 35 or 70 um outer copper d = 0.7 = c (plain pads); with 18 um copper Murata asks for d = 1.2 with the extra width under solder resist. Outer copper weight for the Artix7_DAQ JLCPCB 6-layer stackup is not recorded in the architecture doc.",
+   "Revision mismatch: docs/parts.csv, design_log.md and power_tree.md cite JENF243A-0003AC-01; the local copy is JENF243A-0003AJ-01 and GaN used 0003AN-01. The land table and the BLM18PG121SN1D rating (120 ohm +/-25 %, 2000 mA at 85 C, 1000 mA at 125 C, DCR 0.05 ohm max) were read from 0003AJ-01 P.1 and P.9; the 0003AC-01 copy was not seen."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "R0402",
+  "parts": [
+   "generic chip part, MPN chosen per instance in Phase 4"
+  ],
+  "refs": [],
+  "symbol": "RES",
+  "source": {
+   "doc": "Yageo 'DATA SHEET CHIP RESISTORS Mounting' product specification",
+   "rev": "V.10, Feb. 13, 2018",
+   "url": "https://yageogroup.com/content/Resource%20Library/Product%20Guide-Catalog/yageo_PYu-R_Mount_10_19050818_343.pdf",
+   "land_pattern_page": "p.4 Fig. 4 'Single resistor chips recommended dimensions of footprints' + Table 1 'Reflow soldering footprint dimensions'",
+   "outline_page": "RC_L datasheet p.4 Table 1 / Fig. 9 (and RT datasheet p.4 Table 1 for 0.1 % parts)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "A_outer": 1.5,
+   "B_gap": 0.5,
+   "C_pad_len": 0.5,
+   "D_pad_wid": 0.6,
+   "placement_accuracy": "+/-0.15"
+  },
+  "cross_check": "Vishay D/CRCW e3 doc 20035 rev 14-Apr-2026 p.11 'Recommended solder pad dimensions' (reflow), https://www.vishay.com/docs/20035/dcrcwe3.pdf: CRCW0402 G 0.45 / Y 0.6 / X 0.6 / Z 1.65",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 0.6,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 0.6,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -0.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 0.6
+   },
+   {
+    "x": 0.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 0.6
+   }
+  ],
+  "mask": "Fig. 4 legend: hatched area = 'solder land / solder paste pattern' (paste 1:1 with land). No solder-mask definition given: use copper-defined (NSMD) pads with the board's standard mask expansion",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.1,
+   "y": 0.55,
+   "h_max": 0.4
+  },
+  "body_note": "RC0402 1.00+/-0.05 x 0.50+/-0.05 x H 0.35+/-0.05; RT0402 1.00+/-0.10 x 0.50+/-0.05 x H 0.30+/-0.05 (max values used; outline from Yageo RC_L series datasheet V.14 (Nov. 14, 2025), https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L and Yageo RT series datasheet V.17 (Feb. 12, 2026), https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L)",
+  "pin1": "Pad 1 at -x (left). Unpolarised; no pin-1 marking (0402: no marking at all; 0603+: value code only)",
+  "min_pad_gap_mm": 0.5,
+  "flags": [],
+  "unverified": [
+   "No MPN assigned: land pattern taken from Yageo's generic mounting document; re-check if a non-Yageo resistor is bought"
+  ],
+  "reuse_note": "Reused unchanged from GaN_Joint_Drive docs/part_verification/phase4/F_chip_passives.json (land pattern verified there). 'parts' and 'refs' are the GaN board's and do NOT apply to Artix7_DAQ; this board's passive refs and MPNs are not assigned yet."
+ },
+ {
+  "footprint": "R0603",
+  "parts": [
+   "generic chip part, MPN chosen per instance in Phase 4"
+  ],
+  "refs": [],
+  "symbol": "RES",
+  "source": {
+   "doc": "Yageo 'DATA SHEET CHIP RESISTORS Mounting' product specification",
+   "rev": "V.10, Feb. 13, 2018",
+   "url": "https://yageogroup.com/content/Resource%20Library/Product%20Guide-Catalog/yageo_PYu-R_Mount_10_19050818_343.pdf",
+   "land_pattern_page": "p.4 Fig. 4 'Single resistor chips recommended dimensions of footprints' + Table 1 'Reflow soldering footprint dimensions'",
+   "outline_page": "RC_L datasheet p.4 Table 1 / Fig. 9 (and RT datasheet p.4 Table 1 for 0.1 % parts)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "A_outer": 2.6,
+   "B_gap": 0.8,
+   "C_pad_len": 0.9,
+   "D_pad_wid": 0.8,
+   "placement_accuracy": "+/-0.25"
+  },
+  "cross_check": "Vishay D/CRCW e3 doc 20035 rev 14-Apr-2026 p.11 'Recommended solder pad dimensions' (reflow), https://www.vishay.com/docs/20035/dcrcwe3.pdf: CRCW0603 G 0.75 / Y 0.75 / X 1.0 / Z 2.25",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.85,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.85,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -0.85,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 0.8
+   },
+   {
+    "x": 0.85,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 0.8
+   }
+  ],
+  "mask": "Fig. 4 legend: hatched area = 'solder land / solder paste pattern' (paste 1:1 with land). No solder-mask definition given: use copper-defined (NSMD) pads with the board's standard mask expansion",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.7,
+   "y": 0.9,
+   "h_max": 0.55
+  },
+  "body_note": "RC0603/RT0603 1.60+/-0.10 x 0.80+/-0.10 x H 0.45+/-0.10 (max values used; outline from Yageo RC_L series datasheet V.14 (Nov. 14, 2025), https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L)",
+  "pin1": "Pad 1 at -x (left). Unpolarised; no pin-1 marking (0402: no marking at all; 0603+: value code only)",
+  "min_pad_gap_mm": 0.8,
+  "flags": [],
+  "unverified": [
+   "No MPN assigned: land pattern taken from Yageo's generic mounting document; re-check if a non-Yageo resistor is bought"
+  ],
+  "reuse_note": "Reused unchanged from GaN_Joint_Drive docs/part_verification/phase4/F_chip_passives.json (land pattern verified there). 'parts' and 'refs' are the GaN board's and do NOT apply to Artix7_DAQ; this board's passive refs and MPNs are not assigned yet."
+ },
+ {
+  "footprint": "R0805",
+  "parts": [
+   "generic chip part, MPN chosen per instance in Phase 4"
+  ],
+  "refs": [],
+  "symbol": "RES",
+  "source": {
+   "doc": "Yageo 'DATA SHEET CHIP RESISTORS Mounting' product specification",
+   "rev": "V.10, Feb. 13, 2018",
+   "url": "https://yageogroup.com/content/Resource%20Library/Product%20Guide-Catalog/yageo_PYu-R_Mount_10_19050818_343.pdf",
+   "land_pattern_page": "p.4 Fig. 4 'Single resistor chips recommended dimensions of footprints' + Table 1 'Reflow soldering footprint dimensions'",
+   "outline_page": "RC_L datasheet p.4 Table 1 / Fig. 9 (and RT datasheet p.4 Table 1 for 0.1 % parts)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "A_outer": 3.0,
+   "B_gap": 1.2,
+   "C_pad_len": 0.9,
+   "D_pad_wid": 1.2,
+   "placement_accuracy": "+/-0.25"
+  },
+  "cross_check": "Vishay D/CRCW e3 doc 20035 rev 14-Apr-2026 p.11 'Recommended solder pad dimensions' (reflow), https://www.vishay.com/docs/20035/dcrcwe3.pdf: CRCW0805 G 1.0 / Y 0.95 / X 1.45 / Z 2.9",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.05,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 1.05,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.05,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 1.2
+   },
+   {
+    "x": 1.05,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 1.2
+   }
+  ],
+  "mask": "Fig. 4 legend: hatched area = 'solder land / solder paste pattern' (paste 1:1 with land). No solder-mask definition given: use copper-defined (NSMD) pads with the board's standard mask expansion",
+  "thermal_vias": null,
+  "body": {
+   "x": 2.1,
+   "y": 1.35,
+   "h_max": 0.6
+  },
+  "body_note": "RC0805/RT0805 2.00+/-0.10 x 1.25+/-0.10 x H 0.50+/-0.10 (max values used; outline from Yageo RC_L series datasheet V.14 (Nov. 14, 2025), https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L)",
+  "pin1": "Pad 1 at -x (left). Unpolarised; no pin-1 marking (0402: no marking at all; 0603+: value code only)",
+  "min_pad_gap_mm": 1.2,
+  "flags": [
+   "R217/R218 are specified '150V' and R602/R605/R620 '>=100 V': Yageo RC0805 and RT0805 maximum working voltage is exactly 150 V (RC_L p.5 Table 2, RT p.5), i.e. no margin for the 150 V parts (electrical rating note, not a footprint conflict)"
+  ],
+  "unverified": [
+   "No MPN assigned: land pattern taken from Yageo's generic mounting document; re-check if a non-Yageo resistor is bought"
+  ],
+  "reuse_note": "Reused unchanged from GaN_Joint_Drive docs/part_verification/phase4/F_chip_passives.json (land pattern verified there). 'parts' and 'refs' are the GaN board's and do NOT apply to Artix7_DAQ; this board's passive refs and MPNs are not assigned yet."
+ },
+ {
+  "footprint": "R1210",
+  "parts": [
+   "generic chip part, MPN chosen per instance in Phase 4"
+  ],
+  "refs": [],
+  "symbol": "RES",
+  "source": {
+   "doc": "Yageo 'DATA SHEET CHIP RESISTORS Mounting' product specification",
+   "rev": "V.10, Feb. 13, 2018",
+   "url": "https://yageogroup.com/content/Resource%20Library/Product%20Guide-Catalog/yageo_PYu-R_Mount_10_19050818_343.pdf",
+   "land_pattern_page": "p.4 Fig. 4 'Single resistor chips recommended dimensions of footprints' + Table 1 'Reflow soldering footprint dimensions'",
+   "outline_page": "RC_L datasheet p.4 Table 1 / Fig. 9 (and RT datasheet p.4 Table 1 for 0.1 % parts)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "A_outer": 4.2,
+   "B_gap": 2.2,
+   "C_pad_len": 1.0,
+   "D_pad_wid": 2.4,
+   "placement_accuracy": "+/-0.25"
+  },
+  "cross_check": "Vishay D/CRCW e3 doc 20035 rev 14-Apr-2026 p.11 'Recommended solder pad dimensions' (reflow), https://www.vishay.com/docs/20035/dcrcwe3.pdf: CRCW1210 G 1.7 / Y 1.1 / X 2.8 / Z 3.9",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.6,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 2.4,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 1.6,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 2.4,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.6,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 2.4
+   },
+   {
+    "x": 1.6,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 2.4
+   }
+  ],
+  "mask": "Fig. 4 legend: hatched area = 'solder land / solder paste pattern' (paste 1:1 with land). No solder-mask definition given: use copper-defined (NSMD) pads with the board's standard mask expansion",
+  "thermal_vias": null,
+  "body": {
+   "x": 3.2,
+   "y": 2.75,
+   "h_max": 0.65
+  },
+  "body_note": "RC1210/RT1210 3.10+/-0.10 x 2.60+/-0.15 x H 0.55+/-0.10 (max values used; outline from Yageo RC_L series datasheet V.14 (Nov. 14, 2025), https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L)",
+  "pin1": "Pad 1 at -x (left). Unpolarised; no pin-1 marking (0402: no marking at all; 0603+: value code only)",
+  "min_pad_gap_mm": 2.2,
+  "flags": [
+   "Vishay CRCW1210 reflow pads differ markedly (G 1.70, Y 1.10, X 2.80); Yageo's 2.2 mm gap assumes a Yageo RC1210 (bottom termination I2 0.50+/-0.20). Buy a Yageo RC1210 or re-check"
+  ],
+  "unverified": [
+   "No MPN assigned: land pattern taken from Yageo's generic mounting document; re-check if a non-Yageo resistor is bought",
+   "RC1210 jumper current rating read as 2.0 A rated / 10 A max from the RC_L p.6 table text extraction only (not part of the land pattern)"
+  ],
+  "reuse_note": "Reused unchanged from GaN_Joint_Drive docs/part_verification/phase4/F_chip_passives.json (land pattern verified there). 'parts' and 'refs' are the GaN board's and do NOT apply to Artix7_DAQ; this board's passive refs and MPNs are not assigned yet."
+ },
+ {
+  "footprint": "C0402",
+  "parts": [
+   "generic chip part, MPN chosen per instance in Phase 4"
+  ],
+  "refs": [],
+  "symbol": "CAP",
+  "source": {
+   "doc": "GRM188R72A104KA35-01A (catalog data as of Jun.17,2026)",
+   "rev": "GRM188R72A104KA35-01A reference sheet, catalog data as of Jun.17,2026",
+   "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R72A104KA35-01A.pdf",
+   "land_pattern_page": "p.27 '2. Land Dimensions' Table 2 Reflow, row GRM 15",
+   "outline_page": "No 0402 MPN on the board; GRM15 body classes per the land table (1.0x0.5 within +/-0.10 and +/-0.15/+/-0.20)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "Murata GRM15 1.0x0.5 (within +/-0.10)": "a 0.3-0.5, b 0.35-0.45, c 0.4-0.6",
+   "Murata GRM15 1.0x0.5 (+/-0.15, +/-0.20)": "a 0.4-0.6, b 0.4-0.5, c 0.5-0.7",
+   "Samsung 1005 +/-0.05 (cross-check)": "a 0.36-0.44, b 0.49-0.57, c 0.51-0.59",
+   "Samsung 1005 +/-0.10 (cross-check)": "a 0.38-0.46, b 0.50-0.58, c 0.56-0.64"
+  },
+  "land_pattern_choice": "a=0.40 (inside both Murata classes and both Samsung classes), b=0.45 (top of the Murata overlap 0.40-0.45), c=0.55 (inside both Murata classes and both Samsung classes)",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.425,
+    "y": 0.0,
+    "w": 0.45,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.425,
+    "y": 0.0,
+    "w": 0.45,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": "Murata figure: land inside solder resist opening (copper-defined, NSMD); Murata notes PCB-bending resistance can be improved by defining 'a' with solder resist (flow table note)",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.2,
+   "y": 0.7,
+   "h_max": 0.7
+  },
+  "body_note": "Envelope 1.0+0.20 x 0.5+0.20 x T 0.5+0.20 = 1.20 x 0.70 x 0.70 (Murata GRM15 +/-0.20 tolerance class). Typical GRM155 parts of these values are 0.5+/-0.05 thick (0.55 max) - unverified, no MPN.",
+  "pin1": "Pad 1 at -x (left). Unpolarised, unmarked",
+  "min_pad_gap_mm": 0.4,
+  "flags": [],
+  "unverified": [
+   "No 0402 capacitor has an MPN: thickness 0.70 mm is an envelope from Murata's widest GRM15 tolerance class, not a measured part",
+   "Pad length b=0.45 is below Samsung's 1005 recommendation (0.49-0.58); re-check if Samsung 0402 parts are bought"
+  ],
+  "reuse_note": "Reused unchanged from GaN_Joint_Drive docs/part_verification/phase4/F_chip_passives.json (land pattern verified there). 'parts' and 'refs' are the GaN board's and do NOT apply to Artix7_DAQ; this board's passive refs and MPNs are not assigned yet."
+ },
+ {
+  "footprint": "C0603",
+  "parts": [
+   "generic chip part, MPN chosen per instance in Phase 4"
+  ],
+  "refs": [],
+  "symbol": "CAP",
+  "source": {
+   "doc": "GRM188R72A104KA35-01A (as of Jun.17,2026); GRM188Z71A106MA73-01A (Jun.19,2026); GRM1885C1H121JA01-01A (Jun.17,2026); Samsung CL10B103KC8NNNC Specification (Reference Sheet) issued DEC.29.2025",
+   "rev": "Murata sheets as of Jun.17,2026 / Jun.19,2026; Samsung issued DEC.29.2025",
+   "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R72A104KA35-01A.pdf ; https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71A106MA73-01A.pdf ; https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM1885C1H121JA01-01A.pdf ; https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10B103KC8NNN (Specsheet download)",
+   "land_pattern_page": "Murata p.27 Table 2 Reflow row GRM 18; Samsung specsheet p.33 '5-4 Land Dimension, Reflow Footprint' row 1608 +/-0.10",
+   "outline_page": "Murata p.2 'Type & Dimension'; Samsung specsheet p.1 'B. Structure & Dimension'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "Murata GRM18 1.6x0.8 (within +/-0.10)": "a 0.6-0.8, b 0.6-0.7, c 0.6-0.8",
+   "Murata GRM18 1.6x0.8 (+/-0.15, +/-0.20)": "a 0.7-0.9, b 0.7-0.8, c 0.8-1.0",
+   "Samsung 1608 +/-0.10 (CL10B103KC8NNNC)": "a 0.63-0.73, b 0.71-0.81, c 0.80-0.90"
+  },
+  "land_pattern_choice": "a=0.70, b=0.70, c=0.80: the only values inside both Murata tolerance classes (GRM188R72A104KA35 and GRM1885C1H121JA01 are +/-0.1 class; GRM188Z71A106MA73 is +/-0.2 class); inside Samsung's +/-0.10 range for a and c, b is 0.01 below Samsung's 0.71 minimum",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.7,
+    "y": 0.0,
+    "w": 0.7,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.7,
+    "y": 0.0,
+    "w": 0.7,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": "Murata figure: land inside solder resist opening (copper-defined, NSMD); Murata notes PCB-bending resistance can be improved by defining 'a' with solder resist (flow table note)",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.8,
+   "y": 1.0,
+   "h_max": 1.0
+  },
+  "body_note": "GRM188R72A104KA35: 1.6+/-0.1 x 0.8+/-0.1 x T 0.8+/-0.1 (0.9 max); GRM1885C1H121JA01: same; CL10B103KC8NNNC: 1.60+/-0.10 x 0.80+/-0.10 x T 0.80+/-0.10; GRM188Z71A106MA73: 1.6+/-0.2 x 0.8+/-0.2 x T 0.8+/-0.2 -> thickest named part 1.00 mm",
+  "pin1": "Pad 1 at -x (left). Unpolarised, unmarked",
+  "min_pad_gap_mm": 0.7,
+  "flags": [],
+  "unverified": [
+   "C102/C122/C142/C304/C616 (4.7 uF), C406, C603, C604, C621 have no MPN: their thickness assumed <= 1.00 mm (0.8 mm class part)"
+  ],
+  "reuse_note": "Reused unchanged from GaN_Joint_Drive docs/part_verification/phase4/F_chip_passives.json (land pattern verified there). 'parts' and 'refs' are the GaN board's and do NOT apply to Artix7_DAQ; this board's passive refs and MPNs are not assigned yet."
+ },
+ {
+  "footprint": "C0805",
+  "parts": [
+   "generic chip part, MPN chosen per instance in Phase 4"
+  ],
+  "refs": [],
+  "symbol": "CAP",
+  "source": {
+   "doc": "GRM21BR72A104KAC4-01A and GRM21BR71A106KA73-01A (catalog data as of Jun.25,2026)",
+   "rev": "Murata sheets as of Jun.25,2026",
+   "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BR71A106KA73-01A.pdf (redirects to pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR71A106KA73-01A-EN_PDF_CERAMICCAPACITORSMD)",
+   "land_pattern_page": "p.27 Table 2 Reflow row GRM 21",
+   "outline_page": "p.2 'Type & Dimension'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "Murata GRM21 2.0x1.25 (within +/-0.10)": "a 1.2, b 0.6, c 1.25",
+   "Murata GRM21 2.0x1.25 (+/-0.15)": "a 1.2, b 0.6-0.8, c 1.2-1.4",
+   "Murata GRM21 2.0x1.25 (+/-0.20)": "a 1.0-1.4, b 0.6-0.8, c 1.2-1.4",
+   "Samsung 2012 +/-0.10 (cross-check)": "a 0.79-0.89, b 0.88-0.98, c 1.25-1.35"
+  },
+  "land_pattern_choice": "a=1.20, b=0.60, c=1.25: inside all three Murata GRM21 tolerance classes",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.9,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 1.25,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.9,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 1.25,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": "Murata figure: land inside solder resist opening (copper-defined, NSMD); Murata notes PCB-bending resistance can be improved by defining 'a' with solder resist (flow table note)",
+  "thermal_vias": null,
+  "body": {
+   "x": 2.2,
+   "y": 1.45,
+   "h_max": 1.45
+  },
+  "body_note": "GRM21BR72A104KAC4 2.0+/-0.1 x 1.25+/-0.1 x T 1.25+/-0.1; GRM21BR71A106KA73 2.0+/-0.15 x 1.25+/-0.15 x T 1.25+/-0.15 (1.40 max). Envelope 1.45 mm = T 1.25 + 0.20 (Murata GRM21 +/-0.20 class)",
+  "pin1": "Pad 1 at -x (left). Unpolarised, unmarked",
+  "min_pad_gap_mm": 1.2,
+  "flags": [],
+  "unverified": [
+   "None of the 0805 capacitors has an MPN; the two Murata parts were downloaded only as representatives",
+   "C605 8.2 nF 250 V: Murata mid/high-voltage GRM ('W' control code) reference sheets could not be downloaded (search.murata.co.jp 404); their land table was not seen",
+   "Samsung's 2012 reflow footprint is much longer (a 0.79-0.89, b 0.88-0.98); re-check if a Samsung 0805 is bought"
+  ],
+  "reuse_note": "Reused unchanged from GaN_Joint_Drive docs/part_verification/phase4/F_chip_passives.json (land pattern verified there). 'parts' and 'refs' are the GaN board's and do NOT apply to Artix7_DAQ; this board's passive refs and MPNs are not assigned yet."
+ },
+ {
+  "footprint": "C1206",
+  "parts": [
+   "generic chip part, MPN chosen per instance in Phase 4"
+  ],
+  "refs": [],
+  "symbol": "CAP",
+  "source": {
+   "doc": "Murata GRM188R72A104KA35-01A Table 2 (general GRM table, no HV-specific sheet obtained); KEMET (YAGEO Group) 'High Voltage X7R Dielectric, 500 - 3,000 VDC (Commercial Grade)' C1010_X7R High Voltage 2026-03-03",
+   "rev": "Murata GRM sheet as of Jun.17,2026; KEMET C1010_X7R High Voltage 2026-03-03",
+   "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R72A104KA35-01A.pdf ; https://yageogroup.com/download/datasheet/C1206C102KGRACTU (-> content/datasheet/asset/file/KEM_C1010_X7R_HV_SMD)",
+   "land_pattern_page": "Murata p.27 Table 2 row GRM 31; KEMET p.9 Table 3 'Chip Capacitor Land Pattern Design Recommendations per IPC-7351'",
+   "outline_page": "KEMET p.3 dimensions table (1206: L 3.20+/-0.20, W 1.60+/-0.20, B 0.50+/-0.25, min separation 1.50), p.4 Table 1A (1,000 pF / C1206C / 2000 V -> code EF), p.7 Table 2A (EF = 1.20+/-0.15)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "Murata GRM31 3.2x1.6 (within +/-0.20)": "a 1.8-2.0, b 0.9-1.2, c 1.5-1.7",
+   "Murata GRM31 3.2x1.6 (+/-0.30)": "a 1.9-2.1, b 1.0-1.3, c 1.7-1.9",
+   "KEMET C1010 HV X7R Table 3, 1206 Density Level B": "C 1.50 (centre to pad centre), Y 1.15, X 1.80 -> gap 1.85, outer 4.15"
+  },
+  "land_pattern_choice": "a=2.00, b=1.10, c=1.70: inside both Murata GRM31 classes (a at the top of the overlap for HV creepage); within 0.15 mm of KEMET's Level B land for the 2 kV candidate",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.55,
+    "y": 0.0,
+    "w": 1.1,
+    "h": 1.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 1.55,
+    "y": 0.0,
+    "w": 1.1,
+    "h": 1.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": "Murata figure: land inside solder resist opening (copper-defined, NSMD); Murata notes PCB-bending resistance can be improved by defining 'a' with solder resist (flow table note)",
+  "thermal_vias": null,
+  "body": {
+   "x": 3.5,
+   "y": 1.9,
+   "h_max": 1.9
+  },
+  "body_note": "KEMET C1206C102KGRACTU: 3.20+/-0.20 x 1.60+/-0.20 x T 1.20+/-0.15 (1.35 max). Envelope 1.90 mm = KEMET 1206 HV code EJ 1.70+/-0.20 (Murata GRM31 1.6+/-0.2 class gives 1.80); body x/y envelope from Murata GRM31 +/-0.30 class (3.5 x 1.9)",
+  "pin1": "Pad 1 at -x (left). Unpolarised, unmarked",
+  "min_pad_gap_mm": 2.0,
+  "flags": [
+   "2 kV part with a 2.00 mm land gap: KEMET C1010 p.23 recommends conformal coating for MLCC ratings >=1500 V, a 1 mm wide PCB slit under MLCCs >=1206, and no solder resist directly under the part if no slit is used (flux/solder-ball creepage). Decide for the Bob-Smith caps (C426/C428)"
+  ],
+  "unverified": [
+   "Murata 1206 high-voltage land pattern NOT obtained: Murata HV ('W' control code) GRM31 reference sheets return 404 on search.murata.co.jp and the pim.murata.com product page did not render; the land used is Murata's general GRM31 reflow table",
+   "Murata does not appear to offer 1 nF / 2 kV / X7R in 1206 (web search found only 1 kV and lower GRM31/GCJ31 parts; Murata's 1 nF 2 kV X7R is GR442QR73D102KW01, 1808) - not confirmed with Murata's parametric search",
+   "No MPN for C426/C428: 1.90 mm height is an envelope"
+  ],
+  "reuse_note": "Reused unchanged from GaN_Joint_Drive docs/part_verification/phase4/F_chip_passives.json (land pattern verified there). 'parts' and 'refs' are the GaN board's and do NOT apply to Artix7_DAQ; this board's passive refs and MPNs are not assigned yet."
+ },
+ {
+  "footprint": "C1210",
+  "parts": [
+   "generic chip part, MPN chosen per instance in Phase 4"
+  ],
+  "refs": [],
+  "symbol": "CAP",
+  "source": {
+   "doc": "Samsung CL32B475KCIZNWE Specification (Reference Sheet) issued SEP.06.2023 incl. 'MLCC Product Manual'; TDK Product Center detail page CGA6N3X7R2A225K230AB (read 2026-12-06)",
+   "rev": "Samsung issued SEP.06.2023; TDK web page read 2026-12-06",
+   "url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL32B475KCIZNW (Specsheet download via /mlcc/downloadFile.do) ; https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6N3X7R2A225K230AB",
+   "land_pattern_page": "Samsung specsheet p.33 '5-4 Land Dimension, Reflow Footprint' rows 3225; TDK product page 'Recommended Land Pattern (PA/PB/PC)' with its figure (PA between lands, PB land length, PC land width)",
+   "outline_page": "Samsung specsheet p.1 'B. Structure & Dimension'; TDK product page 'Size'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "Samsung 3225 +/-0.30 (CL32B475KCIZNWE, L 3.20+/-0.30)": "a 1.69-1.81, b 1.32-1.44, c 2.74-2.86 (a+2b 4.33-4.69)",
+   "Samsung 3225 +/-0.20": "a 1.64-1.76, b 1.29-1.41, c 2.64-2.76",
+   "TDK CGA6N3X7R2A225K230AB": "PA (gap) 2.00-2.40, PB (land length) 1.00-1.20, PC (land width) 1.90-2.50",
+   "Murata GRM32 3.2x2.5 (cross-check)": "a 2.0-2.4, b 1.0-1.2, c 1.8-2.3",
+   "KEMET 1210 Density Level B (cross-check)": "C 1.50, Y 1.15, X 2.70 -> gap 1.85"
+  },
+  "land_pattern_choice": "Samsung and TDK ranges do not overlap in any of a/b/c. Compromise at the midpoint of the two range edges: a=(1.81+2.00)/2=1.905->1.90, b=(1.20+1.32)/2=1.26->1.25, c=(2.50+2.74)/2=2.62->2.60. Outer 1.90+2x1.25=4.40 is inside Samsung's (a+2b) 4.33-4.69 and TDK's PA+2PB 4.00-4.80. Termination check: Samsung L 2.90-3.50, BW 0.30-0.90 -> terminations span x=0.85..1.75, pad spans 0.95..2.20 (toe >=0.45 at L max); TDK L 2.80-3.60, B>=0.20 -> terminations end at 1.40..1.80, toe >=0.40",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.575,
+    "y": 0.0,
+    "w": 1.25,
+    "h": 2.6,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 1.575,
+    "y": 0.0,
+    "w": 1.25,
+    "h": 2.6,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": "Samsung/TDK figures show plain copper lands; use copper-defined (NSMD) pads",
+  "thermal_vias": null,
+  "body": {
+   "x": 3.6,
+   "y": 2.8,
+   "h_max": 2.7
+  },
+  "body_note": "CL32B475KCIZNWE: L 3.20+/-0.30, W 2.50+/-0.20, T 2.00+/-0.20 (2.20 max), BW 0.60+/-0.30. CGA6N3X7R2A225K230AB: L 3.20+/-0.40, W 2.50+/-0.30, T 2.30+/-0.20 (2.50 max), B 0.20 min. Thickest named part 2.50 mm (TDK); envelope 2.70 mm for C610 22 uF 16 V (typically T 2.5+/-0.2, no MPN)",
+  "pin1": "Pad 1 at -x (left). Unpolarised, unmarked",
+  "min_pad_gap_mm": 1.9,
+  "flags": [],
+  "unverified": [
+   "TDK land pattern taken from the TDK Product Center web page; the TDK specification PDF (mlccspec_automotive_general_en.pdf) returned HTTP 403 to scripted download",
+   "C610 22 uF 16 V X7R 1210 has no MPN: 2.70 mm height is an envelope",
+   "The proposed land is a compromise outside each maker's published range by <=0.14 mm (c vs Samsung) and <=0.10 mm (a, c vs TDK)"
+  ],
+  "reuse_note": "Reused unchanged from GaN_Joint_Drive docs/part_verification/phase4/F_chip_passives.json (land pattern verified there). 'parts' and 'refs' are the GaN board's and do NOT apply to Artix7_DAQ; this board's passive refs and MPNs are not assigned yet."
+ },
+ {
+  "footprint": "LED0603_WE",
+  "parts": [
+   "generic chip part, MPN chosen per instance in Phase 4"
+  ],
+  "refs": [],
+  "symbol": "LED",
+  "source": {
+   "doc": "Wurth Elektronik datasheet 'WL-SMCW SMT Mono-color Chip LED Waterclear', order code 150060GS75000",
+   "rev": "Revision 002.009, 2019-02-26 (status Valid)",
+   "url": "https://www.we-online.com/components/products/datasheet/150060GS75000.pdf",
+   "land_pattern_page": "p.1 'Recommended Land Pattern: [mm]'",
+   "outline_page": "p.1 'Dimensions: [mm]' (bottom view, side views, top view with 'Polarity Mark')"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "land_pattern_raw": {
+   "outer": 2.4,
+   "gap": 0.8,
+   "pad_width": 0.8,
+   "pad_length_derived": "(2.4-0.8)/2 = 0.8"
+  },
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.8,
+    "y": 0.0,
+    "w": 0.8,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.8,
+    "y": 0.0,
+    "w": 0.8,
+    "h": 0.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": null,
+  "thermal_vias": null,
+  "body": {
+   "x": 1.7,
+   "y": 0.9,
+   "h_max": 0.8
+  },
+  "body_note": "1.6+/-0.1 x 0.8+/-0.1; substrate 0.3+/-0.1; total height 0.7+/-0.1 (0.8 max)",
+  "pin1": "Pad 1 = cathode (K, '-') at -x. Top: dark 'Polarity Mark' corner at the pad-1 end; bottom: triangle pointing to terminal 1. Schematic on p.1: 1 '-', 2 '+'. Symbol LED 1=K, 2=A matches",
+  "min_pad_gap_mm": 0.8,
+  "flags": [],
+  "unverified": [
+   "D301/D302/D303 (red), D401 (green), D402/D403 (yellow) have no MPN: same footprint assumed per the brief; their land pattern and cathode marking must be re-checked when chosen (other WL-SMCW colours share the 150060xS75000 package drawing per WE's STEP file name, not confirmed)",
+   "Datasheet obtained by scripted fetch (direct curl from we-online.com returned 403)"
+  ],
+  "reuse_note": "Reused unchanged from GaN_Joint_Drive docs/part_verification/phase4/F_chip_passives.json (land pattern verified there). 'parts' and 'refs' are the GaN board's and do NOT apply to Artix7_DAQ; this board's passive refs and MPNs are not assigned yet."
+ }
+]

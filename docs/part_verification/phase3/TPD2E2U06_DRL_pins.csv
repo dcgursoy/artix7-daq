@@ -1,0 +1,6 @@
+pin,name,type,active_low,strap,description,source
+1,NC,no connect,no,no,"Not connected, may be left floating, grounded or connected to VCC","SLLSEG9C Rev C (Dec 2019) Pin Functions table and DRL pinout, PDF p.3"
+2,NC,no connect,no,no,"Not connected, may be left floating, grounded or connected to VCC","SLLSEG9C Rev C (Dec 2019) Pin Functions table and DRL pinout, PDF p.3"
+3,IO1,bidirectional,no,no,"ESD protected channel, connect to the data line close to the connector","SLLSEG9C Rev C (Dec 2019) Pin Functions table and DRL pinout, PDF p.3"
+4,GND,ground,no,no,Ground,"SLLSEG9C Rev C (Dec 2019) Pin Functions table and DRL pinout, PDF p.3"
+5,IO2,bidirectional,no,no,"ESD protected channel, connect to the data line close to the connector","SLLSEG9C Rev C (Dec 2019) Pin Functions table and DRL pinout, PDF p.3"

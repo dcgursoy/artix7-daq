@@ -1,0 +1,3 @@
+pin,name,type,active_low,strap,description,source
+1,SIG,analog (50 ohm centre conductor),-,-,"Centre pin, dia 0.95 +/-0.05, lands on the middle top pad. Analog input to the 50 ohm termination (CH1 on J501, CH2 on J502).",XUNPU drawing SMA-KE-347-H13.5-1.6 REV A p.1 (front/side views and 'RECOMMENDED P.C.B LAYOUT'); names proposed
+2,GND,ground (outer conductor),-,-,Four ground legs share this number: two on the top layer at x +/-2.825 (XUNPU layout) and two on the bottom layer at the same x (derived). Connect to analog ground.,XUNPU drawing SMA-KE-347-H13.5-1.6 REV A p.1 (front/side views and 'RECOMMENDED P.C.B LAYOUT'); names proposed

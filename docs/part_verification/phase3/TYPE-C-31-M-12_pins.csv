@@ -1,0 +1,21 @@
+pin,name,type,active_low,strap,description,source
+A1,GND,ground,-,-,Ground. Shares the 0.60 mm pad at x = -3.20 with B12.,HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+A4,VBUS,power,-,-,Bus power. Shares the 0.60 mm pad at x = -2.40 with B9.,HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+A5,CC1,bidirectional,-,-,"Configuration channel 1 (5.1 kohm Rd to GND on this board, design_log.md). Pad x = -1.25.",HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+A6,DP1,bidirectional,-,-,"USB 2.0 D+, row A. Pad x = -0.25.",HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+A7,DN1,bidirectional,-,-,"USB 2.0 D-, row A. Pad x = +0.25.",HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+A8,SBU1,bidirectional,-,-,Sideband use 1. Pad x = +1.25.,HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+A9,VBUS,power,-,-,Bus power. Shares the 0.60 mm pad at x = +2.40 with B4.,HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+A12,GND,ground,-,-,Ground. Shares the 0.60 mm pad at x = +3.20 with B1.,HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+B1,GND,ground,-,-,Ground. Shares the pad at x = +3.20 with A12.,HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+B4,VBUS,power,-,-,Bus power. Shares the pad at x = +2.40 with A9.,HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+B5,CC2,bidirectional,-,-,"Configuration channel 2 (5.1 kohm Rd to GND on this board, design_log.md). Pad x = +1.75.",HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+B6,DP2,bidirectional,-,-,"USB 2.0 D+, row B. Pad x = +0.75.",HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+B7,DN2,bidirectional,-,-,"USB 2.0 D-, row B. Pad x = -0.75.",HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+B8,SBU2,bidirectional,-,-,Sideband use 2. Pad x = -1.75.,HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+B9,VBUS,power,-,-,Bus power. Shares the pad at x = -2.40 with A4.,HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+B12,GND,ground,-,-,Ground. Shares the pad at x = -3.20 with A1.,HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 pin table 'PIN / SIGNAL NAME' and 'RECOMMEND P.C.B LAYOUT'
+SH1,SHELL,passive,-,-,"Shell tab, front left, plated slot 0.60 x 1.40 (name SH1 is a proposal).",HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 'RECOMMEND P.C.B LAYOUT' (hatched slots) and side view; shell has no pin name in the drawing
+SH2,SHELL,passive,-,-,"Shell tab, front right, plated slot 0.60 x 1.40 (name SH2 is a proposal).",HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 'RECOMMEND P.C.B LAYOUT' (hatched slots) and side view; shell has no pin name in the drawing
+SH3,SHELL,passive,-,-,"Shell tab, rear left, plated slot 0.60 x 1.70 (name SH3 is a proposal).",HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 'RECOMMEND P.C.B LAYOUT' (hatched slots) and side view; shell has no pin name in the drawing
+SH4,SHELL,passive,-,-,"Shell tab, rear right, plated slot 0.60 x 1.70 (name SH4 is a proposal).",HRO TYPE-C-31-M-12 drawing Rev. A (2020.12.08) p.1 'RECOMMEND P.C.B LAYOUT' (hatched slots) and side view; shell has no pin name in the drawing
