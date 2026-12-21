@@ -83,7 +83,7 @@ const scan=(v,f)=>{let y0=1e9,y1=-1e9;for(let i=1;i<v.length;i+=2){y0=Math.min(y
     for(let q=0;q+1<X.length;q+=2)for(let a=Math.max(0,Math.ceil(X[q]/G-1e-6)),e=Math.min(NX-1,Math.floor(X[q+1]/G+1e-6));a<=e;a++)f(j*NX+a)}};
 export {scan};
 export class Maps{
-  constructor(B,{noisy=false,quiet=false,strict=false,fine=['U701']}={}){this.B=B;this.noisy=noisy;this.quiet=quiet;this.strict=strict||quiet;this.room=new Uint8Array(N);
+  constructor(B,{noisy=false,quiet=false,strict=false,vref=false,fine=['U701']}={}){this.B=B;this.noisy=noisy;this.quiet=quiet;this.strict=strict;this.vref=vref;this.room=new Uint8Array(N);
     for(const [a,b,c,d] of B.rooms)for(let j=Math.ceil((b+.25)/G);j<=(d-.25)/G;j++)for(let i=Math.ceil((a+.25)/G);i<=(c-.25)/G;i++)this.room[j*NX+i]=1;
     for(const r of fine)for(const p of B.pads)if(p.ref==r&&Math.min(p.w,p.h)<.3){const b=p.b;for(let j=Math.ceil((b[1]-.8)/G);j<=(b[3]+.8)/G;j++)for(let i=Math.ceil((b[0]-.8)/G);i<=(b[2]+.8)/G;i++)if(!this.room[j*NX+i])this.room[j*NX+i]=2}
     this.d1=SL.map(()=>new Uint8Array(N).fill(FAR));this.d2=SL.map(()=>new Uint8Array(N).fill(FAR));this.n1=SL.map(()=>new Int16Array(N));
@@ -92,7 +92,7 @@ export class Maps{
     for(const s of B.shapes)this.stamp(s)}
   // clearance beyond the 0.15 mm of the open area that the rules ask of this object, for a plain net
   extra(s){const B=this.B,n=s.net,cu=s.kind!='pad';if(s.kind=='edge'||s.kind=='keepout')return 0;
-    if(B.is(n,'GRP_ADC_CLK'))return .85;if(n=='VREF_DDR')/* pins of U402 are 0.5 mm apart */return s.ref=='U402'&&!this.strict?.05:.35;
+    if(B.is(n,'GRP_ADC_CLK'))return .85;if(n=='VREF_DDR')/* pins of U402 are 0.5 mm apart, and ADQ_Clr_VREF_U402 */return this.vref||s.ref=='U402'&&!this.strict?.05:.35;
     if(cu&&this.quiet&&B.is(n,'NOISY'))return .35;
     if(cu&&this.noisy&&B.is(n,'ANALOG'))return .85;if(cu&&this.noisy&&B.is(n,'QUIET'))return .35;
     return cu&&(B.is(n,'PWR_HIGH')||B.is(n,'SW_NODE'))?.05:0}
@@ -186,15 +186,15 @@ export class Maze{
     const W=win?win.map(v=>Math.round(v/G)):[0,0,NX-1,NY-1];W[0]=Math.max(1,W[0]);W[1]=Math.max(1,W[1]);W[2]=Math.min(NX-2,W[2]);W[3]=Math.min(NY-2,W[3]);
     const nb=bb?.length??0,b0=new Float64Array(nb*4);bb?.forEach((b,i)=>{for(let k=0;k<4;k++)b0[i*4+k]=b[k]/G});
     const h=(i,j)=>{let m=1e9;for(let k=0;k<nb*4;k+=4){let a=i<b0[k]?b0[k]-i:i>b0[k+2]?i-b0[k+2]:0,b=j<b0[k+1]?b0[k+1]-j:j>b0[k+3]?j-b0[k+3]:0;const d=a>b?a+.41421356*b:b+.41421356*a;if(d<m)m=d}return m==1e9?0:m*G*.999};
-    const viaFits=c=>{const z=room[c],e=eV[z];if(M.hol[c]<eH||M.smd[c]<eS)return false;for(let l=0;l<3;l++)if((M.n1[l][c]==id?M.d2[l][c]:M.d1[l][c])<e)return false;if(ban)for(const b of ban)if(b!=c&&Math.hypot((b%NX)-(c%NX),((b/NX)|0)-((c/NX)|0))*G<2*via.h+H2H-1e-6)return false;return!(hard&&occV[c])};
+    const viaFits=c=>{const z=room[c],e=eV[z];if(M.hol[c]<eH||M.smd[c]<eS||K.banV&&K.banV[c])return false;for(let l=0;l<3;l++)if((M.n1[l][c]==id?M.d2[l][c]:M.d1[l][c])<e)return false;if(ban)for(const b of ban)if(b!=c&&Math.hypot((b%NX)-(c%NX),((b/NX)|0)-((c/NX)|0))*G<2*via.h+H2H-1e-6)return false;return!(hard&&occV[c])};
     const useL=[0,0,0];for(const l of layers)useL[l]=1; const VC=this.via,GC=this.gapc,PC=this.pour*10;
     for(const d of dst)goal[d]=sid;
     for(const s of src){if(!useL[(s/N)|0])continue;dist[s]=0;seen[s]=sid;from[s]=255;const c=s%N;push(h(c%NX,(c/NX)|0),s)}
     const srcSet=sid;let end=-1,endVia=false;
     while(n){const u=pop();if(done[u]==sid)continue;done[u]=sid;const f=from[u],d=dist[u];if(f==254){end=u;endVia=true;break}if(goal[u]==sid){end=u;break}if(++pops>max)break;
-      const l=(u/N)|0,c=u-l*N,i=c%NX,j=(c/NX)|0,cm=K.cm[l],pn=K.pn[l],n1=M.n1[l],d1=M.d1[l],d2=M.d2[l],oc=occ[l],hi=hist[l],base=l*N,eT=eTL[l],dc=n1[c]==id?d2[c]:d1[c];
+      const l=(u/N)|0,c=u-l*N,i=c%NX,j=(c/NX)|0,cm=K.cm[l],pn=K.pn[l],n1=M.n1[l],d1=M.d1[l],d2=M.d2[l],oc=occ[l],hi=hist[l],base=l*N,kb=K.ban?.[l],eT=eTL[l],dc=n1[c]==id?d2[c]:d1[c];
       for(let q=0;q<8;q++){let tc=0;if(f<8){let t=q>f?q-f:f-q;if(t>4)t=8-t;if(t>2)continue;tc=t==0?0:t==1?bend:1.5}
-        const x=i+DX[q],y=j+DY[q];if(x<W[0]||y<W[1]||x>W[2]||y>W[3])continue;const e=c+DO[q],m=base+e;if(done[m]==sid)continue;
+        const x=i+DX[q],y=j+DY[q];if(x<W[0]||y<W[1]||x>W[2]||y>W[3])continue;const e=c+DO[q],m=base+e;if(done[m]==sid||kb&&kb[e])continue;
         const de=n1[e]==id?d2[e]:d1[e],te=eT[room[e]];if(de<te)continue;if(q&1&&de+dc<te+Math.min(te,eT[room[c]])+1)continue;const o=oc[e];if(hard&&o)continue;
         let w=1+cm[e]*.1+hi[e]+pres*o;const p=pn[e];if(p&&p!=id)w+=p==this.gnd?.3:PC*.1;
         if(l==1){const a=rl[c],b=rl[e];if(a!=b)tc+=GC;if(b==255)w+=2}
@@ -202,7 +202,7 @@ export class Maze{
       if(f<8||f==255)if(viaFits(c)){const cv=VC*(1+K.vc[c]*.1+histV[c]+pres*.2*occV[c]);
         if(viaGoal){const g=viaGoal(c);if(g>0){// a via that lands in the plane ends the search
           const nd=d+cv;if(end<0&&(this.best===undefined||nd<this.best)){this.best=nd;this.bestU=u}}}
-        for(let L=0;L<3;L++){if(L==l||!useL[L])continue;const m=L*N+c;if(done[m]==sid)continue;if((M.n1[L][c]==id?M.d2[L][c]:M.d1[L][c])<eTL[L][room[c]])continue;if(hard&&occ[L][c])continue;
+        for(let L=0;L<3;L++){if(L==l||!useL[L]||K.ban?.[L]?.[c])continue;const m=L*N+c;if(done[m]==sid)continue;if((M.n1[L][c]==id?M.d2[L][c]:M.d1[L][c])<eTL[L][room[c]])continue;if(hard&&occ[L][c])continue;
           const nd=d+cv+(L==1&&rl[c]==255?GC:0);if(seen[m]!=sid||nd<dist[m]-1e-6){seen[m]=sid;dist[m]=nd;from[m]=8+l;push(nd+h(i,j),m)}}}
       if(this.best!==undefined&&n&&hk[0]>=this.best){end=this.bestU;endVia=true;break}}
     if(end<0&&this.best!==undefined){end=this.bestU;endVia=true}

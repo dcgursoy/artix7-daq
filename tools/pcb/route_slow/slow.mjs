@@ -7,11 +7,12 @@
 //   out     default tools/pcb/copper/slow.psv.  add=file.psv,... more copper files.  skip=name,... leaves copper files out (slow always is)
 //   dump    board dump, default artix7\board.psv.  dir=folder reads the copper files from another folder
 //   via=3 gapc=8 pour=20    cost of a via in mm, of an L3 track that enters or leaves a gap of L4, of 1 mm through the pour of a rail
+//   keep=PWR_1V0_L6,PWR_1V8_L6   pours whose area (plus 0.3 mm) is a keep out for tracks and vias of this tool
 //   iters=60 seed=1 l3=1 l6=1   rounds, order, cost factor of L3 and L6.  gv=0 leaves out the ground vias beside signal vias
 // Method: 0.05 mm grid, exact distances. All nets may overlap at first, every round makes overlaps dearer and routes the nets again that
 // have one (negotiated congestion). What still overlaps at the end is taken out and listed as open. A last pass straightens each net.
 import path from 'path';
-import {args,load,Maps,islands,costMaps,Maze,toShapes,write,COPPER,LI,SL,G,N,NX,NY,cx,cy,cell,hasPlane,distPt,r5,mkVia,VS,VP} from './lib.mjs';
+import {args,load,Maps,islands,costMaps,Maze,toShapes,write,COPPER,LI,SL,G,N,NX,NY,cx,cy,cell,hasPlane,distPt,r5,mkVia,VS,VP,inside} from './lib.mjs';
 const A=args(), T0=Date.now(), num=(k,d)=>+(A[k]??d), OUT=A.out??path.join(COPPER,'slow.psv');
 const B=load({dump:A.dump,dir:A.dir,skip:['slow',...(A.skip??'').split(',')].filter(Boolean),files:A.files?.split(',')});
 if(A.add){const X=load({dump:A.dump,files:A.add.split(',')});for(const s of X.shapes)if(s.src){s.id=B.shapes.length;B.shapes.push(s)}B.polys.push(...X.polys);B.polys.sort((a,b)=>a.prio-b.prio);B.files.push(...X.files)}
@@ -19,7 +20,13 @@ if(A.add){const X=load({dump:A.dump,files:A.add.split(',')});for(const s of X.sh
 const OWN=[['lvds',/^(ADC_(D[AB]|CLK|SCLK|SDATA|SDOUT|SEN|RESET)|SYSCLK|(RESET|SCLK|SDATA|SDOUT|SEN)_ADC$)/],['ddr',/^(DDR_|VREF_DDR|VTT_)/],['power',/^(SW_[13]V|FB_|SS_|PG_|EN_|DVDT|ILM|ITIMER|OVLO|PGTH|CT_3V3)/],
   ['ethernet',/^(ETH_|RGMII_|PHY_|LED_(GRN|YEL)_K|QSPI_|CCLK|XTAL_OUT_Y701|VCCADC_DAMP)/],['usb',/^(CC[12]$|EE_|FT_|JTAG_|FTDI_|USB_)/],['analog',/^(CH[12]_|ADC_(IN|VCM))/]];
 export const ownerOf=n=>OWN.find(([,r])=>r.test(n))?.[0]??'slow';
-const M=new Maps(B), K=costMaps(B), R=new Maze(M,K,{via:num('via',3),gapc:num('gapc',8),pour:num('pour',20),bend:num('bend',.12)}); R.gnd=B.netId.GND;
+const M=new Maps(B), K=costMaps(B);
+// the parallel areas of +1V0 and +1V8 on L6 (power.psv) are keep outs for tracks and vias of this tool, 0.3 mm round them. A via may still
+// stand in the ball field of U301, where the dog bones perforate the area anyway
+{const ko=(A.keep??'PWR_1V0_L6,PWR_1V8_L6').split(',').filter(Boolean),F=[46.2,38.2,61.8,53.8];K.ban=[null,null,new Uint8Array(N)];K.banV=new Uint8Array(N);
+  for(const p of B.polys.filter(p=>ko.includes(p.name))){const e={v:[...p.v,p.v[0],p.v[1]],r:0};let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<p.v.length;i+=2){a=Math.min(a,p.v[i]);c=Math.max(c,p.v[i]);b=Math.min(b,p.v[i+1]);d=Math.max(d,p.v[i+1])}
+    for(let j=Math.ceil((b-.6)/G);j<=(d+.6)/G;j++)for(let i=Math.ceil((a-.6)/G);i<=(c+.6)/G;i++){const x=i*G,y=j*G,k=j*NX+i,s=inside(p.v,x,y)?0:distPt(e,x,y);if(s<.3+.075+1e-6)K.ban[2][k]=1;if(s<.3+VS.r+1e-6&&!(x>F[0]&&x<F[2]&&y>F[1]&&y<F[3]))K.banV[k]=1}}}
+const  R=new Maze(M,K,{via:num('via',3),gapc:num('gapc',8),pour:num('pour',20),bend:num('bend',.12)}); R.gnd=B.netId.GND;
 const pat=A.nets&&A.nets!='all'?A.nets.split(',').map(p=>new RegExp('^'+p.replace(/[+.]/g,'\\$&').replace(/\*/g,'.*')+'$')):null;
 const L=[],wait={},left=[];
 const say=[],isl={};
@@ -43,7 +50,7 @@ for(const r of L){r.T=r.I.map(I=>{I.pours=I.pours.map(p=>{const k=3,s=new Set(p.
   const n=nodes(I),at=I.shapes.find(s=>s.pn),pe=I.pours.flatMap(edgeCells),pa=I.pours.flatMap(p=>p.cells.map(c=>p.l*N+c));const src=n.concat(pe),dst=n.concat(pa);return{src,dst,bb:bbOf(src),at}});
   r.T.sort((a,b)=>a.src.length-b.src.length);const b=bbOf(r.T.flatMap(t=>[t.bb]).flatMap(b=>[cell(b[0],b[1]),cell(b[2],b[3])]));r.bb=b;r.len=b[2]-b[0]+b[3]-b[1];r.tr=[];r.vias=[];
   // supplies 0.3 mm wide, 50 ohm lines 0.16 mm on L1 and L6 and 0.20 on L3 as rules.txt asks
-  r.layers=B.layers(r.net);  if(B.supply(r.net))Object.assign(r,{hw:[.15,.1,.1],gap:[.2,.1,.2],via:VP,wide:1});else if(r.net=='VREF_DDR')Object.assign(r,{gap:[.5,.1,.5],wide:1});else if(B.is(r.net,'QUIET')||B.is(r.net,'ANALOG'))Object.assign(r,{wide:1,quiet:1});else if(B.is(r.net,'IMP_SE50'))Object.assign(r,{hw:[[.08,.05,.08],[.1,.05,.1],[.08,.05,.08]]});else if(B.is(r.net,'SW_NODE'))Object.assign(r,{hw:[.1,.1,.1],gap:[.2,.2,.2]})}
+  r.layers=B.layers(r.net);  if(B.supply(r.net))Object.assign(r,{hw:[.15,.1,.1],gap:[.2,.1,.2],via:VP,wide:1});else if(r.net=='VREF_DDR')Object.assign(r,{gap:[.5,.1,.5],wide:1});else if(B.is(r.net,'QUIET')||B.is(r.net,'ANALOG'))Object.assign(r,{wide:1,quiet:1});if(/^(PG_1V35|VTT_SNS)$/.test(r.net))Object.assign(r,{wide:1,vref:1});if(r.net=='VTT_PG')Object.assign(r,{wide:1,first:1});/* ADQ_Clr_VREF_U402: 0.2 mm to VREF_DDR */else if(B.is(r.net,'IMP_SE50'))Object.assign(r,{hw:[[.08,.05,.08],[.1,.05,.1],[.08,.05,.08]]});else if(B.is(r.net,'SW_NODE'))Object.assign(r,{hw:[.1,.1,.1],gap:[.2,.2,.2]})}
 const shut=(r,hard)=>r.T.filter(t=>{R.search({net:r.net,src:t.src,hard,layers:r.layers,hw:r.hw,gap:r.gap,max:150000});return R.pops<150000});       // ends that cannot get out
 // two vias of one net need 0.25 mm between their holes as well. The later one is refused there and the net is routed again
 const tight=r=>{for(let i=0;i<r.vias.length;i++)for(let j=0;j<i;j++){const a=r.vias[i],b=r.vias[j];if(a!=b&&Math.hypot(cx(a)-cx(b),cy(a)-cy(b))<2*(r.via??VS).h+.25-1e-6)return a}return -1};
@@ -59,10 +66,10 @@ function route1(r,hard,pres){r.tr=[];r.vias=[];r.fail=0;r.cost=0;let tree=[...r.
 const put=(r,s)=>R.occupy(r,s,r.hw);
 const clashes=r=>{let n=0;for(const t of r.tr)for(const c of t.cells)if(R.occ[t.l][c]>1)n++;for(const c of r.vias)if(R.occV[c]>1)n+=5;return n};
 // ---- supplies first, alone and fixed
-// supplies without a plane, VREF_DDR and the quiet nets go first, alone, and stay. Quiet nets keep 0.5 mm from fast and switching copper
+// supplies without a plane, VREF_DDR, the quiet nets and the three nets at the pins of U402 (VTT_PG first) go first, alone, and stay. Quiet nets keep 0.5 mm from fast and switching copper
 // (ADQ_Clr_Quiet), so they search in a map of their own
 // supplies search in a map that keeps the full 0.5 mm from the VREF_DDR pin of U402, which only PG_1V35 and VTT_SNS may not
-const MX={};const done=[];for(const r of L.filter(r=>r.wide)){const k=r.quiet?'quiet':B.supply(r.net)?'strict':'';if(k){MX[k]??=new Maps(B,{[k]:true});R.M=MX[k]}
+const MX={};const done=[];for(const r of L.filter(r=>r.wide).sort((a,b)=>(b.first??0)-(a.first??0))){const o=r.quiet?{quiet:true}:B.supply(r.net)?{strict:true}:{};if(r.vref)o.vref=true;const k=Object.keys(o).sort().join('+');if(k){MX[k]??=new Maps(B,o);R.M=MX[k]}
   const ok=route(r,true,0);R.M=M;if(ok){for(const s of toShapes(M,r.net,r,{hw:r.hw,via:r.via})){M.add(s);for(const m of Object.values(MX))m.stamp(s);done.push(s)}}else say.push(r.net+why(r))}
 const S=L.filter(r=>!r.wide).sort((a,b)=>a.len-b.len);
 console.log(`${B.files.join(' ')} | ${B.shapes.length} objects, ${L.length} nets to route, set up in ${((Date.now()-T0)/1000).toFixed(1)} s`);
@@ -98,7 +105,7 @@ let gv=0;const noG=[];if(num('gv',1)){for(const s of res)M.add(s);const gnd=B.sh
   const ring=[];for(let j=-24;j<=24;j++)for(let i=-24;i<=24;i++){const d=Math.hypot(i,j)*G;if(d<=1.2)ring.push([d,i,j])}ring.sort((a,b)=>b[0]-a[0]);
   const V=res.filter(s=>s.kind=='via'),far=v=>!gnd.some(g=>Math.hypot(g.x-v.x,g.y-v.y)<=1.265);
   for(const v of V){if(!far(v))continue;let b=null;const c=cell(v.x,v.y),need=V.filter(o=>far(o));for(const [d,i,j] of ring){const e=c+j*NX+i,x=v.x+i*G,y=v.y+j*G;if(e<0||e>=N)continue;let k=-K.vc[e]*.1;for(let l=0;l<3;l++)if(K.pn[l][e]&&K.pn[l][e]!=R.gnd)k-=.8;for(const o of need)if(Math.hypot(o.x-x,o.y-y)<=1.25)k+=1;if(b&&k<=b.k)continue;
-      const g=mkVia('GND',r5(x),r5(y),M.room[e]==1?VS:VP);if(!M.clash(g))b={k,g}}
+      if(K.banV[e])continue;const g=mkVia('GND',r5(x),r5(y),M.room[e]==1?VS:VP);if(!M.clash(g))b={k,g}}
     if(b){b.g.src='slow';gnd.push(M.add(b.g));res.push(b.g);gv++}else noG.push(`${v.net} ${v.x},${v.y}`)}}
 write(OUT,res,'slow',['written by tools/pcb/route_slow/slow.mjs, do not edit by hand','obstacles: '+B.files.join(' ')]);
 const len=[0,0,0];for(const s of res)if(s.kind=='track')len[s.l]+=Math.hypot(s.v[2]-s.v[0],s.v[3]-s.v[1]);
