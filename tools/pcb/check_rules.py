@@ -85,7 +85,7 @@ KINDS = {"Clearance": "clearance", "Width": "width", "RoutingVias": "via", "Hole
          "SolderMaskExpansion": "mask", "MinimumSolderMaskSliver": "sliver", "SilkToSolderMaskClearance": "silkmask",
          "PolygonConnect": "polyconnect", "DiffPairsRouting": "diffpair", "RoutingLayers": "layers",
          "BoardOutlineClearance": "outline", "MinimumAnnularRing": "annular", "MatchedLengths": "matched",
-         "Length": "length", "ComponentClearance": "component", "ConfinementConstraint": "room"}
+         "Length": "length", "ComponentClearance": "component", "ConfinementConstraint": "room", "RoomDefinition": "room"}
 FILE_LAYERS = ("TOPLAYER", "MIDLAYER1", "MIDLAYER2", "MIDLAYER3", "MIDLAYER4", "BOTTOMLAYER")
 FILE_LAYERS_V5 = ("TOP LAYER", "MID LAYER 1", "MID LAYER 2", "MID LAYER 3", "MID LAYER 4", "BOTTOM LAYER")
 
@@ -126,6 +126,10 @@ def file_values(kind, r, origin):
     if kind == "matched":
         return [mil(r, "TOLERANCE"), 1 if r.get("CHECKNETSINDIFFPAIR") == "TRUE" else 0]
     if kind == "room":
+        x = [mil(r, k) for k in r if k.startswith("VX")]     # Altium saves a room by its corners
+        y = [mil(r, k) for k in r if k.startswith("VY")]
+        if x and y:
+            return [min(x) - origin[0], min(y) - origin[1], max(x) - origin[0], max(y) - origin[1]]
         v = [mil(r, k) for k in ("X1", "Y1", "X2", "Y2")]
         if None in v:
             return v
