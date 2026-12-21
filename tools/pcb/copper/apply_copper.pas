@@ -149,7 +149,7 @@ begin
     Pol.PourOver := ePolygonPourOver_SameNet;
     Pol.RemoveDead := True;
     Pol.RemoveIslandsByArea := True;
-    Pol.IslandAreaThreshold := MM(1) * MM(0.5);
+    Pol.IslandAreaThreshold := 1.0 * MM(1) * MM(0.5);
     Pol.RemoveNarrowNecks := True;
     Pol.NeckWidthThreshold := MM(0.15);
     Pol.ArcApproximation := MM(0.01);

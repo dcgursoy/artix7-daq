@@ -490,7 +490,7 @@ class Report:
             if i == 0:
                 print("  " + "-" * (sum(wd) + 16))
         shown = 0
-        for r, (_, it) in s.rules.items():
+        for r, (_, it) in s.rules.items() if not getattr(s.a, "summary", False) else ():
             for st, key, item, value in sorted(it, key=lambda i: (-RANK[i[0]], -i[1])):
                 if st == "FAIL" and (shown < 40 or s.a.verbose):
                     print(f"  FAIL  {r}: {item} {value}")
@@ -498,7 +498,7 @@ class Report:
                 elif s.a.verbose and st != "FAIL":
                     print(f"  {st:4}  {r}: {item} {value}")
         n = len(s.fails())
-        if n > shown:
+        if n > shown and not getattr(s.a, "summary", False):
             print(f"  ... {n - shown} more failures, -v lists them")
         return s.code()
 

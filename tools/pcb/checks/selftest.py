@@ -1,14 +1,16 @@
-"""Proves the four tools on made up boards with known answers (make_test_board.py). Run it after every change of a tool.
+"""Proves the tools on made up boards with known answers (make_test_board.py, make_test_copper.py). Run it after every change of a tool.
 
   uv run --with numpy --with shapely python tools/pcb/checks/selftest.py
 
 1. On the good board every rule passes, and the delay and length of every net agree with the numbers worked out on paper.
 2. Each planted fault is found by the rule that is meant for it, at the right net, and no rule fails that has nothing to do with it.
+   merge.py and clear.py get a small legal board of their own, with two copper files. clear.py also has to judge the copper of
+   rules/coupon.txt as Altium's DRC did on December 21, 2026, rule by rule.
 3. The programs return 0 on the good board, 1 on a fault, and refuse a dump that was cut short."""
-import argparse, collections, os, subprocess, sys, tempfile
+import argparse, collections, json, math, os, subprocess, sys, tempfile, time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
-import boardlib as B, delays, make_test_board as M, pairs, planes, vias
+import boardlib as B, clear, delays, gaps, make_test_board as M, make_test_copper as MC, merge, pairs, planes, vias
 
 HERE = Path(__file__).resolve().parent
 R = lambda tool, rule, *items: (tool, rule, items)
@@ -55,8 +57,126 @@ CASES = {
 }
 
 
+# fault of make_test_copper.py -> (rule, start of the text of the finding, part of its value)
+COPPER = {
+    "short": ("short", "CCLK track L1", "BTN_USER_N"), "clearance": ("clearance", "CCLK track L1", "0.095"), "edge_of_room": ("track width", "QSPI_DQ0", "0.100"),
+    "power_gap": ("clearance", "RGMII_TXD0", "ADQ_Clr_Power"), "vref_gap": ("clearance", "VREF_DDR", "ADQ_Clr_VREF"), "clock_gap": ("clearance", "ADC_CLK_P", "ADQ_Clr_ADC_CLK"),
+    "analog_gap": ("clearance", "CH1_SJP", "ADQ_Clr_Analog"), "quiet_gap": ("clearance", "FB_1V0", "ADQ_Clr_Quiet"), "reg_out_gap": ("clearance", "PHY_REG_OUT", "ADQ_Clr_REG_OUT"),
+    "board_edge": ("copper to board edge", "HDR_IO0", "0.175"), "hole_to_hole": ("hole to hole", "BTN_USER_N", "0.200"), "small_ring": ("annular ring", "HDR_IO0", "0.100"),
+    "via_in_pad": ("via in an SMD pad", "GND via", "hole in the pad"), "via_small": ("via size", "GND via", "ADQ_Via_Power"), "wide_track": ("track width", "CCLK", "0.250"),
+    "wrong_layer": ("layer of a track", "CCLK", "L3"), "open_net": ("net in one piece", "DDR_DQ0", "U401.E3"), "pad_off_pour": ("net in one piece", "GND", "U501.65"),
+    "signal_in_plane": ("layer of a track", "+3V3 pour L5", ""), "bad_net": ("copper files are readable", "block_a", "NO_SUCH_NET"),
+    "bad_side": ("copper files are readable", "block_b", "C701"), "unknown_part": ("copper files are readable", "block_b", "C999"), "move_far": ("copper files are readable", "block_b", "8.2 mm"),
+}
+COPPER_ALSO = {"small_ring": {"via size"}, "bad_side": {"net in one piece"}, "move_far": {"net in one piece"}}
+
+
 def arg(**k):
-    return argparse.Namespace(**{**dict(verbose=False, final=False, quiet=True, where=False, csv=None, layers="L3,L1,L6"), **k})
+    return argparse.Namespace(**{**dict(verbose=False, final=False, quiet=True, where=False, csv=None, layers="L3,L1,L6", only=None, nets=None, area=None), **k})
+
+
+def copper(folder, fault=None, **k):
+    """merge and clear on the small board"""
+    b, files = MC.write(Path(folder) / (fault or "legal"), fault)
+    rows, bad = merge.merge(str(b), files)
+    bd = B.Board(rows)
+    return (bd, *clear.run(bd, arg(**k), bad))
+
+
+def merge_and_clear(tmp):
+    err = 0
+
+    def check(name, ok, seen=""):
+        nonlocal err
+        err += not ok
+        print(f"{'ok  ' if ok else 'BAD '} {name:17} {seen}")
+    bd, rep, c = copper(tmp)
+    n = collections.Counter(i[0] for _, it in rep.rules.values() for i in it if i[0] != "NOTE")
+    check("legal copper", set(n) == {"PASS"}, f"{len(c.objs)} objects, every rule passes" if set(n) == {"PASS"} else str(rep.fails()[:3]))
+    # merge.py: the moved part, and the pours against numbers worked out on paper
+    at = lambda q: next((round(p.x, 4), round(p.y, 4), p.rot, p.src) for p in bd.pads if f"{p.ref}.{p.name}" == q)
+    check("moved part", at("C701.1") == (82, 39.5, 90, "block_b") and at("C701.2") == (82, 40.5, 90, "block_b"), f"C701.1 now at {at('C701.1')[:3]}")
+    pour = lambda net, lay, b=bd: [a.geom for a in b.areas if a.kind == "pour" and a.net == net and a.layer == lay]
+    p33, want = pour("+3V3", "L4"), 20 * 15 - math.pi * 0.5 ** 2                                 # one ground via of 0.60 with 0.20 round it
+    check("rail pour", len(p33) == 1 and abs(p33[0].area - want) < 0.02, f"{sum(p.area for p in p33):.2f} mm2, {want:.2f} on paper")
+    d = p33[0].distance(pour("GND", "L4")[0])
+    check("priority", 0.2 <= d < 0.205, f"ground on L4 stays {d:.4f} from the +3V3 pour that is poured first")
+    g1 = pour("GND", "L1")
+    line = B.unary_union([t.line for t in bd.tracks if t.net == "QSPI_DQ0" and t.w > 0.12])
+    d = min(g.distance(line) for g in g1) - 0.08
+    check("50 ohm line", 0.3 <= d < 0.305, f"pour {d:.4f} from QSPI_DQ0 outside the rooms")
+    check("dead piece", len(g1) == 1 and g1[0].bounds[3] < 54, f"{len(g1)} piece on L1, the part north of CCLK has no via and is gone")
+    l2, l5 = pour("GND", "L2")[0], pour("GND", "L5")[0]
+    d = [l2.distance(B.Point(x, y)) - 0.225 for x, y in ((46.3, 42), (60, 25.8))]
+    check("room", 0.099 <= d[0] < 0.104 and 0.2 <= d[1] < 0.205, f"antipad {d[0]:.4f} in the room of U301, {d[1]:.4f} outside")
+    check("cutout", l2.distance(B.Point(30, 80)) > 1.999 and l5.covers(B.Point(30, 80)), "open on L2 only")
+    d = bd.outline.exterior.distance(l5)
+    check("pour to the edge", 0.3 <= d < 0.302, f"{d:.4f} mm")
+    bd2, _, _ = copper(tmp, "later_pour")
+    check("file order", abs(sum(p.area for p in pour("+3V3", "L4", bd2)) - want) < 0.02, "a rail that stands last in the file is still poured first")
+    bd2, _, _ = copper(tmp, "dead_piece")
+    check("lost outline", not [a for a in bd2.areas if a.owner == "L1_FAR"], "a polygon without a pad or via gives no copper")
+    small = lambda f: sum(a.owner == "L6_BIT" for a in copper(tmp, f)[0].areas)
+    check("small island", (small("small_island"), small("neck")) == (0, 1), "0.64 by 0.64 mm with a via is under 0.5 mm2 and removed, 0.8 by 0.8 mm stays")
+    tail = [a.geom.bounds for a in copper(tmp, "neck")[0].areas if a.owner == "L6_BIT"][0]
+    check("narrow neck", tail[2] < 85.45, f"a strip of 0.14 mm beside it is not poured, copper ends at x = {tail[2]:.2f}")
+    # clear.py: faults
+    assert set(COPPER) | MC.OK == set(MC.FAULTS), set(COPPER) ^ set(MC.FAULTS) ^ MC.OK
+    for f in MC.FAULTS:
+        _, rep, c = copper(tmp, f)
+        seen = [(r, i[2], i[3]) for r, (_, it) in rep.rules.items() for i in it if i[0] in ("FAIL", "OPEN")]
+        if f in MC.OK:
+            check(f, not seen, "nothing found, as it should" if not seen else str(seen[0]))
+            continue
+        rule, item, value = COPPER[f]
+        hit = [s for s in seen if s[0] == rule and s[1].startswith(item) and value in s[1] + s[2]]
+        stray = [s for s in seen if s[0] != rule and s[0] not in COPPER_ALSO.get(f, ())]
+        check(f, bool(hit) and not stray, "; ".join(map(" ".join, hit[:1] + stray[:2]))[:170] or "missed")
+    # filters
+    count = lambda **k: len(copper(tmp, "quiet_gap", **k)[1].fails())
+    got = [count(only="block_a"), count(only="block_b"), count(nets="FB_1V0"), count(nets="CCLK"), count(area="15,58,22,62"), count(area="40,40,50,50")]
+    check("filters", got == [1, 0, 1, 0, 1, 0], f"--only, --nets and --area let through {got}")
+    n = copper(tmp, "open_net")[2].nets["DDR_DQ0"]
+    check("islands", n["islands"] == 2 and n["not_joined"] == ["U401.E3"], str({k: n[k] for k in ("islands", "not_joined")}))
+    err += coupon(tmp)
+    # speed on a full sized board
+    rows, _ = M.build(None)
+    t = time.time()
+    c = clear.run(B.Board(rows), arg())[1]
+    t = time.time() - t
+    check("speed", t < 10, f"{t:.1f} s for {sum(o.kind in ('track', 'arc') for o in c.objs)} tracks and {len(c.objs)} objects")
+    return err
+
+
+def coupon(tmp):
+    """rules/coupon.txt was drawn in Altium and its batch DRC found the FLAG cases. clear.py has to find the same ones by the same rule"""
+    text = (gaps.RULES / "coupon.txt").read_text(encoding="utf-8").splitlines()
+    case, cases, rows, nets = None, {}, [], set()
+    for l in text:
+        f = l.split("|")
+        if l.startswith("# case"):
+            w = l.split()
+            case = int(w[2])
+            cases[case] = (w[3], w[4], set())
+        elif f[0] == "T":
+            rows.append(f"track|{f[2]}|{f[1]}||x|{'|'.join(f[3:7])}|{f[7]}|||||")
+        elif f[0] == "V":
+            rows.append(f"via|L1-L6|{f[1]}||x|{f[2]}|{f[3]}|||{f[4]}|||{f[5]}||")
+        if f[0] in "TV":
+            nets.add(f[1])
+            cases[case][2].add(tuple(round(float(v), 3) for v in f[3:5] if f[0] == "T") or tuple(round(float(v), 3) for v in f[2:4]))
+    base = MC.build()[0][:3] + [f"net||{n}" + "|" * 12 for n in sorted(nets)]
+    base.append(f"end||||{len(base)}||||||||||")
+    b, c = Path(tmp) / "coupon_board.psv", Path(tmp) / "coupon.psv"
+    b.write_text("\n".join(base) + "\n", encoding="utf-8")
+    c.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    _, k = clear.run(B.Board(merge.merge(str(b), [c])[0]), arg())
+    kinds = {"ADQ_Edge": "copper to board edge", "HoleToHoleClearance": "hole to hole"}
+    found = {d["text"].split(", ")[-1] or "HoleToHoleClearance" for d in k.found if d["status"] == "FAIL"}
+    want = {r for s, r, _ in cases.values() if s == "FLAG" and not r.startswith(("ADQ_Pref", "ADQ_Len", "ADQ_DP"))}
+    ok = found == want
+    print(f"{'ok  ' if ok else 'BAD '} {'coupon':17} {len(found)} rules bite, the same as in Altium's DRC" if ok else f"BAD  coupon: too many {found - want}, missed {want - found}")
+    return not ok
 
 
 def write(fault, folder):
@@ -111,6 +231,7 @@ def main():
             ok = d <= lim[k]
             err += not ok
             print(f"{'ok  ' if ok else 'BAD '} {len([n for n in exp if bool(of[n].partner) == k.startswith('pair')])} nets, largest {k} difference {d:.4f} at {net}, limit {lim[k]}")
+        err += merge_and_clear(tmp)
         sel = [f for f in M.FAULTS if f != "cut_short"]
         assert set(sel) == set(CASES), set(sel) ^ set(CASES)
         with ProcessPoolExecutor(max(1, min(6, (os.cpu_count() or 2) - 2))) as ex:
@@ -129,6 +250,15 @@ def main():
             ok = codes[0] == 0 and codes[1] == 1 and codes[2] == 1 and codes[3] == (1 if tool in ("delays", "pairs") else 0)
             err += not ok
             print(f"{'ok  ' if ok else 'BAD '} {tool}.py exit codes: good {codes[0]}, {fault} {codes[1]}, dump cut short {codes[2]}, good with --final {codes[3]}")
+        b, files = MC.write(Path(tmp) / "cli")
+        s, bads = MC.write(Path(tmp) / "cli_bad", "short")
+        out = Path(tmp) / "cli.psv"
+        codes = [run("merge", files[0], files[1], "-b", str(b), "-o", str(out)).returncode, run("clear", out, "--summary").returncode, run("planes", out).returncode,
+                 run("clear", s, "--copper", *map(str, bads), "--json", str(Path(tmp) / "x.json")).returncode, run("clear", s, "--copper", *map(str, bads), "--only", "block_b").returncode]
+        n = len(json.loads((Path(tmp) / "x.json").read_text(encoding="utf-8"))["findings"])
+        ok = codes == [0, 0, 0, 1, 0] and n == 2
+        err += not ok
+        print(f"{'ok  ' if ok else 'BAD '} merge.py and clear.py exit codes: merge, clear and planes on legal copper {codes[:3]}, short {codes[3]}, short with --only the other file {codes[4]}, {n} findings in the json")
     print("SELF TEST", "FAILED, %d problems" % err if err else "PASSED")
     return 1 if err else 0
 

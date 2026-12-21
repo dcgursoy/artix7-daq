@@ -151,7 +151,7 @@ for _line in (LAYOUT / "components.txt").read_text(encoding="utf-8").splitlines(
 
 # part -> margin beyond the outer pad edges. 2 mm is REVIEW 1. Y601 has no breakout: its room only lets the
 # oscillator's own supply and ground copper reach its pins beside the clock pins (1.0 mm, OWN)
-ROOM_MARGIN = {"U301": 2.0, "U401": 2.0, "U501": 2.0, "Y601": 1.0}
+ROOM_MARGIN = {"U301": 2.0, "U401": 2.0, "U501": 2.1, "Y601": 1.0}
 
 
 def rooms():
@@ -431,8 +431,8 @@ RULES = [
      "Down to 0.10 at the pin rows, REVIEW 1"),
     # ------------------------------------------------------------ vias
     ("ADQ_Via_Power", "via", nc(*POWER), "", {"hole": (0.30, 0.30, 0.40), "dia": (0.60, 0.60, 0.80)}, "0.3 hole for power, PLAN 1"),
-    ("ADQ_Via_Power_BGA", "via", f"{nc(*POWER)} And {room('U301', 'U401')}", "", {"hole": (0.20, 0.20, 0.40), "dia": (0.45, 0.45, 0.80)},
-     "Ground and supplies in the ball fields, a 0.60 via does not fit at 0.8 pitch"),
+    ("ADQ_Via_Power_BGA", "via", f"{nc(*POWER)} And {room('U301', 'U401', 'U501')}", "", {"hole": (0.20, 0.20, 0.40), "dia": (0.45, 0.45, 0.80)},
+     "Ground and supplies in the ball fields and at the pins of U501, where a 0.60 via does not fit"),
     ("ADQ_Ring_Via", "annular", "IsVia", "", {"min": 0.120}, "0.2 / 0.45 leaves 0.125, less 5 um of rounding (GaN D-068)"),
     ("ADQ_Ring_PTH", "annular", "IsPad And (HoleSize > 0)", "", {"min": 0.145}, "F1 asks 0.15 at 1 oz, J101 has exactly that"),
     # ------------------------------------------------------------ mask

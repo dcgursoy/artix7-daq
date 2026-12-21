@@ -228,6 +228,8 @@ def build(fault=None):
         if net == "DDR_A7" and not F("ck_early"):
             ps = ck + (60 if F("ca_late") else -90)             # 90 ps early is accepted, 60 ps late is not
         s.single(net, y, U4, "L6" if i < 4 else "L3", ps, tail=4.0, n=16)
+        if net == "DDR_A9":                                     # its wide antipad in L2 and L4 reaches under this line, which is no gap
+            s.via("VREF_DDR", 80, y - 0.6)
         y += 2.5
     left, y = y, 3.0
     # ---- right side: ADC pairs, RGMII, flash, clocks
@@ -462,7 +464,7 @@ def finish(s, fault):
     pts = lambda c: "".join(f"{x:.5f},{y:.5f};" for x, y in list(c.coords)[:-1])
     out.append("outline||||||||||||||" + corners(s.frame))
     out += [f"net||{n}" + "|" * 12 for n in sorted({r.split("|")[2] for r in s.rows} | {p[0] for p in s.pours})] + s.rows
-    discs, k = [(n, Point(x, y).buffer(d / 2 + 0.2, 8)) for n, x, y, d in s.vias], 0
+    discs, k = [(n, Point(x, y).buffer(d / 2 + (0.5 if n == "VREF_DDR" else 0.2), 8)) for n, x, y, d in s.vias], 0
     for net, layer, g, name in s.pours:
         out.append(f"poly|{layer}|{net}||{name}|||||||||1|" + corners(g))
         cu = g.difference(unary_union([d for n, d in discs if n != net and d.intersects(g)]))

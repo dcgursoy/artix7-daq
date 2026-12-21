@@ -6,12 +6,13 @@ Rules: no signal track over a gap of a plane it needs (L3 needs L2 and L4, L1 ne
 more), DDR3L and LVDS tracks 0.76 mm from the edges of their reference plane outside breakouts, L2 and L5 in one piece, every rail in
 one piece on L4, the narrowest neck of each rail, and no poured piece without a connection. Exit code 1 when a rule fails."""
 import sys
-import boardlib as B
+import boardlib as B, gaps
 from boardlib import math, np, shapely, box, LineString, Point, Polygon, STRtree, unary_union
 
 NEEDS = {"L3": ["L2", "L4"], "L1": ["L2"], "L6": ["L5"]}
 REFERENCE = {"L3": "L2", "L1": "L2", "L6": "L5"}
-ANTIPAD = 0.35                    # mm of plane clearance round a via pad or hole that still counts as its antipad
+ANTIPAD = 0.35                    # mm of plane clearance round a via pad or hole that still counts as its antipad. More where rules.txt asks
+                                  # for more, for example round a via of VREF_DDR
 EDGE_MM = 0.76                    # UG586 page 644 item 8, 30 mil from plane and void edges except in the breakout. Via antipads are left out
 EDGE_CLASSES = {"DDR_DQ", "DDR_CA", "DDR_DIFF", "ADC_LVDS"}
 TOL = 0.05                        # mm of centre line over a gap that is let through
@@ -26,6 +27,16 @@ def polys(g):
 
 
 class Plane:
+    rules, wide = None, {}
+
+    @classmethod
+    def antipad(c, net):
+        if net not in c.wide:
+            c.rules = c.rules or gaps.Rules()
+            pour, via = gaps.Obj("pour", "GND", 2, None, 0), gaps.Obj("via", net, 63, None, 0)
+            c.wide[net] = max(ANTIPAD, c.rules.gap(pour, via)[1] + 0.15)
+        return c.wide[net]
+
     def __init__(s, bd, layer):
         s.layer = layer
         by = {}
@@ -41,8 +52,8 @@ class Plane:
             return
         s.copper = [(n, p) for n, g in s.nets.items() for p in polys(g)]
         s.all = unary_union([p for _, p in s.copper])
-        d = [Point(v.x, v.y).buffer(v.d / 2 + ANTIPAD, 8) for v in bd.vias if layer in B.layers_of(v)]
-        d += [p.geom.buffer(ANTIPAD, 4) for p in bd.pads if p.hole > 0]
+        d = [Point(v.x, v.y).buffer(v.d / 2 + s.antipad(v.net), 8) for v in bd.vias if layer in B.layers_of(v)]
+        d += [p.geom.buffer(s.antipad(p.net), 4) for p in bd.pads if p.hole > 0]
         s.discs = unary_union(d).buffer(0.25, 4).buffer(-0.25, 4) if d else Polygon()      # closes the webs between neighbours
         frame = bd.outline if bd.outline is not None and not bd.outline.is_empty else box(*s.all.bounds)
         hole, gap = [], []
@@ -144,6 +155,8 @@ def neck(shape, src, dst):
 def rail_shape(bd, planes, net, layer):
     """copper of a rail on a layer with its antipads closed, as far as the drawn polygon goes"""
     cu = unary_union([a.geom for a in bd.bynet[net][3] if a.layer == layer] + [t.line.buffer(t.w / 2) for t in bd.bynet[net][0] if t.layer == layer])
+    if cu.is_empty:
+        return cu
     drawn = unary_union([g for _, n, l, _, g in bd.polys if n == net and l == layer] + [p.convex_hull for p in polys(cu)] * (not any(n == net and l == layer for _, n, l, _, _ in bd.polys)))
     pl = planes.get(layer)
     if pl is None or pl.empty:
@@ -175,8 +188,8 @@ def rail_rules(bd, rep, planes):
         pieces = [p for p in polys(rail_shape(bd, planes, net, "L4")) if p.area > SLIVER]
         live = [p for p in pieces if contacts(bd, p, net, "L4")]
         rule = "rail in one piece on L4"
-        if not pieces:
-            rep.add(rule, net, "OPEN", "no copper on L4")
+        if not live:
+            rep.add(rule, net, "OPEN", "copper on L4 without a via" if pieces else "no copper on L4")
             continue
         rep.add(rule, net, "PASS" if len(live) == 1 else "FAIL", f"{len(live)} connected pieces of {', '.join(f'{p.area:.0f}' for p in live)} mm2", len(live), "1 piece")
         source, loads = pins[net]
