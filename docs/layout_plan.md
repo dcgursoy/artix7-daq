@@ -128,13 +128,13 @@ Other rules that matter.
 
 ## 6. Stages
 
-Every stage ends with its check and a local commit. Work goes straight on to the next stage. Only the steps marked by hand need a click in Altium.
+Every stage ends with its check and a local commit. Work goes straight on to the next stage. The import was planned as a manual step, but a script does it with the same result.
 
 | Stage | Work | Ends when |
 |---|---|---|
 | 7.1 Board file | Create the PcbDoc, set the 3313F stack and the outline, holes and keep outs | The stackup read back from Altium equals section 2 |
 | 7.2 Rules | Net classes, pairs, widths, clearances and via styles from the CSV files | Every rule reads back unchanged, and a planted fault trips each kind of rule |
-| 7.3 Netlist, by hand | Check pin 1 of J301 and the leg gap of the SMA jack on real parts if they are at hand. Then Design, Import Changes From Artix7_DAQ.PrjPcb, then Validate and Execute | 429 parts on the board and an empty change list |
+| 7.3 Netlist | Parts and nets come onto the board by script (tools/pcb/import), which replaces the Import Changes dialog. Check pin 1 of J301 and the leg gap of the SMA jack on real parts if they are at hand | 429 parts and 309 nets on the board, every pad in place, and an empty change list |
 | 7.4 Placement | Place from floorplan_placed.csv, then adjust the small parts | No courtyard overlap, every decoupling distance met, 13 parts on the bottom, nothing above 1.5 mm inside the heatsink area, each supply pad over its own rail, and the DDR3L and ADC routing closes on the final positions |
 | 7.5 Ground, power shapes and fanout | L2 and L5 pours, the L4 shapes, thermal vias, dog bones at both BGAs, decoupling vias | Every ball that has a net leaves its BGA, each rail on L4 is one piece, and the L3 split check runs from here on |
 | 7.6 DDR3L | Byte lanes, CK, address, VTT, VREF, then length matching | The delay report meets section 5 |

@@ -1,0 +1,55 @@
+# Throwaway copper for drc_coupon.pas. Millimetres from the board origin. The DRC has to find the FLAG cases and nothing else
+# apart from unrouted nets and antennas. T net layer x1 y1 x2 y2 width, V net x y diameter hole, D pair positive negative
+# case 1 FLAG ADQ_Clr_VREF_b 0.40 where 0.50 is asked
+T|VREF_DDR|L1|72|90|82|90|0.25
+T|GND|L1|72|90.6|82|90.6|0.15
+# case 2 PASS Clearance 0.12 is above the general 0.10
+T|LED0|L1|72|88|82|88|0.15
+T|LED1|L1|72|88.27|82|88.27|0.15
+# case 3 FLAG Clearance 0.08
+T|LED2|L1|72|86|82|86|0.15
+T|LED3|L1|72|86.23|82|86.23|0.15
+# case 4 FLAG ADQ_Clr_ADC_CLK_b 0.80 where 1.00 is asked
+T|ADC_CLK_OSC_P|L1|72|84|82|84|0.125
+T|DONE_LED|L1|72|84.9375|82|84.9375|0.15
+# case 5 PASS ADQ_Clr_ADC_CLK_in 0.20 inside the clock pair
+T|ADC_CLK_OSC_N|L1|72|83.675|82|83.675|0.125
+# case 6 FLAG ADQ_Pref_DDR_BYTE0_L3 0.40 where 0.60 is preferred
+T|DDR_DQ0|L3|72|80|82|80|0.20
+T|DDR_DQ1|L3|72|80.6|82|80.6|0.20
+# case 7 PASS ADQ_Clr_Breakout and ADQ_W_Breakout_U401, 0.10 wide with 0.11 between, inside the room
+T|DDR_DQ4|L3|26|50|32|50|0.10
+T|DDR_DQ5|L3|26|50.21|32|50.21|0.10
+# case 8 FLAG ADQ_W_SE50 0.15 wide outside the room
+T|DDR_DQ2|L3|72|78|82|78|0.15
+# case 9 FLAG ADQ_W_REG_OUT 0.30 wide
+T|PHY_REG_OUT|L1|72|76|82|76|0.30
+# case 10 FLAG ADQ_Lay_Byte0_CK byte 0 on L6
+T|DDR_DQ3|L6|72|74|82|74|0.16
+# case 11 FLAG ADQ_Via_Power ground via of 0.2 / 0.45 outside the rooms
+V|GND|88|74|0.45|0.20
+# case 12 PASS ADQ_Via_Power_BGA the same via inside the room of U401
+V|GND|29.5|46.5|0.45|0.20
+# case 13 FLAG HoleToHoleClearance 0.20 between two holes of one net
+V|GND|88|78|0.60|0.30
+V|GND|88.5|78|0.60|0.30
+# case 14 FLAG ADQ_Edge 0.20 from the right edge
+T|GND|L1|99.7|40|99.7|50|0.20
+# case 15 FLAG ADQ_Ring_Via ring of 0.10
+V|EN_3V3|92|74|0.50|0.30
+# case 16 FLAG ADQ_Clr_Power 0.15 where 0.20 is asked
+T|+3V3|L1|72|72|82|72|0.50
+T|PG_1V0|L1|72|72.475|82|72.475|0.15
+# case 17 FLAG ADQ_Clr_Analog 0.80 where 1.00 is asked
+T|CH1_OUTP|L1|72|70|82|70|0.15
+T|RGMII_TXC|L1|72|70.955|82|70.955|0.16
+# case 18 FLAG ADQ_Len_CCLK 45 mm
+T|CCLK|L1|40|15|85|15|0.16
+# case 19 FLAG ADQ_DP_100 pair with 0.35 between its halves for 10 mm
+D|ADC_DA2|ADC_DA2_P|ADC_DA2_N
+T|ADC_DA2_P|L1|72|66|82|66|0.125
+T|ADC_DA2_N|L1|72|66.475|82|66.475|0.125
+# case 20 PASS ADQ_DP_Breakout_U301 pair of 0.10 and 0.12 inside the room
+D|ADC_DA4|ADC_DA4_P|ADC_DA4_N
+T|ADC_DA4_P|L1|48|46|60|46|0.10
+T|ADC_DA4_N|L1|48|46.22|60|46.22|0.10

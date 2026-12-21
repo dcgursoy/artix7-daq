@@ -179,6 +179,10 @@ The plan was checked twice. The first check found that the +1V0 margin, the cost
 
 The board file Artix7_DAQ.PcbDoc exists since stage 7.1. It holds the 3313F stack, the 100 x 100 mm outline with 3 mm corners and four M3 holes, and all three read back from Altium as planned.
 
+### Netlist on the board without the import dialog
+
+All 429 parts and 309 nets are on the board since stage 7.3. A script placed them, because Altium's own import needs a person to click it. It copies each footprint from the library, joins every pad to its net and writes the same link fields the import writes. It was tried on copies of the board first. That showed that the footprint open in the library editor is held at an offset, which had put the FPGA 1.8 m away, and that copied pads shared internal IDs. Both are fixed. On the real board all 1,614 pads match the footprint data, the floorplan and the netlist within 0.02 µm, and Altium's comparison with the schematic is empty.
+
 ## December 20, 2026. Phase 1 part selection and Phase 2 power tree
 
 ### Review outcome for Phase 1
