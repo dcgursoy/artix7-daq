@@ -446,13 +446,13 @@ RULES = [
     ("ADQ_Poly_Via", "polyconnect", "IsVia", "All", {"style": "direct"}, "Vias join a pour directly"),
     # ------------------------------------------------------------ differential pairs
     # longest uncoupled length is OWN: 5 mm at the chips, 10 for Ethernet because pair 2 lands between the pads of pair 1
-    ("ADQ_DP_100", "diffpair", dp("DP_DDR_DIFF", "DP_ADC_LVDS", "DP_CLK_DIFF"), "", pair_z(W_P100, G_P100, 5.0), "100 ohm pairs, PLAN 2"),
+    # the lower limits are the breakout's 0.10 and 0.12, because Altium never finds a pair inside a room (coupon case 20).
+    # ADQ_W_P100 still holds the width outside the rooms, and checks/pairs.py measures the gap there
+    ("ADQ_DP_100", "diffpair", dp("DP_DDR_DIFF", "DP_ADC_LVDS", "DP_CLK_DIFF"), "",
+     {"layers": {l: (MIN, v, round(v + TOL, 4), MIN, G_P100, round(G_P100 + GAP_TOL, 3)) for l, v in per_layer(W_P100).items()},
+      "uncoupled": 5.0}, "100 ohm pairs, PLAN 2"),
     ("ADQ_DP_ETH", "diffpair", dp("DP_ETH_MDI"), "", pair_z(W_P100, G_P100, 10.0), "100 ohm pairs to J701, PLAN 2"),
     ("ADQ_DP_USB", "diffpair", dp("DP_USB_90"), "", pair_z(W_P90, G_P90, 5.0), "90 ohm pair, PLAN 2"),
-    *[(f"ADQ_DP_Breakout_{r}", "diffpair", f"{dp(*c)} And {room(r)}", "",
-       {"layers": {l: (MIN, W_BO, round(v + TOL, 4), MIN, G_BO, round(G_P100 + GAP_TOL, 3)) for l, v in per_layer(W_P100).items()}, "uncoupled": 5.0},
-       "0.10 and 0.12 at the pins, PLAN 2 and REVIEW 1")
-      for r, c in (("U301", P100[:3]), ("U401", P100[:1]), ("U501", P100[1:3]))],
     # ------------------------------------------------------------ layers, PLAN 5. L1 is always open for the breakout
     ("ADQ_Lay_Byte0_CK", "layers", f"{nc('GRP_BYTE0')} Or {nets('DDR_CK_P', 'DDR_CK_N')}", "", {"off": ["L2", "L4", "L5", "L6"]}, "Byte 0 and CK on L3"),
     ("ADQ_Lay_Byte1", "layers", nc("GRP_BYTE1"), "", {"off": ["L2", "L3", "L4", "L5"]}, "Byte 1 on L6"),

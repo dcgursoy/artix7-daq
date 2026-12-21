@@ -377,3 +377,11 @@ These parts are needed but were not on the TBD list. They are the 100 MHz system
 2. Update the stock notes for the FPGA and the DDR3L, and record the ADC stock problem and its resolution.
 3. Raise the ADC DRVDD budget in the power tree to 0.12 A, set the 1.8 V row to a buck, and add the analog 3.3 V LDO and the minus 0.232 V driver rails.
 4. Mark open items 3 and 4 as closed and open item 5 as closed except for the 100 MHz oscillator. Mark open item 2 as answered for VCM and supply current, with the datasheet conflict noted.
+
+## Dec 21 2026, design rules on the board and tested with planted faults
+
+The 70 project rules, 30 classes, 35 pairs and 4 rooms are on the board. The saved file was read back and matches the rule source with 0 differences.
+
+A throwaway copy of the board without parts got copper with 15 planted faults and 5 legal cases. The first run missed 3 faults. A new board leaves the checks for routing layers, via style, component clearance and pair routing switched off, and Altium offers no script access to that setting. `tools/pcb/rules/drc_options.py` switches them on in the saved file and raises the limit of 500 violations to 5000. The second run caught all 15.
+
+The same test showed that a pair rule limited to a room never applies in Altium. The three rules that allowed 0.10 mm tracks with 0.12 mm gap at the chips therefore did nothing. The main pair rule now accepts that narrow geometry everywhere, the width rule still catches narrow pair tracks outside the rooms, and `tools/pcb/checks/pairs.py` measures the gap there.
