@@ -1,0 +1,198 @@
+# Artix7_DAQ design log
+
+Each working session gets one dated entry. It records what changed, why it changed and which datasheet section backs it. PDF page numbers count from the first page of the PDF file.
+
+## December 20, 2026. Phase 1 part selection and Phase 2 power tree
+
+### Review outcome for Phase 1
+
+I approved the Phase 1 picks and chose the ADS4245IRGCR (C2670792) over the out of stock ADS4225. Figures 6-1 and 6-2 of SBAS533E (PDF page 5) show the two parts share their pins with the data aligned at the most significant bit. So the board routes all 15 LVDS pairs and either chip can be fitted. The ADS4225 leaves only pins 40 and 41 and pins 60 and 61 unconnected. The ADS4245 gives 73.4 dBFS SNR at 20 MHz against 70.8 dBFS for the ADS4225 (Tables 7.5 and 7.6). It costs about $110 against $53. JLCPCB had only 3 in stock, so the ADS4225 stays as the fallback in parts.csv.
+
+The architecture doc is now Rev 2. Its ADC rows, block diagram, data rate, clocking jitter target and open items reflect the ADS4245, and the TBD rows of the Main parts table are filled. The ADC datasheet's spec tables govern where its text disagrees, which means VCM of 0.95 V (Table 7.7) and aperture jitter of 140 fs (Table 7.9). The two LM7705 converters stay. Table 7.8 (PDF page 18) also answers the old question about the ADC SPI pins on a 2.5 V bank. The inputs need 1.3 V for a high and accept 1.8 V and 3.3 V logic, so 2.5 V drive works.
+
+### Phase 2 power tree
+
+docs/power_tree.md holds the full power tree. The decisions and the datasheet sections behind them are summarized here.
+
+The four TPS62130A bucks copy TI's 1 V reference circuit, SLVSAG7F Figure 9-49 (PDF page 27). That means 10 µF in, 0.1 µF on AVIN, 2.2 µH, 22 µF out, 3.3 nF soft start and a 100 kΩ PG pullup, with only the feedback divider changed. The 1.0 V divider of 51 kΩ over 200 kΩ is TI's own. The 1.8 V, 1.35 V and 3.3 V dividers are 200 kΩ over 160 kΩ, 110 kΩ over 160 kΩ and 470 kΩ over 150 kΩ, all E24 values from Equation 6 with R2 under the 400 kΩ limit of Section 9.2.2.1. With the 785.6 to 814.4 mV reference range of Table 7.5 and 1 percent resistors, each rail stays inside its window in the worst case. Those windows come from DS181 Table 2 for VCCINT and VCCAUX, Micron Table 23 for DDR3L, and FT2232H, RTL8211F and DS181 limits for 3.3 V.
+
+The check marks of SLVSAG7F Table 9-2 did not survive text extraction. I recovered them from the glyph positions on PDF page 14. With 2.2 µH, every output capacitance from 10 to 200 µF is proven stable. Adding the UG483 v1.14 Table 2-2 decoupling for the XC7A35T in FTG256 puts the 1.0 V rail near 180 µF, the highest of the four and still inside that range.
+
+The rails come up in the order 1.0 V, 1.8 V, 3.3 V, and then 1.35 V together with the three LDOs, and VTT last, each step enabled by the previous power good. This meets the DS181 order of VCCINT, VCCBRAM, VCCAUX and then VCCO. It also meets Micron's power up Condition A and the RTL8211F's 0.5 to 100 ms rise time for its 3.3 V supply (Table 53). The A version of the TPS62130 matters here because it holds PG low while disabled (Section 8.3.3).
+
+The TPS51200 REFIN divider departs from TI's 10 kΩ example. The Micron VREF window is plus or minus 13.5 mV (Table 24). REFOUT tolerance of 12 mV, divider mismatch and the 1 µA maximum REFIN current through 5 kΩ could add up to about 24 mV. Two 1.00 kΩ 0.1 percent resistors bring the worst case to about 13.2 mV. The REFIN capacitor goes from 1000 pF to 10 nF to keep TI's filter corner.
+
+U107 changed from the Phase 1 pick. The LP5907MFX-2.5/NOPB allows at most 10 µF on its output (SNVS798Q, PDF page 6), while UG483 puts about 58 µF on bank 15. The TLV73325PDBVR (C882825) replaces it. SBVS235C Section 8.1.1 says it is stable with or without output capacitors up to a recommended 100 µF, and it keeps active discharge and SOT-23-5. Its start up foldback current of about 140 mA is far above the bank's DS181 Table 6 power on need.
+
+The ferrite bead for the DRVDD and VCCADC filters is the Murata BLM18PG121SN1D (C14709), a JLCPCB Basic part with 3,170,553 in stock. It drops at most 6 mV at the 120 mA DRVDD load (JENF243A-0003AC-01 P.1/12). The XADC wiring follows UG480 v1.11 for the on-chip reference.
+
+The inductor is the Coilcraft XGL4030-222MEC (C6616463) on all four bucks and on the RTL8211F regulator. It keeps 70 percent of its inductance up to 7.0 A, above the TPS62130's 3.6 to 4.9 A current limit (Coilcraft Doc 1575-1 and SLVSAG7F Table 7.5). TI's own example inductor, the XFL4020-222, reaches that 30 percent drop at 3.7 A, inside the limit range. No 2.2 µH power inductor is a JLCPCB Basic or Preferred part.
+
+The USB C input is a 5 V only sink. It uses two 5.1 kΩ Rd resistors (Type-C R2.5 Table 4-28), the HRO TYPE-C-31-M-12 receptacle and a TPS259474L eFuse. The eFuse cuts off at 5.52 to 5.89 V, so the TPS7A2033 on +5V0 never sees more than its 6.0 V recommended input. It limits current near 3 A, ramps +5V0 at about 0.6 V/ms, and blocks reverse current (SLVSFC9C Equations 2 to 5). Its PG now starts the whole chain. The TPD2E2U06 protects D+ and D−.
+
+The RTL8211F regulator values come from the Rev. 1.1 draft of its datasheet, because Rev. 1.7 drops them. They are 2.2 µH rated for at least 600 mA, then 4.7 µF and 0.1 µF X5R within 200 mil (Figure 10, PDF page 53).
+
+Two clock parts are proposed for Phase 3. The first is the Hosonic E3SB12E00004KE 12 MHz crystal for the FT2232H, at 22 ppm worst case including first year aging against FTDI's 30 ppm. The second is the Taitien OXETDLJTNF 100 MHz oscillator for system logic, with 40 ps period jitter against DS181's 1 ns PLL input limit (Table 38).
+
+Three findings needed a decision. The VBUS TVS that fits, the TVS2200, is out of stock. The board draws about 2 A, which a USB C sink may only take from a 3 A source (Type-C R2.5 Section 4.5.1.3.2). The MIG system clock cannot come from bank 14. UG475 v1.20 Figure 1-6 (PDF page 35) puts banks 14 and 15 in one column and banks 34 and 35 in the other. UG586 v4.2 (PDF pages 171, 172 and 188) requires the system clock on a clock capable pin in the memory's column, and the package file shows bank 34 has none bonded out. UG586 PDF page 103 also limits the MIG PLL multiplier to 16, so a 100 MHz clock can reach 650 Mb/s but not 667 Mb/s. The package file xc7a35tftg256pkg.txt (dated 10/4/2013) was downloaded from AMD unchanged for Phase 3. It is AMD's own file, so it is not in this repository.
+
+I decided all three. One 100 MHz LVDS oscillator, the YXC OB2EL89CLIB112YLC-100M (C27636948), goes on a bank 35 clock pair, AC coupled and biased per UG586 Figure 65 (PDF page 189). It clocks MIG and the logic, and DDR3L runs at 650 Mb/s, still 2.6 times the capture stream. JLCPCB links the same YSO230LR datasheet for it as for the ADC clock, which gives 0.3 ps typical jitter at 100 MHz and the same 3225 footprint. D101 keeps the TVS2200 footprint and is fitted only if it is in stock at ordering. The board documents that it needs a 5 V 3 A USB C source and does not sense CC.
+
+### Phase 3 libraries
+
+The project now has Artix7_DAQ.SchLib and Artix7_DAQ.PcbLib, added to Artix7_DAQ.PrjPcb. They hold 31 symbols and 37 footprints, one symbol for every footprint and the other way round, as docs/part_verification/phase3/library_map.csv lists. Nothing is placed on a schematic yet.
+
+The build follows the GaN project's toolchain, copied into tools/. Each package's land pattern is recorded as JSON with the drawing's page in docs/part_verification/phase3. Each IC's pins are recorded as a CSV whose every row cites its datasheet page. tools/pcb/footprints.py and tools/schgen/build_symbols.py turn those files into Altium batch specs. The footprints get silkscreen kept 0.3 mm from copper, a pin 1 dot, an assembly outline on Mechanical 13 and a courtyard on Mechanical 15. Four changes were made to the copied generator. It reads phase3. An empty paste list now means the pads keep their own 1:1 paste, where GaN read it as no paste. Stencil apertures equal to a pad are dropped so the pad keeps its rounded corners. Pads on the bottom layer are supported.
+
+The FPGA symbol and pin table come only from AMD's package file (tools/schgen/symbols_fpga.py). The symbol has seven parts, for configuration, banks 14, 15, 34 and 35, core supplies and ground. The script refuses to write it unless all 256 balls appear exactly once. Ball names in the FTG256 footprint were checked against the same file.
+
+The data was extracted in groups for TI power parts, ICs, BGAs, discretes and connectors. Every footprint was then reviewed again against its drawing, independently of the first pass. The TI power, IC and BGA reviews passed every pad, pitch, pad 1 position and pin table, and they led to these changes.
+
+- The FT2232HL footprint now uses FTDI's own land pattern from TN_166 v1.0 Figure 26.2, with 1.65 by 0.30 mm pads at 11.15 mm across. The datasheet points to TN_166 in Section 8. The first pass had derived an IPC pattern because it missed that reference.
+- The DDR3L uses Micron CSN-33 Table 3, a 0.34 mm non solder mask defined pad for the 0.42 mm package pad, with a 0.42 mm mask opening so the opening is not larger than the package pad.
+- The FTG256 uses UG475 Table A-1, a 0.40 mm land with a 0.50 mm mask opening, set per pad.
+- The RTL8211F exposed pad gets a 3 by 3 paste windowpane at about 69 percent coverage. Realtek gives no stencil, so this is an engineering choice.
+- Two notes in the data were corrected, the TPS25947 IN to OUT voltage and the 93LC56 rotation direction.
+
+The connector review confirmed every hole size and position, the RJ45 pair mapping and the JTAG pinout against AMD DS593. It found that the RJ45 data came from HanRun's 2008 Rev A drawing, while LCSC now links Rev B. The holes are the same, but the front face is 10.80 mm from the peg line instead of 10.92, so the footprint moved to Rev B with a 0.07 mm pad shift and the Rev B body size. Three notes were corrected.
+
+A screenshot of the first RTL8211F symbol showed the top supply pins' names drawn over the left side names. tools/schgen/layout.py now places top and bottom pins in the band between the two name columns and grows the body until no names can meet, and all 25 IC and connector symbols were rebuilt with it.
+
+The remaining parts were picked with JLCPCB stock checked on December 20, 2026. They are the HanRun HR911130A MagJack (C54408), the YXC X322525MOB4SI 25 MHz crystal (C9006, Basic), the XUNPU SMA-KE-347 edge SMA (C5723200, 848 in stock), the Molex 87831-1420 JTAG header (C240854), a BOOMELE 2 by 12 box header (C9137), the XKB TS-1187A switch (C318884, Basic), and KENTO 0603 LEDs (C2286 red, Basic, and C12624 green).
+
+### Phase 3 decisions, December 21, 2026
+
+I confirmed the TPS51200 footprint uses TI's dimensioned DRC0010J land pattern rather than the Figure 7-12 sketch. The DDR3L keeps the 0.34 mm non solder mask defined land of CSN-33 Table 3. The 25 MHz crystal is to be replaced with one that has ESR margin under the RTL8211F's 50 ohm limit and a load capacitance stated by its maker. The work so far is committed locally, without a push from the command line, and Altium 365 syncs the commits.
+
+### Phase 1 detail
+
+The sections below are the Phase 1 record as it was written for review. The 2.5 V regulator and the ADC were changed afterwards, as described above.
+
+### What changed
+
+I created docs/parts.csv and this log. The CSV holds the four parts the architecture doc already fixes and the fifteen new picks for the TBD functions, with JLCPCB stock checked on each part page on December 20, 2026. The architecture doc is unchanged. The proposed edits to it are listed at the end of this entry and wait for my approval.
+
+### Documents read
+
+| Document | Revision | Copy used |
+|---|---|---|
+| ADS422x and ADS424x datasheet | SBAS533E, February 2023 | ti.com |
+| THS4541 datasheet | SLOS375B, February 2024 | ti.com |
+| THS4541-Q1 datasheet | SLOS930C, October 2024 | ti.com |
+| LM7705 datasheet | SNVS420D, May 2018 | ti.com |
+| TPS51200 datasheet | SLUS812E, September 2025 | ti.com |
+| TPS6213x datasheet | SLVSAG7F, November 2021 | ti.com |
+| TPS7A20 datasheet | SBVS338H, July 2024 | ti.com |
+| LP5907 datasheet | SNVS798Q, July 2025 | ti.com |
+| Artix 7 data sheet DS181 | v1.27.1, July 3, 2024 | docs.amd.com |
+| UG908 Programming and Debugging | 2025.2, November 20, 2025 | docs.amd.com web pages |
+| FT2232H datasheet FT_000061 | Version 2.6 | University mirror, because ftdichip.com refused the download |
+| 93AA56, 93LC56, 93C56 datasheet | DS21794G | JLCPCB datasheet link for C190271 |
+| W25Q128JV datasheet | Revision J, April 25, 2024 | JLCPCB datasheet link for C97521 |
+| YXC YSO230LR differential oscillator datasheet | Not stated on the document | JLCPCB datasheet link for C5173622 |
+
+Stock numbers are the JLCPCB assembly library stock shown on each jlcpcb.com part page, not the LCSC retail stock, unless a note says otherwise.
+
+Vivado is not installed on this laptop, so the supported flash list came from the UG908 2025.2 web pages and not from the Vivado tools. Phase 5 needs Vivado 2025.2.1 for the I/O planner and the MIG wizard.
+
+### 1. USB bridge, FT2232HL-REEL, C27882
+
+The architecture doc fixes the FT2232H. Its datasheet lists two 64 pin packages, the FT2232HL in LQFP and the FT2232HQ in QFN (FT_000061 PDF page 3). Both are in stock at JLCPCB, 257 of the LQFP and 737 of the QFN. I chose the LQFP because JLCPCB lists it at $10.32 against $29.16 for the QFN at quantity one, and its visible leads are easier to inspect and rework.
+
+UG908 2025.2, section Programming FTDI Devices for Vivado Hardware Manager Support, states that program_ftdi supports the FT232H, FT2232H and FT4232H and that it configures channel A as the JTAG interface while other channels stay in UART mode. This closes open item 3 for the FTDI part. The same section asks that the FTDI connections, including ADBUS0 to ADBUS7, match the AMD VCK190 schematic (XTP610). Phase 4 should follow that schematic for channel A.
+
+The FT2232H needs a 12 MHz crystal with a tolerance of 30 ppm and parallel cut, with 27 pF load capacitors shown as an example (FT_000061 Section 6.3, Figure 6.5 and Table 6.1, PDF page 54). The crystal is not chosen yet.
+
+### 2. FTDI EEPROM, 93LC56BT-I/OT, C190271
+
+FT_000061 Section 7, EEPROM Configuration (PDF page 55), requires a 93LC46, 93LC56 or 93LC66 that is 16 bits wide and works from 3.0 to 3.6 V. Section 4.2 (PDF page 27) adds that it must handle a 1 Mbit/s clock. UG908 does not name an EEPROM type, so the FTDI datasheet is the governing rule.
+
+In DS21794G the Device Selection Table (PDF page 1) shows the 93LC56B as the 16 bit version without an ORG pin, rated 2.5 to 5.5 V, and offered in SOT-23 (OT). Table 1-2 (PDF page 4) gives a 2 MHz maximum clock for 2.5 V to 5.5 V, which covers the 1 Mbit/s need. I chose the SOT-23-6 because it is small and has 7,280 in stock. The SOIC-8 93LC56B-I/SN (C183620, 8,395 in stock) is a fallback with the same function.
+
+### 3. Configuration flash, W25Q128JVSIQ, C97521
+
+UG908 2025.2, Artix 7 Configuration Memory Devices, Table 2 lists the 128 Mb SPI parts Vivado supports for Artix 7 in x1, x2 and x4 modes. It includes the Winbond w25q128jvq with manufacturer ID EF, type 40 and capacity 18. It also lists the Micron mt25ql128, Infineon s25fl128s and s25fl127s, ISSI is25lp128f, Macronix mx25l12835f and GigaDevice gd25b128e.
+
+The W25Q128JV datasheet confirms the match. Section 8.1.1 (PDF page 22) gives the JEDEC ID EFh 4018h for the IQ ordering option. Section 11 (PDF page 75) says the Q option ships with the Quad Enable bit fixed at 1 and the HOLD function disabled, so the fourth data line works for quad reads without any setup. The SOIC-8 208 mil package and the 2.7 to 3.6 V supply suit bank 14 at 3.3 V.
+
+It is a JLCPCB Basic part with 109,679 in stock, so it carries no extended part fee. The architecture's open item 4 is closed by this pick.
+
+### 4. ADC sample clock, YXC OB3225125MLDB6SI-00, C5173622
+
+The target is below 0.5 ps rms. The YSO230LR datasheet that JLCPCB links for this part gives 0.1 ps typical rms jitter from 12 kHz to 20 MHz at 125 MHz in its specification table (PDF page 1). The same table gives LVDS output from 2.5 to 3.3 V, 40 mA maximum in the 3225 package and an OE pin. The pinout is on PDF page 2. JLCPCB lists the part as 125 MHz LVDS, 2.5 to 3.3 V, SMD3225-6P with 2,998 in stock.
+
+Two limits apply. The datasheet gives only a typical jitter figure, with no maximum. It also does not decode the ordering code, so the link between the part number and this series datasheet comes from JLCPCB's listing.
+
+Using Equation 2 in ADS4225 Section 9.2.2.4 (PDF page 82), 0.1 ps alone limits SNR at 50 MHz to about 90 dB. Combined with the ADC's own 140 fs aperture jitter from Table 7.9 (PDF page 18), the limit is about 85 dB. Both are far above the ADC's roughly 70 dB, so the clock should not limit the converter even at several times the typical jitter.
+
+ADS4225 Section 8.3.2 (PDF page 55) accepts LVDS on CLKP and CLKM through 0.1 µF AC coupling (Figure 8-11), with the inputs biased internally through 5 kΩ resistors. Table 7.3 lists 0.7 Vpp as the typical LVDS clock amplitude.
+
+I rejected the Huaxin YF6125M00033001 (C7503143, 921 in stock). It quotes 0.3 ps maximum, but the specification table in its linked datasheet is written for 100 MHz while the listing says 125 MHz.
+
+### 5. ADC driver, THS4541QRGTRQ1, C2868716, with LM7705MM/NOPB, C129980
+
+The ADS4225 needs a 2 Vpp differential input centered on VCM within 50 mV (Table 7.3, PDF page 9). VCM is 0.95 V typical and can supply 4 mA (Table 7.7, PDF page 17). Section 8.3.1.1 (PDF page 53) asks for a differential, low impedance drive with 5 to 15 Ω in series with each input.
+
+The THS4541 suits a DC coupled single ended input because its input range reaches 0.1 V below the negative rail at 25 °C (SLOS375B Table 6.5, PDF page 6). Its output common mode loop needs headroom above the negative supply, at most 0.91 V from 0 to 70 °C and 0.94 V from minus 40 to 85 °C (Table 6.5, PDF page 7). Section 7.3 (PDF page 26) puts the lower Vocm limit at about 0.95 V over the full temperature range. With the negative rail at ground, the 0.95 V VCM leaves only 10 to 40 mV of margin.
+
+TI's own example in Section 9.2.2, Figure 9-4 (PDF page 48), does drive a 0.95 V VCM ADC from a single supply. Section 9.3 (PDF page 50) recommends the LM7705 when more swing toward the negative rail is needed. I added one LM7705 per channel. Its output is minus 0.232 V typical and stays between minus 0.25 and minus 0.209 V up to 20 mA load over temperature (SNVS420D Table 6.5, PDF page 4). That raises the Vocm headroom to about 1.16 V in the worst case, against the 0.94 V the amplifier needs. One LM7705 per amplifier keeps each converter near the quiescent current of a single THS4541, 10.5 mA maximum at 25 °C and 11 mA over temperature (SLOS930C Table 6.5, PDF page 7), and inside the 20 mA the LM7705 table characterizes.
+
+The commercial THS4541IRGTR has 2 in stock at JLCPCB and the THS4541IRUNR has 19. The automotive THS4541QRGTRQ1 has 259 and comes in the same 16 pin RGT VQFN. Its datasheet (SLOS930C) repeats the headroom limits on PDF page 7. I picked the automotive part for stock reasons. The other drivers I looked at, ADA4930-1 (103 in stock), ADA4932-2 (133), THS4520 (85) and LTC6406 (11), were checked for stock only.
+
+The drivers run from a 3.3 V analog LDO and the minus 0.232 V rail, about 3.53 V in total, inside the 2.7 to 5.4 V range (Table 6.6, PDF page 8). The 3 V table gives HD2 of minus 92 dBc and HD3 of minus 89 dBc at 10 MHz with a 2 Vpp output. The tables do not give distortion at 50 MHz. That comes from the typical plots, which I could not read as text, so Phase 2 should check them before fixing the gain and filter values. The output swing needed is 0.45 to 1.45 V on each side. That sits inside the output limits of the negative rail plus 0.25 V and the positive rail minus 0.25 V over temperature (Table 6.5, PDF page 6).
+
+### 6. DDR3L termination, TPS51200DRCR, C34771
+
+SLUS812E lists DDR3L support on PDF page 1. Table 5.5 (PDF page 5) gives VO of 0.675 V within 15 mV for the DDR3L case, VO within 25 mV of REFOUT from minus 2 A to 2 A, and a source and sink current limit of at least 3 A. Section 4, Pin Configuration and Functions (PDF page 3), takes VIN from a 2.5 V or 3.3 V rail with a 1 to 4.7 µF capacitor. It needs 0.1 µF on REFOUT and keeps the total REFOUT capacitance below 0.47 µF. REFOUT holds REFIN within 12 mV at 1 mA load and can source and sink at least 10 mA (Table 5.5, PDF page 6), so it can feed VREFCA, VREFDQ and the bank 35 VREF pins if the MIG wizard asks for external VREF. VO needs at least 20 µF, typically three 10 µF ceramics (PDF page 1). There are 45,666 in stock.
+
+### 7. Switching regulators, four TPS62130ARGTR, C337502
+
+One part covers the 1.0 V, 1.8 V, 1.35 V and 3.3 V rails, so the board needs one footprint and one library part for all bucks.
+
+The input range is 3 to 17 V (SLVSAG7F Section 7.3, PDF page 4) with a 20 V absolute maximum (Section 7.1). That leaves wide margin for the USB 5 V input. The output covers 0.9 to 6 V at up to 3 A.
+
+The feedback reference is 785.6 to 814.4 mV over junction temperature in PWM mode (Table 7.5, PDF page 5), about 1.8 percent. DS181 Table 2 (PDF page 2) allows VCCINT from 0.95 to 1.05 V, so resistor tolerance and ripple still have about 3 percent to share.
+
+The A version matters for sequencing. The Device Comparison Table (PDF page 3) and Section 8.3.3 (PDF page 10) say the TPS62130A holds PG low when EN is low, in UVLO or in thermal shutdown, while the plain TPS62130 lets PG float. With PG pulled up and wired to the next EN, the A version keeps the next rail off until the previous one is good. PG rises at 92 to 98 percent of VOUT (Table 7.5) and needs a pullup below 7 V. EN switches high below 0.9 V. The SS/TR pin sources 2.5 µA (Table 7.5) to set ramps inside the 0.2 to 50 ms window of DS181 Table 7 (PDF page 9).
+
+DS181, Power On/Off Power Supply Sequencing (PDF page 8), recommends VCCINT, then VCCBRAM, then VCCAUX, then VCCO. It allows VCCINT and VCCBRAM on one supply when their voltages match. Because VCCAUX must rise before the 3.3 V VCCO rail, the 1.8 V rail cannot be an LDO from 3.3 V. An LDO from 5 V would burn about 1.3 W at 0.42 A, so it is a buck.
+
+Equation 1 in Section 8.4.2 (PDF page 11) estimates the on time as VOUT divided by VIN times 400 ns. That gives 80 ns for 1.0 V from 5 V, which is the stated minimum on time. The datasheet says the switching frequency then drops and the output stays in regulation. Phase 2 should choose the FSW setting for the 1.0 V rail with this in mind. Table 9-2 (PDF page 14) lists the proven inductor and capacitor pairs for Phase 2. There are 5,852 in stock, and the board needs four.
+
+### 8. Linear regulators
+
+ADC AVDD gets a TPS7A2018PDBVR (C963430, 31,129 in stock). ADS4225 Section 9.3.1 (PDF page 84) recommends a low noise LDO for AVDD, separate from DRVDD. AVDD draws 105 mA typical and 130 mA maximum at 125 MSPS (Table 7.7, PDF page 17). The TPS7A20 supplies 300 mA with 7 µVrms noise and holds its output within 1.5 percent (SBVS338H Section 5.5, PDF pages 6 and 7). Its PSRR is 95 dB at 1 kHz and 45 dB at 1 MHz, and it accepts 1.6 to 6.0 V in (Section 5.3, PDF page 5). It runs from the 3.3 V buck. The P suffix adds active output discharge (Section 6.3.7, PDF page 26).
+
+The analog 3.3 V rail gets a TPS7A2033PDBVR (C2862740, 55,557 in stock), fed from 5 V. It supplies the two THS4541-Q1 drivers and the two LM7705 converters, and I propose it also supplies the 125 MHz oscillator. The load is about 85 mA before the driver output currents, using the 11 mA amplifier maximum, the matching LM7705 input current and the oscillator's 40 mA maximum. Its 6.0 V maximum recommended input covers the USB 5 V rail.
+
+VCCO bank 15 at 2.5 V gets an LP5907MFX-2.5/NOPB (C165132, 7,109 in stock), fed from 3.3 V. The TPS7A2025PDBVR shows 0 in stock, so I used the LP5907, which supplies 250 mA from 2.2 to 5.5 V in (SNVS798Q Section 5.3, PDF page 4) against a 0.1 A budget. The LP5907 datasheet itself points to the TPS7A20 as the newer part, so the TPS7A2025PDBVR can replace it if stock returns. Both regulators from the 3.3 V rail start with the VCCO group, which matches the DS181 order.
+
+### 9. Rails without their own regulator
+
+ADC DRVDD comes from the 1.8 V buck through a ferrite bead pi filter. ADS4225 Section 9.3.2 (PDF page 84) says a switching supply can power DRVDD without issue, and Section 9.3.1 asks for at least a ferrite and capacitor pi filter when AVDD and DRVDD share a source. DRVDD in LVDS mode draws 99 mA typical and 120 mA maximum (Table 7.7, PDF page 17). That is above the 0.1 A in the architecture's power table. The 1.8 V buck budget becomes about 0.42 A before VCCADC.
+
+VCCADC also comes from the 1.8 V buck through a filter, as the architecture doc already says. DDR3L VREF comes from the TPS51200 REFOUT unless the MIG wizard chooses otherwise in Phase 5.
+
+### 10. Stock recheck of the fixed parts
+
+The XC7A35T-1FTG256C shows 227, down from about 510 in the architecture doc. The MT41K256M16TW-107:P shows 1,809, down from about 2,200. The RTL8211F-CG shows 55,820.
+
+The ADS4225IRGCT shows 0 at JLCPCB, and so does the ADS4225IRGCR (C2670971). LCSC shows it out of its own stock, with 1,976 available from other suppliers at an estimated 14 to 17 business days. Two parts from the same datasheet and the same 64 pin RGC package are in JLCPCB stock. The ADS4245IRGCR (C2670792) is the 14 bit, 125 MSPS part the architecture doc names as the upgrade, with 3 in stock. The ADS4226IRGCR (C2670784) is the 12 bit part rated to 160 MSPS, with 3 in stock. The ADS4245 adds the DA12 and DB12 output pairs (Figure 6-1 against Figure 6-2, PDF page 5), so bank 15 would need 15 LVDS pairs instead of 13. I have not changed the ADC choice because the architecture doc fixes it.
+
+### Open questions
+
+1. Which ADC should the board use given the stock above? Keeping the ADS4225 means a pre-order through LCSC's other suppliers. The ADS4245IRGCR drops in with two more LVDS pairs and 14 bit samples, which the 16 bit storage plan already assumes. The ADS4226IRGCR drops in with no pin plan change.
+2. The ADS4225 datasheet disagrees with itself in two places. Section 8.3.1.2 (PDF page 54) speaks of a 1.5 V common mode at VCM, while Table 7.7 gives VCM as 0.95 V and Table 7.3 ties the input common mode to VCM. Table 7.9 gives 140 fs aperture jitter, while Section 9.2.2.4 says 85 fs. I used 0.95 V and 140 fs. Neither conflict changes a pick, since the THS4541 handles either VCM value and the oscillator margin covers either jitter value. I still have to confirm that Table 7.7 and Table 7.9 govern.
+3. Should the two LM7705 converters stay? TI's Figure 9-4 shows the single supply approach working. The LM7705 adds two small parts in exchange for about 220 mV of common mode margin.
+4. The FT2232H datasheet came from a university mirror of version 2.6 because FTDI's site refused the download. It should be checked against FTDI's own copy before Phase 3.
+
+### Parts still to choose
+
+These parts are needed but were not on the TBD list. They are the 100 MHz system clock oscillator, the 12 MHz crystal for the FT2232H and the 25 MHz crystal for the RTL8211F. The rest are the USB C receptacle with its CC resistors and input protection, the RJ45 jack with magnetics, the SMA connectors, the 2 mm JTAG header, the four buck inductors and the ferrite beads. The inductors and ferrites belong with the Phase 2 power tree. The rest can be picked at the start of Phase 3.
+
+### Proposed architecture doc edits after approval
+
+1. Fill the TBD rows of the Main parts table with the picks above and their LCSC numbers.
+2. Update the stock notes for the FPGA and the DDR3L, and record the ADC stock problem and its resolution.
+3. Raise the ADC DRVDD budget in the power tree to 0.12 A, set the 1.8 V row to a buck, and add the analog 3.3 V LDO and the minus 0.232 V driver rails.
+4. Mark open items 3 and 4 as closed and open item 5 as closed except for the 100 MHz oscillator. Mark open item 2 as answered for VCM and supply current, with the datasheet conflict noted.
