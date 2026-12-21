@@ -211,14 +211,15 @@ def rail_rules(bd, rep, planes):
             if not l4 or not dst:
                 rep.add("neck of a rail", item, "OPEN", "no via at the " + ("source" if not l4 else "load"))
                 continue
+            want = k.get("per", {}).get(part, k["neck"])
             w, how = neck(shape, l4, dst), ""
-            if w < k["neck"] and "also" in k:
+            if w < want and "also" in k:
                 one = rail_shape(bd, planes, net, k["also"])
                 a = [(p.x, p.y, 0.05) for q in source for p in bd.pin.get(q, [])]
                 b = [(p.x, p.y, 0.05) for q in lp for p in bd.pin.get(q, [])]
                 w1 = neck(one, a, b) if a and b else 0.0
                 w, how = w + w1, f" (L4 {w:.2f} and {k['also']} {w1:.2f})"
-            rep.add("neck of a rail", item, "PASS" if w >= k["neck"] - 0.02 else "FAIL", f"{w:.2f} mm, plan {k['neck']:g}{how}", k["neck"] / max(w, 0.01), text)
+            rep.add("neck of a rail", item, "PASS" if w >= want - 0.02 else "FAIL", f"{w:.2f} mm, plan {want:g}{how}", want / max(w, 0.01), text)
 
 
 def piece_rules(bd, rep, planes):
