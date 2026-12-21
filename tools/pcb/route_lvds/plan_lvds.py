@@ -721,6 +721,21 @@ def proposals(legs):
                     break
             elif group is not vs or len(vs) == 1:
                 miss.append((key[0], tuple(round(c, 2) for c in group[0])))
+    # a single ground via inside the +1V8 shape of L4 narrows that strip. It goes when other ground vias already serve its layer changes.
+    import json
+    shape = json.loads((ROOT / "docs/layout/l4_regions.json").read_text(encoding="utf-8"))["regions"]["+1V8"]
+    def inside(q):
+        c = False
+        for (x1, y1), (x2, y2) in zip(shape, shape[1:] + shape[:1]):
+            if (y1 > q[1]) != (y2 > q[1]) and q[0] < x1 + (q[1] - y1) * (x2 - x1) / (y2 - y1):
+                c = not c
+        return c
+    sig = [v for l in legs for v in l.vias]
+    for g in [g for g in got if not g[1] and inside(g[2])]:
+        rest = [h[2] for h in got if h is not g and h[0] == "GND"]
+        if all(any(math.dist(v, r) <= 1.265 for r in rest) for v in sig if math.dist(v, g[2]) <= 1.265):
+            got.remove(g)
+            print(f"   ground via at {g[2][0]:.2f}, {g[2][1]:.2f} left out, it lies in the +1V8 shape and its layer changes have other ground vias")
     small = sum(1 for g in got if not g[1] and g[3] < 0.5 and not (44.3 < g[2][0] < 63.7 and 36.3 < g[2][1] < 55.7))
     print(f"proposals: {len(got)} vias, {small} single ones outside the ball field only 0.45/0.20, balls without a place {lost}, layer changes without one {miss}")
     return got

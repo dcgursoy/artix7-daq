@@ -81,5 +81,34 @@
    -8.05,
    180
   ]
- }
+ },
+ "ties": [
+  {
+   "pad": "U301.N5",
+   "drop": [
+    -3,
+    -5
+   ],
+   "to": [
+    -4,
+    -4.3
+   ],
+   "width": 0.25,
+   "why": "ball N6 (EXP_IO1) needs the via place -3, -5 (board 51, 41); N5 joins the ground via at -4, -4.3 on L1"
+  }
+ ],
+ "reserve": [
+  {
+   "net": "EXP_IO1",
+   "x": -3,
+   "y": -5,
+   "why": "via of ball N6, usb block"
+  },
+  {
+   "net": "+1V0",
+   "x": -3,
+   "y": 0,
+   "why": "via of C303.2 on its outer side, dog bone of J6"
+  }
+ ]
 }

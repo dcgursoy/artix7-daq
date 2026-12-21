@@ -1,7 +1,7 @@
 {
  "unit": "mm, board origin lower left",
  "layer": "L4_PWR",
- "note": "Regions of docs/layout_plan.md section 4, from the floorplan review of Dec 21 2026. GND fills the rest of L4.",
+ "note": "Regions of docs/layout_plan.md section 4, from the floorplan review of Dec 21 2026. GND fills the rest of L4. +1V8 neck at x 61.2 to 65.4 widened to 1.05 mm, 0.15 mm from +3V3 below on Dec 21 2026 (planes.py measured 0.94).",
  "regions": {
   "+1V0": [
    [
@@ -124,11 +124,11 @@
    ],
    [
     65.4,
-    43.5
+    43.4
    ],
    [
     61.2,
-    43.5
+    43.4
    ],
    [
     60.6,

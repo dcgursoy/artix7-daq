@@ -6,6 +6,8 @@ const HERE=path.dirname(fileURLToPath(import.meta.url)),G=JSON.parse(fs.readFile
 const NET='VREF_DDR',cx=G.cx,dy=G.dy,LN=['L1','L3','L6'],X0=-40,X1=1,Y0=-16,Y1=9,S=10,NX=(X1-X0)*S+1,NY=(Y1-Y0)*S+1,N=NX*NY,px=c=>X0+(c%NX)/S,py=c=>Y0+((c/NX)|0)/S,ix=(x,y)=>Math.round((y-Y0)*S)*NX+Math.round((x-X0)*S);
 const inR=(x,y,m)=>(Math.abs(x)<=9.7-m&&Math.abs(y)<=9.7-m)||(Math.abs(x-cx)<=5.37-m&&Math.abs(y-dy)<=8.17-m);
 const T=[],V=[],place={}; for(const l of lines){const f=l.split(',');if(f[0]=='T')T.push({n:f[1],l:LN.indexOf(f[2]),a:[+f[3],+f[4]],b:[+f[5],+f[6]],w:+f[7]});else if(f[0]=='V')V.push({n:f[1],x:+f[2],y:+f[3],d:+f[4]});else if(f[0]=='A')V.push({n:f[1],x:+f[2],y:+f[3],d:.45});else if(f[0]=='P')place[f[1]]=f}
+// places other blocks need near VREF_DDR: the via of C303.2 (+1V0) on its outer side at the dog bone of ball J6, with its L6 stub
+const RESERVE={vias:JSON.parse(fs.readFileSync(path.join(HERE,'placement.json'))).reserve.map(r=>[r.net,r.x,r.y,.45]),tracks:[['+1V0','L6',-3,0,-3,-0.8,.25]]};for(const [n,x,y,d] of RESERVE.vias)V.push({n,x,y,d});for(const [n,l,x1,y1,x2,y2,w] of RESERVE.tracks)T.push({n,l:LN.indexOf(l),a:[x1,y1],b:[x2,y2],w});
 for(const [n,l,x1,y1,x2,y2,w] of G.foreign.tracks)T.push({n,l:LN.indexOf(l),a:[x1,y1],b:[x2,y2],w});for(const [n,x,y,d] of G.foreign.vias)V.push({n,x,y,d});
 const pads=G.pads.filter(p=>!/^C34[234]$/.test(p.ref));for(const r of['C342','C343','C344']){const f=place[r],X=+f[3],Y=+f[4],[dx,d]={0:[1,0],90:[0,1],180:[-1,0],270:[0,-1]}[+f[5]];for(const [n,k] of[[NET,1],['GND',-1]])pads.push({ref:r,x:X+k*.425*dx,y:Y+k*.425*d,w:dx?.45:.55,h:dx?.55:.45,round:false,net:n,layer:'L6'})}
 // free distance to foreign copper per cell and layer

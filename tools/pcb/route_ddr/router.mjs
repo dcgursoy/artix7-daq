@@ -53,6 +53,7 @@ for(const p of pads){ if(p.ref=='U301'){ if(p.x>1.2||inCap.has(p.num))continue; 
 // a ground via within 1.27 mm of every signal via. Slot k of a net looks after its k-th via and stays empty when another ground via is near
 if(num('gv',1))for(const r of R.filter(r=>/pair|byte|line/.test(r.kind)))for(let k=0;k<(r.kind=='pair'?(r.name=='CK'?6:4):r.kind=='byte'?2:6);k++)add({name:'gv'+k+'@'+r.name,own:['gv'+k+'@'+r.name],grp:'gv',kind:'gv',of:r,k});
 const owner=p=>id[p.net]??id['@'+p.ref+'.'+p.num]??-5;
+for(const v of JSON.parse(fs.readFileSync(path.join(HERE,'placement.json'))).reserve??[])fixed.push({x:v.x,y:v.y,net:v.net,ball:'other',d:.45});
 for(const v of G.foreign.vias)fixed.push({x:v[1],y:v[2],net:v[0],ball:'other',d:v[3]});
 // ---- classes
 let grown=null,busy=null; const C=[], ck={}; const cls=(l,hw,z)=>{const k=l+'|'+hw+'|'+z;if(ck[k]===undefined){ck[k]=C.length;C.push({l,hw,z,occ:new Int16Array(N),mk:new Int32Array(N),blk:null});if(grown)grown(C.at(-1),C.length-1)}return ck[k]};

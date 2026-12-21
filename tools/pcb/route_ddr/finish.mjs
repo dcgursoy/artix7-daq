@@ -12,6 +12,7 @@ const nets=Object.fromEntries(Q.nets.map(n=>[n.name,n])), env=Q.env??{}, at=(ref
 // the three VREF capacitors under U301 stand where the router put them
 G.pads=G.pads.filter(p=>!/^C34[234]$/.test(p.ref));for(const n of Q.nets.filter(n=>n.kind=='cap')){const [dx,dy0]=n.capd,[vx,vy]=n.capv,X=+(vx+dx).toFixed(3),Y=+(vy+dy0).toFixed(3),rot=dx==-1?0:dy0==-1?90:dx==1?180:270;G.place[n.name]=['C0402',X,Y,rot,'bottom'];if(!G.moved.includes(n.name))G.moved.push(n.name);
   for(const [num,net,k] of[['2','VREF_DDR',-1],['1','GND',1]])G.pads.push({ref:n.name,num,x:X+k*.425*dx,y:Y+k*.425*dy0,w:dx?.45:.55,h:dx?.55:.45,round:false,net,layer:'L6'})}
+const TIES=JSON.parse(fs.readFileSync(path.join(HERE,'placement.json'))).ties??[], tied=[];
 const tracks=[], vias=[], r3=v=>Math.round(v*1e4)/1e4, dst=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const plen=p=>{let s=0;for(let i=1;i<p.length;i++)s+=dst(p[i-1],p[i]);return s};
 // cells -> straight pieces {a,b,w: 0 narrow, 1 wide, 2 envelope zone}
@@ -76,8 +77,9 @@ for(const [q,o] of Object.entries(PR)){const go=(ax,l,g)=>{for(const h of['P','N
 const padNet=id=>{const[a,b]=id.split('.');return G.pads.find(p=>p.ref==a&&p.num==b)};
 for(const n of Q.nets){if(n.kind=='gv'){n.vias.forEach((v,i)=>viaNet(v,'GND','stitch',n.big[i]))}
   if(n.kind=='plane'){const p=padNet(n.pad);for(const t of n.tr)for(const s of pieces(t.pts))T(p.net,t.l,s.a,s.b,p.net[0]=='+'?.2:.15,'plane');T(p.net,0,[p.x,p.y],n.tr[0].pts[0],p.net[0]=='+'?.2:.15,'plane');viaNet(n.vias[0],p.net,'ball',n.big[0])}
-  if(n.kind=='cap'){const a=padNet(n.own[0].slice(1)),b=padNet(n.own[1].slice(1)),[dx,dy0]=n.capd,[vx,vy]=n.capv,Cx=vx+dx,Cy=vy+dy0;for(const t of n.tr)T(t.pts[0][0]==a.x&&t.pts[0][1]==a.y?a.net:b.net,0,t.pts[0],t.pts.at(-1),.15,'plane');
-    viaNet(n.vias[0],a.net,'ball');for(const v of n.vias.slice(1))viaNet(v,'GND','ball');T(a.net,2,[vx,vy],[Cx-.425*dx,Cy-.425*dy0],.2,'plane',true);T('GND',2,[vx+2*dx,vy+2*dy0],[Cx+.425*dx,Cy+.425*dy0],.2,'plane',true)}
+  if(n.kind=='cap'){const a=padNet(n.own[0].slice(1)),b=padNet(n.own[1].slice(1)),[dx,dy0]=n.capd,[vx,vy]=n.capv,Cx=vx+dx,Cy=vy+dy0,tie=TIES.find(t=>t.pad==n.own[1].slice(1)),drop=v=>tie&&Math.hypot(v[0]-tie.drop[0],v[1]-tie.drop[1])<.01;
+    for(const t of n.tr){const own=t.pts[0][0]==a.x&&t.pts[0][1]==a.y;if(!own&&tie&&drop(t.pts.at(-1)))continue;T(own?a.net:b.net,0,t.pts[0],t.pts.at(-1),.15,'plane')}
+    viaNet(n.vias[0],a.net,'ball');for(const v of n.vias.slice(1))if(!drop(v))viaNet(v,'GND','ball');if(tie){T(b.net,0,[b.x,b.y],tie.to,tie.width,'plane',true);tied.push(tie)}T(a.net,2,[vx,vy],[Cx-.425*dx,Cy-.425*dy0],.2,'plane',true);T('GND',2,[vx+2*dx,vy+2*dy0],[Cx+.425*dx,Cy+.425*dy0],.2,'plane',true)}
   if(n.kind=='aux'){const net=n.name=='ZQ'?'DDR_ZQ':'VREF_DDR';for(const t of n.tr)for(const s of pieces(t.pts))T(net,t.l,s.a,s.b,.1,'aux',t.l>0);for(const v of n.vias)viaNet(v,net,'ball')}}
 // same net tracks: grid ends to true pad centres are inside the pads already. Drop doubles
 {const s=new Set();for(let i=tracks.length-1;i>=0;i--){const t=tracks[i],k=[t.net,t.l,...(t.a[0]<t.b[0]||(t.a[0]==t.b[0]&&t.a[1]<t.b[1])?[...t.a,...t.b]:[...t.b,...t.a])].join();if(s.has(k))tracks.splice(i,1);else s.add(k)}
@@ -99,6 +101,8 @@ const inRoom=(x,y)=>(Math.abs(x)<=9.47&&Math.abs(y)<=9.47)||(Math.abs(x-cx)<=5.1
 const okVia=(x,y)=>{const R=inRoom(x,y)?VPAD/2:.3,H=inRoom(x,y)?.1:.15;for(const o of[...tracks,...foreign])if(o.net!='GND'&&pseg([x,y],o.a,o.b)<o.w/2+R+CLR+.001)return false;for(const v of[...vias,...fx]){const d=Math.hypot(v.x-x,v.y-y);if(d<(v.net=='GND'?0:(v.d??VPAD)/2+R+CLR+.001)||d<(v.h??.2)/2+H+.26)return false}for(const p of G.pads){const d=p.round?Math.hypot(p.x-x,p.y-y)-p.w/2:Math.hypot(Math.max(0,Math.abs(x-p.x)-p.w/2),Math.max(0,Math.abs(y-p.y)-p.h/2));if(d<R+(p.net=='GND'?.04:CLR+.001))return false}return y<9&&y>-8.8};
 for(const v of vias.filter(v=>v.kind=='signal')){if(gnd().some(g=>Math.hypot(g.x-v.x,g.y-v.y)<=1.27))continue;let b=null;for(let i=-24;i<=24;i++)for(let j=-24;j<=24;j++){const x=r3(v.x+i*.05),y=r3(v.y+j*.05),d=Math.hypot(i,j)*.05;if(d>1.25||d<.55)continue;if(!okVia(x,y))continue;const gain=vias.filter(q=>q.kind=='signal'&&Math.hypot(q.x-x,q.y-y)<=1.25&&!gnd().some(g=>Math.hypot(g.x-q.x,g.y-q.y)<=1.27)).length;if(!b||gain>b.g||(gain==b.g&&d<b.d))b={x,y,d,g:gain}}
   if(b){viaNet([b.x,b.y],'GND','stitch',!inRoom(b.x,b.y));placed++}else{far++;noG.push(`${v.net}(${v.x},${v.y})`)}}
+// a tie needs its ground via
+for(const t of tied)if(!vias.some(v=>v.net=='GND'&&Math.hypot(v.x-t.to[0],v.y-t.to[1])<.01))throw new Error('tie of '+t.pad+': no ground via at '+t.to);
 // ---- output
 const head=`# DDR3L routing plan of Artix7_DAQ, written by tools/pcb/route_ddr/finish.mjs
 # All values in mm relative to the centre of U301, x to the right and y up as seen from the top. Board = value + (54, 46) with floorplan.csv.
