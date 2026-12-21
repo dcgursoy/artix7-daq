@@ -255,7 +255,7 @@ def build(fault=None):
     s.pair("ADC_CLKOUT_P", "ADC_CLKOUT_N", y, U3, R5, "L1", ps=max(data) + (6 if F("clkout_longest") else -9), b="U501", dy1=0.25)
     y += 3.5
     for net, ps in (("RGMII_TXC", 372), ("RGMII_TXD0", 375), ("RGMII_TXD1", 390), ("RGMII_TXD2", 376), ("RGMII_TXD3", 375), ("RGMII_TX_CTL", 377)):
-        s.single(net, y, R5, "L6" if net == "RGMII_TXD3" else "L1", 383 if F("txc_long") and net == "RGMII_TXC" else ps, b="U701", n=8)
+        s.single(net, y, R5, "L1", 383 if F("txc_long") and net == "RGMII_TXC" else ps, b="U701", n=8)
         y += 2.5
     for i, (net, r) in enumerate({"PHY_RXC": "R716", "PHY_RX_CTL": "R717", "PHY_RXD0": "R718", "PHY_RXD1": "R719", "PHY_RXD2": "R720", "PHY_RXD3": "R721"}.items()):
         far = net.replace("PHY_", "RGMII_")                     # U701 to a resistor 3 mm away, then to U301
