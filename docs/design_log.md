@@ -19,7 +19,7 @@ docs/sheet_specs/01_Power.md records the sheet. Three values were missing from P
 ### Bank 35 pin budget
 
 Counting MIG's pin rules against bank 35 shows the planned interface does not fit as drawn in the architecture doc. Bank 35 has 50 I/O in four byte groups of 12 plus two single pins. A x16 DDR3L needs two data byte groups of 11 pins (8 DQ, DM and the DQS pair) and 27 address, command, control, clock and reset pins. UG586 v4.2 (PDF page 171) puts address and control in byte groups that hold no data and allows the two single pins only next to an address group that has a spare pin or holds CK. The 100 MHz clock also needs a clock capable pair, and all four of bank 35's pairs sit in the middle byte groups. With DM and CS kept, the sum is 51 pins or more, so it fails. Two arrangements work.
-- Keep everything in bank 35 by turning off the MIG data mask and chip select options and using internal VREF, which UG586 allows at 800 Mb/s and below. The clock then sits on a spare clock pair inside a data byte group. UG586 page 27 says the data mask cannot be turned off for an AXI interface, so the FPGA design must use MIG's native interface.
+- Keep everything in bank 35 by turning off the MIG data mask and chip select options and using internal VREF, which UG586 allows at 800 Mb/s and below. The clock then sits on a spare clock pair inside a data byte group. UG586 PDF page 22 says the data mask cannot be turned off for an AXI interface, so the FPGA design must use MIG's native interface.
 - Move one data byte to bank 34 byte group T0, which is complete in this package (the package file lists 12 pins with a DQS pair). Bank 34 then runs at 1.35 V, which the architecture doc already allows, and the expansion header and LEDs move to bank 14. DM, CS, AXI and external tracking VREF all stay.
 
 I chose the second arrangement on December 21, 2026. Bank 34 now runs at 1.35 V, the architecture doc and power tree are updated, and MIG checks the pinout in Phase 5.
@@ -50,7 +50,7 @@ From here on every choice is logged with its reason.
 - The amplifiers take their enable from +1V8_AVDD, so they stop driving the ADC when its supply falls.
 - Each FPGA VREF pin gets 22 nF, which keeps VREF_DDR under the TPS51200's 0.47 µF limit with worst case parts.
 - The VTT_PG pullup is 10 kΩ, since 100 kΩ could sit below the FPGA's input threshold with 15 µA of leakage.
-- ADBUS4 of the FT2232H gets a 10 kΩ pullup. A Trenz page reports that AMD's programmed FTDI devices use it as an enable. AMD's own schematic XTP610 still needs an AMD login.
+- ADBUS4 of the FT2232H gets a 10 kΩ pullup. A Trenz page reports that AMD's programmed FTDI devices use it as an enable. AMD's own schematic XTP610 could not be read. The question was settled in Phase 6 below.
 - R209 in the TDO line is 330 Ω, which gives the AMD cable margin while the FTDI EEPROM is blank.
 - The header J301 has no fuse. U104 limits its own current, and the sheet states a 0.5 A accessory limit.
 - The 47 µF capacitors on +3V3 and +2V5 are 10 V 1206 parts, because the 0805 parts lose about half their value at those voltages.
@@ -114,6 +114,48 @@ The rule check of the placed example design lists four warnings. Two concern its
 
 Three things are not covered. The Validate button of the MIG wizard exists only in its window and was not pressed. The design was not routed, so no timing result exists yet. MIG also needs a 200 MHz reference clock, which the FPGA design has to make from the 100 MHz input.
 
+### Phase 6 ERC and schematic review
+
+The ERC ran on the compiled project with 0 errors and 152 warnings, all in the three classes of the Phase 4 table. The hierarchy check, the drafting check, the pin check and the ID check found nothing. Altium's netlist matches the design in tools/schgen pin by pin. All 256 FPGA balls match AMD's package file, and all 158 rows of the pin plan match the netlist.
+
+The netlist that Altium compiled was then read again in six passes, one each for power, configuration and clocks, DDR3L, the ADC and its inputs, Ethernet with bank 14, and the parts and records. No connection was wrong. The findings changed these parts.
+
+| Change | Reason |
+|---|---|
+| U109 (TPS3808G01DBVR), C145, C146 and R145 added, the 1 kΩ bleed R144 replaced by R144 and R146 at 200 Ω each | After a short dip on VBUS the power good chain brought +3V3 back within about 3 ms. The RTL8211F needs it off and at 0 V for at least 100 ms (Rev. 1.7 Table 53). U109 holds it off for at least 0.21 s, and 0.20 s is needed (SBVS050N Section 6.6 and Equation 1). The delay stays under 0.83 s, so USB still connects within the 1 s of the USB 2.0 connect timing change notice |
+| R141 and R142 to 47 kΩ over 15 kΩ, R121 and R122 to 15 kΩ over 12 kΩ | Phase 2 left out the converter's FB leakage of up to 100 nA (SLVSAG7F Table 7.5). In power save +3V3 could reach 3.50 V against the 3.465 V limit of DS181 Table 2, and +1V8 1.891 V against 1.89 V. Lower resistors with the same ratios give 3.456 V and 1.873 V |
+| R131 and R132 to 15 kΩ over 22 kΩ | +1V35 could reach 1.410 V against 1.417 V. The new nominal of 1.345 V leaves about 21 mV at both limits |
+| R429 and R430 to 499 Ω, C407 to 22 nF | The lower +1V35 shrinks Micron's VREF window, which is 1 percent of VDD. Half the divider resistance halves the error from the REFIN input current. At 25 °C the worst case fits at the lowest rail with 0.14 mV to spare |
+| R547, 10 kΩ from RESET_ADC to GND | An unconfigured FPGA pin may leak 15 µA (DS181 Table 3). Through the ADC's own 150 kΩ that is 2.25 V, above the 1.3 V input high level (SBAS533E Table 7.8) |
+| C712 and C713 from 15 pF to 18 pF | The reference boards imply between 1 and 9.8 pF of stray capacitance per pin. 18 pF centres that range on the crystal's 12 pF |
+| R607 named as 560 Ω in place of 1 kΩ, still not fitted | No source gave 1 kΩ. SNAS605AS page 105 uses 560 Ω |
+| Output slew and drive, and UNUSEDPIN set to PULLNONE, in the FPGA constraint file | The pin plan asked for fast RGMII outputs and the file left them at Vivado's slow default. Vivado's default pulldown on unused pins could change the PHY straps |
+
+The new constraint file places all 132 pins in Vivado with 0 rule violations.
+
+A seventh pass checked the changed circuits alone. It showed that the +2V5 capacitors empty into +3V3 through D102 and that the first delay of up to 1.8 s was too long for USB. Both led to the values in the table.
+
+The netlist comparison after the redraw also caught a side effect. The new 0.1 percent 499 Ω part in passives.csv was picked for four amplifier resistors that ask for 1 percent. tools/schgen/sourcing.py now prefers the tolerance that is asked for, and the four parts are back to what they were.
+
+### The FT2232H and XTP610
+
+AMD's download of XTP610 is an empty archive, also after signing in and trying again, so AMD's schematic was not read. Two other sources settle ADBUS4 to ADBUS7. A page by Jonathan McGee (etherealwake.com, June 23, 2024) compares the FTDI wiring of six AMD boards, the VCK190 among them. ADBUS4 senses the target supply, ADBUS5 is an optional output enable, and ADBUS6 and ADBUS7 are resets for processor devices. AMD's UG1366 confirms that the FTDI chip can drive POR_B on the VCK190, and the Trenz page agrees on ADBUS4 and ADBUS6. The sheet already ties ADBUS4 to +3V3 through R219 and leaves the others open, so nothing changed.
+
+### Accepted limits
+
+- +3V3 can reach 3.456 V in power save, 6 mV above the LVCMOS33 input high maximum of DS181 Table 8. U104 enters power save only below about 0.15 A, and the parts on +3V3 draw more than that.
+- If R429 and R430 drift in opposite directions by their full 25 ppm per °C over 60 °C, the VREF error passes Micron's window by 0.5 mV at the nominal rail. The older divider passed it by 0.7 mV.
+- 18 pF raises the estimated drive of the Ethernet crystal to about 0.5 mW at most, or 0.66 mW with the shunt capacitance counted, against 0.5 mW in Table 56. Both figures assume a full swing at the pin. R722 is there to lower the drive once the first board is measured.
+- U104's own thermal restart, a short on +3V3 at J301 or an accessory that drives J301 bypass U109, so the PHY's off time is not guaranteed there.
+- JLCPCB has 3 of the ADS4245IRGCR and none of the ADS4225 on December 21, 2026. The board needs one.
+
+### Checks left for the first board and for layout
+
+- Measure +1V0_PHY after a power cut, because the RTL8211F note asks that it reaches 0 V too and the bleed acts on +3V3 only.
+- Pull PG_1V8 low for about 10 µs and time EN_3V3, because TI gives no discharge time for U109's delay capacitor.
+- Check pin 1 of J301 against a real header and cable before the layout is frozen.
+- Run Vivado's noise report for bank 14 and settle the RGMII drive strength once trace lengths are known.
+
 ## December 20, 2026. Phase 1 part selection and Phase 2 power tree
 
 ### Review outcome for Phase 1
@@ -136,7 +178,7 @@ The TPS51200 REFIN divider departs from TI's 10 kΩ example. The Micron VREF win
 
 U107 changed from the Phase 1 pick. The LP5907MFX-2.5/NOPB allows at most 10 µF on its output (SNVS798Q, PDF page 6), while UG483 puts about 58 µF on bank 15. The TLV73325PDBVR (C882825) replaces it. SBVS235C Section 8.1.1 says it is stable with or without output capacitors up to a recommended 100 µF, and it keeps active discharge and SOT-23-5. Its start up foldback current of about 140 mA is far above the bank's DS181 Table 6 power on need.
 
-The ferrite bead for the DRVDD and VCCADC filters is the Murata BLM18PG121SN1D (C14709), a JLCPCB Basic part with 3,170,553 in stock. It drops at most 6 mV at the 120 mA DRVDD load (JENF243A-0003AC-01 P.1/12). The XADC wiring follows UG480 v1.11 for the on-chip reference.
+The ferrite bead for the DRVDD and VCCADC filters is the Murata BLM18PG121SN1D (C14709), a JLCPCB Basic part with 3,170,553 in stock. It drops at most 6 mV at the 120 mA DRVDD load (JENF243A-0003AJ-01 P.1/12). The XADC wiring follows UG480 v1.11 for the on-chip reference.
 
 The inductor is the Coilcraft XGL4030-222MEC (C6616463) on all four bucks and on the RTL8211F regulator. It keeps 70 percent of its inductance up to 7.0 A, above the TPS62130's 3.6 to 4.9 A current limit (Coilcraft Doc 1575-1 and SLVSAG7F Table 7.5). TI's own example inductor, the XFL4020-222, reaches that 30 percent drop at 3.7 A, inside the limit range. No 2.2 µH power inductor is a JLCPCB Basic or Preferred part.
 

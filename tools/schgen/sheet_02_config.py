@@ -339,7 +339,7 @@ def build():
         "   (UG908 program_ftdi writes U202 and sets the Manufacturer field to Xilinx). Channel B is the UART.",
         "2. ADBUS0 TCK, ADBUS1 TDI, ADBUS2 TDO, ADBUS3 TMS (FT_000061 Table 3.9). R207-R210 (220R, TDO 330R) keep a clash with an",
         "   AMD cable on J202 under 14 mA. Run TCK at 15 MHz or less, 10 MHz or less with an idle cable on J202.",
-        "   R219 holds ADBUS4 high (VCCO_TAG_ON, enables JTAG). ADBUS5 to ADBUS7 open, XTP610 still to be checked.",
+        "   R219 holds ADBUS4 high (VCCO_TAG_ON, enables JTAG). ADBUS5 to ADBUS7 open: output enable and processor resets, not needed here.",
         "3. J202 VREF straight to +3V3 (VCCO_0), no resistor (DS593 p.20). PGND, HALT and pins 1, 12 left open.",
         "4. Master SPI x4: M[2:0] = 001, CFGBVS = VCCO_0 = 3.3 V. Pull-ups per UG470 Figure 2-14 and Table 2-4.",
         "5. D201 lights when DONE is released: 330R + 150R keep DONE at about 2.7 V, above the 2.0 V VIH.",

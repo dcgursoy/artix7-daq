@@ -1,6 +1,6 @@
 # 05 ADC_AFE
 
-Phase 4 design record for sheet 05, December 21, 2026, updated the same day for the input clamps, the DRVDD regulator U108, my decisions and an independent review. Generator `tools/schgen/sheet_05_adc.py`, drawing `05_ADC_AFE.SchDoc`. The build check (`python build_sheets.py <out> sheet_05_adc`) reports 83 parts and 89 nets with no problem of any kind, and every port of the sheet lands on a pin.
+Phase 4 design record for sheet 05, December 21, 2026, updated the same day for the input clamps, the DRVDD regulator U108, my decisions and an independent review. Generator `tools/schgen/sheet_05_adc.py`, drawing `05_ADC_AFE.SchDoc`. The build check (`python build_sheets.py <out> sheet_05_adc`) reports 84 parts and 89 nets with no problem of any kind, and every port of the sheet lands on a pin.
 
 ## Sources
 
@@ -18,6 +18,7 @@ PDF page numbers count from the first page of each file.
 | BAT54S | Nexperia BAT54S product data sheet, July 1, 2022, used only to judge a clamp at the ADC | LCSC copy for C47546 |
 | JELF243A | Murata reference specification JELF243A-0024Y-01, LQW18AN**00D series | LCSC copy for C98089 |
 | SBVS338H | TPS7A20 datasheet, Rev. H, July 2024 | not in this repository |
+| YAGEO | CC0805KKX7R8BB475 part sheet with typical curves, which YAGEO says are not a specification, read December 21, 2026 | yageogroup.com/download/specsheet/CC0805KKX7R8BB475 |
 | Pin tables | ADS4245_RGC, THS4541Q1_RGT, LM7705_DGK, SMA_EDGE, BAV99_SOT23 pin CSVs | docs/part_verification/phase3 |
 | power_tree.md | Sections 1, 3, 5 and 7 | docs |
 
@@ -52,13 +53,14 @@ Channel 2 uses the channel 1 resistor and capacitor numbers plus 20. Generic res
 | R513, R533 | RES | 100 Ω 1% 0402 | ADC VCM to amplifier Vocm | | SLOS930C Figure 9-4 R11 |
 | R514, R534 | RES | 10 kΩ 1% 0402 | PD of U502 and U503 from +1V8_AVDD | | SLOS930C Table 6.6 thresholds, calculation 10 |
 | R546 | RES | 10 kΩ 1% 0402 | Load that keeps the ADC's VCM sourcing | | SBAS533E Table 7.7, calculation 5 |
+| R547 | RES | 10 kΩ 1% 0402 | RESET_ADC to GND at U501, keeps RESET low while the FPGA pin floats | | DS181 Table 3, SBAS533E Table 7.8 |
 | C505, C525 | CAP | 10 nF 10% 50 V X7R 0402 | Vocm pin filter | | SLOS930C Figure 9-4 C3 |
 | C506, C526 | CAP | 100 nF 16 V X7R 0402 | THS4541 Vs+ pins 5 to 8 | | SLOS930C 8.1.1, power_tree.md 5 |
 | C507, C527 | CAP | 100 nF 16 V X7R 0402 | THS4541 Vs− pins 13 to 16 | | SLOS930C 8.1.1 (split supply) |
 | C508, C528 | CAP | 100 nF 16 V X7R 0402 | THS4541 Vs+ to Vs− | | SLOS930C 8.1.1 (optional, lowers HD2) |
-| C509, C529 | CAP | 4.7 µF 10% 16 V X7R 0805 | LM7705 CFLY | | SNVS420D 6.5, power_tree.md 5 |
-| C510, C530 | CAP | 22 µF 20% 10 V X5R 0805 | LM7705 CRES | | SNVS420D 6.5 |
-| C511, C531 | CAP | 22 µF 20% 10 V X5R 0805 | LM7705 COUT | | SNVS420D 6.5 |
+| C509, C529 | CAP | 4.7 µF 10% 25 V X7R 0805 | LM7705 CFLY | | SNVS420D 6.5, power_tree.md 5 |
+| C510, C530 | CAP | 22 µF 20% 25 V X5R 0805 | LM7705 CRES | | SNVS420D 6.5 |
+| C511, C531 | CAP | 22 µF 20% 25 V X5R 0805 | LM7705 COUT | | SNVS420D 6.5 |
 | C512, C532 | CAP | 100 nF 16 V X7R 0402 | LM7705 output noise | | SNVS420D 10.1 |
 | C513, C533 | CAP | 10 µF 10% 10 V X5R 0603 | LM7705 VDD bulk | | SNVS420D Figure 36 C9 |
 | C514, C534 | CAP | 100 nF 16 V X7R 0402 | LM7705 VDD pin | | SNVS420D Figure 36 C10, Section 9 |
@@ -154,13 +156,13 @@ CLKP (pin 25) and CLKM (pin 26) take ADC_CLK_P and ADC_CLK_N directly. Sheet 06 
 The ADC runs in serial interface mode with the FPGA driving RESET, because only that mode reaches the high performance setting (register 03h, Table 7-3), the test patterns needed to align the LVDS capture, the data format and the power down bits (Table 8-9).
 
 - CTRL1, CTRL2 and CTRL3 are strapped to GND. TI's own example ties them to ground (SBAS533E Figure 9-1, PDF page 81). All low means normal operation (Table 8-8), the device configures itself from these pins at power up (8.5.4), and every power down mode is also reachable through register 45h, where PDN GLOBAL draws about 3 mW against 20 mW when the pins are used (8.4.1.1). Strapping also keeps the ADC out of undefined states while the FPGA is unconfigured. This frees three bank 15 pins, and interface.py no longer carries ADC_CTRL1 to ADC_CTRL3.
-- RESET comes from the FPGA. In serial mode the registers must be initialized by a high pulse of 10 ns to 1 µs, at least 1 ms after AVDD and DRVDD are up. Table 7.11 gives the pulse width both a minimum and a maximum. Then RESET stays low and SEN may go active 100 ns later (8.5.6.1, Table 7.11). The internal 150 kΩ pulldown keeps RESET low while the FPGA pins float. If PUDC_B enables the FPGA's configuration pullups, RESET is high during configuration, which only puts the ADC in parallel mode until the FPGA takes over (Table 6-1).
-- SCLK, SDATA and SEN come from the FPGA. SCLK may run up to 20 MHz (8.5.6). SDATA and SCLK have internal pulldowns and SEN an internal pullup to AVDD, so they idle inactive (Table 7.8 notes 2 and 3).
+- RESET comes from the FPGA. In serial mode the registers must be initialized by a high pulse of 10 ns to 1 µs, at least 1 ms after AVDD and DRVDD are up. Table 7.11 gives the pulse width both a minimum and a maximum. Then RESET stays low and SEN may go active 100 ns later (8.5.6.1, Table 7.11). R547, 10 kΩ to GND, keeps RESET low while the FPGA pins float. The internal 150 kΩ pulldown (Table 6-1) cannot do it alone, because an FPGA pin may leak 15 µA (DS181 Table 3, PDF page 3). That is 2.25 V across 150 kΩ against a VIH of 1.3 V (Table 7.8), and 0.15 V across 10 kΩ. If PUDC_B enables the FPGA's configuration pullups, RESET is high during configuration, which only puts the ADC in parallel mode until the FPGA takes over (Table 6-1).
+- SCLK, SDATA and SEN come from the FPGA. SCLK may run up to 20 MHz (8.5.6). SDATA and SCLK have internal pulldowns and SEN an internal pullup to AVDD (Table 7.8 notes 2 and 3). At 150 kΩ they cannot hold the lines against 15 µA of FPGA leakage either, so the levels are undefined until the FPGA is configured. That does no harm. A register write needs 16 falling edges of SCLK while SEN is low (8.5.6, PDF page 60), which an unconfigured FPGA does not make, and the firmware resets the ADC before use, which returns every register to 0.
 - Each of the five lines has the 22 Ω series resistor of SBAS533E Figure 9-1.
 
 Logic levels. Bank 15 drives LVCMOS25. Its VOH is at least VCCO minus 0.4 V, 2.07 V at the lowest VCCO, against the ADC's 1.3 V VIH, and its 0.4 V VOL is specified at the full drive current while the ADC input draws at most 10 µA, so the real low level is about a millivolt against the 0.4 V VIL (DS181 Table 8, PDF page 9, SBAS533E Table 7.8). The highest VCCO of 2.54 V stays far below the 3.9 V absolute maximum of the ADC's digital inputs (Table 7.1). Through SEN's internal pullup the FPGA pushes about 5 µA into AVDD when it drives SEN high, which is harmless.
 
-SDOUT is a CMOS output running from DRVDD (register 00h description, PDF page 69). Its high level is only DRVDD minus 0.1 V, at least 1.67 V with DRVDD at its 1.773 V minimum (U108 holds 1.5 percent, SBVS338H PDF page 1), while LVCMOS25 needs 1.7 V (DS181 Table 8). As an LVCMOS25 input it cannot be read reliably. UG471 Table 1-55 (PDF pages 98 to 100) lets an HSTL_I_18 or SSTL18_I input sit in a bank of any VCCO, and UG471 page 50 allows INTERNAL_VREF_BANK15 = 0.90 without a VREF pin. HSTL_I_18 then switches at 1.0 V high and 0.8 V low (DS181 Table 8), which leaves 0.67 V of margin on the high level and 0.70 V on the 0.1 V low level, and its 2.8 V maximum input is well above SDOUT. So the hardware stays a direct connection through R545 and the fix is an FPGA constraint, kept for Phase 5 (open item 2).
+SDOUT is a CMOS output running from DRVDD (register 00h description, PDF page 69). Its high level is only DRVDD minus 0.1 V, at least 1.67 V with DRVDD at its 1.773 V minimum (U108 holds 1.5 percent, SBVS338H PDF page 1), while LVCMOS25 needs 1.7 V (DS181 Table 8). As an LVCMOS25 input it cannot be read reliably. UG471 Table 1-55 (PDF pages 98 to 100) lets an HSTL_I_18 or SSTL18_I input sit in a bank of any VCCO, and UG471 page 50 allows INTERNAL_VREF_BANK15 = 0.90 without a VREF pin. HSTL_I_18 then switches at 1.0 V high and 0.8 V low (DS181 Table 8), which leaves 0.67 V of margin on the high level and 0.70 V on the 0.1 V low level, and its 2.8 V maximum input is well above SDOUT. So the hardware stays a direct connection through R545 and the fix is an FPGA constraint, set in Phase 5 (open item 2).
 
 ### LVDS outputs
 
@@ -339,12 +341,12 @@ FPGA constraints for Phase 5.
 - D501 and D502 sit right at the summing junction, on the amplifier side of Rg1, with a direct via to GND at pin 1 and the +3V3_ANA capacitor close to pin 2.
 - Open the ground and power planes under the amplifier's input and output pins (SLOS930C 9.4.1).
 - The 0.1 µF amplifier supply capacitors go within 0.1 inch of the pins with short wide connections. C548 may sit farther away (SLOS930C 8.1.1).
-- Each LM7705 sits next to its amplifier with CFLY, CRES and COUT on short traces, laid out like SNVS420D Figure 35, since the part is sensitive to the resistance to its capacitors (Section 10.1). Check the DC bias derating of the 4.7 µF CFLY at 3.3 V when the part is picked, because Section 6.5 characterizes 5 µF.
+- Each LM7705 sits next to its amplifier with CFLY, CRES and COUT on short traces, laid out like SNVS420D Figure 35, since the part is sensitive to the resistance to its capacitors (Section 10.1). The DC bias of the 4.7 µF CFLY is checked, because Section 6.5 characterizes 5 µF. YAGEO's typical curve shows a loss of about 5 percent at 3.3 V, which leaves about 4.5 µF, or 4.0 µF with the 10 percent tolerance. By Equation 4 (PDF page 16) the pump's resistance then rises from 2.2 to 2.7 Ω, which costs about 8 mV at 14 mA ahead of the post regulator. The part is accepted on that estimate, since SNVS420D gives no minimum for CFLY.
 - Keep the P and N halves of the filter symmetric, return C502 and C503 to the same ground area, and put R509, R510 and the R-C-R right at U501's input pins.
 - Route INP and INM of each channel as a close pair and perpendicular to the clock pair (SBAS533E 9.4.1.4). One ground plane, with analog, digital and clock areas partitioned (9.4.1.1).
 - U501's 0.1 µF capacitors go very close to their supply pins (9.4.1.2). The exposed pad is soldered to GND with a via array as SLOA122 and SLUA271 describe (9.4.1.3). The THS4541 pads also go to GND.
-- Route the 15 LVDS pairs as 100 Ω differential pairs to bank 15, matched to ADC_CLKOUT. At 125 MSPS the window is 2.3 ns setup and 0.35 ns hold at minimum (Table 7-1), and each output may see at most 5 pF (Table 7.3).
-- R541 to R544 go at the FPGA end of their lines and R545 at U501 pin 64, as source series resistors.
+- Route the 15 LVDS pairs as 100 Ω differential pairs to bank 15, matched to ADC_CLKOUT. At 125 MSPS the window is 2.3 ns setup and 0.35 ns hold at minimum (Table 7-1). Table 7.3 asks for at most 5 pF on each output, which this link cannot meet, because an FPGA pin alone may be 8 pF (DS181 Table 3). Section 9.2.2.3 still allows a direct FPGA connection, and Table 7.9 notes 2 and 4 characterize the timing at 5 pF through a 100 Ω line. The extra capacitance may therefore cost part of the window, which has to be checked in timing.
+- R541 to R544 go at the FPGA end of their lines and R545 at U501 pin 64, as source series resistors. R547 goes at U501 pin 12.
 - R601, C603 and C604 on sheet 06 go at U501's clock pins.
 
 ## Decided on December 21, 2026
@@ -358,6 +360,7 @@ FPGA constraints for Phase 5.
 - L501 to L504 have a footprint, MURATA_LQW18A_0603, from the land pattern in JELF243A P.7/11.
 - The question whether the ADC's VCM pin can sink current is closed. R546 makes it source at all times.
 - PD of both amplifiers follows +1V8_AVDD, after the independent review.
+- R547 pulls RESET low, because the FPGA's leakage could lift it past VIH.
 
 ## Open items
 
@@ -368,4 +371,4 @@ FPGA constraints for Phase 5.
    - Trade amplifier gain for filter loss. With R508 and R528 at 249 Ω, the four 120 pF capacitors at 130 pF, Rt 60.4 Ω, Rg1 182 Ω and Rg2 210 Ω, the full scale stays 1 Vpp, the filter stays a Bessel at 49.9 MHz with the same attenuation, and the worst pin voltage falls to 1.86 V. It costs no parts. The amplifier drives 322 Ω instead of 515 Ω, which SLOS930C Figure 6-34 puts at about 3 dB more third harmonic and 1 dB more second harmonic at 10 MHz, both still near minus 89 dBc.
 
    The third option is the cleanest. It removes the violation with five changed values per channel, and the ADC is the costliest and scarcest part on the sheet. It is calculated only and not drawn. Keeping the present values, the first option, is acceptable with the input limit stated.
-2. SDOUT, for Phase 5. ADC_SDOUT is read as HSTL_I_18 with INTERNAL_VREF_BANK15 = 0.90, which UG471 Table 1-55 and page 50 allow on paper. Vivado's DRC has to confirm it. If it refuses, drop ADC_SDOUT and R545 and leave pin 64 floating (SBAS533E 8.5.6.2), or add a level translator.
+2. SDOUT, closed on December 21, 2026. ADC_SDOUT is read as HSTL_I_18 with INTERNAL_VREF_BANK15 = 0.90, which UG471 Table 1-55 and page 50 allow. Vivado's design rule check and the placement of a test design accept it (design_log.md, Phase 5 pin check in Vivado). Vivado does not notice a missing internal reference, so every design must keep that constraint.

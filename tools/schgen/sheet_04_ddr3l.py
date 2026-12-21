@@ -183,12 +183,12 @@ def build():
     s.label("+1V35", 5200, 8000, "U")
     # REFIN divider, 0.1 percent for the Micron VREF window (power_tree.md section 4)
     s.vchain(3400, refin[1] + 300, [
-        {"ref": "R429", "sym": RES, "value": "1.00k", "params": {"Description": "RES 1.00k 0.1% 1/16W 0402 (REFIN divider top)"}},
-        {"ref": "R430", "sym": RES, "value": "1.00k", "params": {"Description": "RES 1.00k 0.1% 1/16W 0402 (REFIN divider bottom)"}},
+        {"ref": "R429", "sym": RES, "value": "499", "params": {"Description": "RES 499R 0.1% 1/16W 0402 (REFIN divider top)"}},
+        {"ref": "R430", "sym": RES, "value": "499", "params": {"Description": "RES 499R 0.1% 1/16W 0402 (REFIN divider bottom)"}},
     ], ["+1V35", "VTT_REFIN", "GND"], tap=None)
     s.wire((3400, refin[1]), refin)
     s.junction(3400, refin[1])
-    s.add(vpart(CAP, "C407", 4300, refin[1] - 400, "10nF", "CAP 10nF 10% 50V X7R 0402 (REFIN filter)", "~VTT_REFIN", "GND"))
+    s.add(vpart(CAP, "C407", 4300, refin[1] - 400, "22nF", "CAP 22nF 10% 50V X7R 0402 (REFIN filter)", "~VTT_REFIN", "GND"))
     s.wire(s.end("C407", "2"), (4300, refin[1]))
     s.junction(4300, refin[1])
     s.wire_label("VTT_REFIN", 4500, refin[1])

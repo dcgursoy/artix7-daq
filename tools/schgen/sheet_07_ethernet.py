@@ -40,7 +40,7 @@ MPN = {
 
 C100N = "CAP 100nF 10% 16V X7R 0402"
 C4U7 = "CAP 4.7uF 10% 16V X5R 0603"
-CXTAL = "CAP 15pF 5% 50V C0G 0402"
+CXTAL = "CAP 18pF 5% 50V C0G 0402"
 R4K7 = "RES 4.7k 1% 1/16W 0402"
 R22 = "RES 22R 1% 1/16W 0402"
 
@@ -208,9 +208,9 @@ def build():
                {"1": "~PHY_XTAL_IN", "3": "~XTAL_OUT_Y701", "2": "GND", "4": "GND"}))
     xa, xb = xc - 500, xc + 2100
     ya = yc - 100
-    s.add(vpart(CAP, "C712", xa, ya - 500, "15pF", f"{CXTAL} (XTAL_IN load, see spec for the calculation)",
+    s.add(vpart(CAP, "C712", xa, ya - 500, "18pF", f"{CXTAL} (XTAL_IN load, see spec for the calculation)",
                 "~PHY_XTAL_IN", "GND"))
-    s.add(vpart(CAP, "C713", xb, ya - 500, "15pF", f"{CXTAL} (XTAL_OUT load, see spec for the calculation)",
+    s.add(vpart(CAP, "C713", xb, ya - 500, "18pF", f"{CXTAL} (XTAL_OUT load, see spec for the calculation)",
                 "~XTAL_OUT_Y701", "GND"))
     # R722: 0 ohm position between U701 XTAL_OUT and the crystal, so a real value can cut the drive level
     s.add(vpart(RES, "R722", xb, ya + 500, "0",
@@ -290,7 +290,7 @@ def build():
         "9. REG_OUT feeds only AVDD10 and DVDD10 (Section 9.1). Layout per Rev 1.1 Section 9.1.1. DVDD33 trace wider than 40 mil, REG_OUT trace wider than 60 mil,",
         "   L701 and C701 on the U701 side, no vias in the DVDD33 and REG_OUT traces, C701 and C702 within 200 mil of pin 29.",
         "10. RSET 2.49k 1% comes from reference designs. Rev 1.1, 1.4 and 1.7 give no value (open question in the spec).",
-        "11. Y701 CL 12 pF. C712 = C713 = 2 x CL - Cpar, with Cpar (XTAL pin + trace, per side) about 9.4 pF from two reference designs. Realtek gives no pin capacitance (spec).",
+        "11. Y701 CL 12 pF. C712 = C713 = 2 x CL - Cpar, with Cpar (XTAL pin + trace, per side) 1 to 9.8 pF in the reference designs. 18 pF centres that range. Check at bring up (spec).",
         "    Check the frequency on the first board at CLKOUT pin 35 (125 MHz by default) against the 18 ppm left after crystal tolerance, stability and aging.",
         "    R722 is a 0 ohm position in series with XTAL_OUT. Fit a real value if the crystal drive level turns out too high.",
         "12. MDI pairs as 100 ohm differential pairs, U701 straight to J701, no series parts (internal termination, Section 7.7).",

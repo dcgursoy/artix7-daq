@@ -2,8 +2,8 @@ designator_group,function,mpn,lcsc,package,stock,stock_checked,manufacturer,qty,
 U301,FPGA,XC7A35T-1FTG256C,C1521698,FTBGA-256,227,2026-12-20,AMD,1,Extended,FPGA_Banks,Fixed by architecture doc,DS181 v1.27.1
 U501,Dual 14 bit 125 MSPS ADC,ADS4245IRGCR,C2670792,VQFN-64-EP(9x9),3,2026-12-20,Texas Instruments,1,Extended,ADC_AFE,"Approved Dec 20 2026, only 3 in stock",SBAS533E
 U501 alternate,"Dual 12 bit 125 MSPS ADC, same footprint",ADS4225IRGCT,C2862966,VQFN-64-EP(9x9),0,2026-12-20,Texas Instruments,0,Extended,ADC_AFE,"Fallback if the ADS4245 sells out, LCSC lists 1976 from other suppliers at 14 to 17 business days",SBAS533E
-U401,DDR3L 4 Gb x16 capture memory,MT41K256M16TW-107:P,C253882,FBGA-96(8x14),1809,2026-12-20,Micron,1,Extended,DDR3L,Fixed by architecture doc,Micron MT41K256M16TW datasheet (not read in Phase 1)
-U701,Gigabit Ethernet PHY,RTL8211F-CG,C187932,WQFN-40-EP(5x5),55820,2026-12-20,Realtek,1,Extended,Ethernet,Fixed by architecture doc,RTL8211F datasheet (not read in Phase 1)
+U401,DDR3L 4 Gb x16 capture memory,MT41K256M16TW-107:P,C253882,FBGA-96(8x14),1809,2026-12-20,Micron,1,Extended,DDR3L,Fixed by architecture doc,Micron 4Gb DDR3L SDRAM Rev. P 5/17
+U701,Gigabit Ethernet PHY,RTL8211F-CG,C187932,WQFN-40-EP(5x5),55820,2026-12-20,Realtek,1,Extended,Ethernet,Fixed by architecture doc,RTL8211F datasheet Rev. 1.7
 U201,USB bridge with JTAG on channel A and UART on channel B,FT2232HL-REEL,C27882,LQFP-64(10x10),257,2026-12-20,FTDI,1,Extended,Config_JTAG_USB,Approved Dec 20 2026,FT_000061 version 2.6 and UG908 2025.2
 U202,FT2232H configuration EEPROM 128 x 16 bit,93LC56BT-I/OT,C190271,SOT-23-6,7280,2026-12-20,Microchip,1,Extended,Config_JTAG_USB,Approved Dec 20 2026,DS21794G
 U203,128 Mb QSPI configuration flash,W25Q128JVSIQ,C97521,SOIC-8-208mil,109679,2026-12-20,Winbond,1,Basic,Config_JTAG_USB,Approved Dec 20 2026,W25Q128JV revision J and UG908 2025.2
@@ -19,25 +19,26 @@ U105,1.8 V low noise LDO for ADC AVDD,TPS7A2018PDBVR,C963430,SOT-23-5,31129,2026
 U108,"1.8 V LDO for ADC DRVDD, enabled with the 2.5 V LDO",TPS7A2018PDBVR,C963430,SOT-23-5,31129,2026-12-20,Texas Instruments,1,Extended,Power,"Added Dec 21 2026, replaces the DRVDD ferrite filter",SBVS338H
 U106,3.3 V low noise analog LDO from 5 V for the ADC drivers and the ADC clock,TPS7A2033PDBVR,C2862740,SOT-23-5,55557,2026-12-20,Texas Instruments,1,Extended,Power,Approved Dec 20 2026,SBVS338H
 U107,"2.5 V LDO for VCCO bank 15, stable with the bank's 58 uF of decoupling",TLV73325PDBVR,C882825,SOT-23-5,3261,2026-12-20,Texas Instruments,1,Extended,Power,"Phase 2 replacement for LP5907MFX-2.5/NOPB, which allows only 10 uF out",SBVS235C
-FB102 FB103,Ferrite beads for the FPGA VCCADC filter and the GNDADC return,BLM18PG121SN1D,C14709,0603,3170553,2026-12-20,Murata,2,Basic,Power,Phase 2 pick,JENF243A-0003AC-01
+U109,"Supply supervisor, keeps +3V3 off for at least 0.21 s after a restart so the PHY sees 100 ms at 0 V",TPS3808G01DBVR,C19653,SOT-23-6,4313,2026-12-21,Texas Instruments,1,Extended,Power,"Added Dec 21 2026 in the Phase 6 review. C42394092 is a clone, do not order it",SBVS050N
+FB102 FB103,Ferrite beads for the FPGA VCCADC filter and the GNDADC return,BLM18PG121SN1D,C14709,0603,3170553,2026-12-20,Murata,2,Basic,Power,Phase 2 pick,JENF243A-0003AJ-01
 L101 L102 L103 L104 L701,2.2 uH inductor for the four bucks and the RTL8211F regulator,XGL4030-222MEC,C6616463,SMD 4x4 mm,3784,2026-12-20,Coilcraft,5,Extended,Power and Ethernet,Phase 2 pick,Coilcraft Doc 1575-1
 J101,"USB C receptacle, 16 pin",TYPE-C-31-M-12,C165948,SMD,231202,2026-12-20,Korean Hroparts,1,Extended,Power,Phase 2 pick,HRO drawing rev A
 U100,USB VBUS eFuse with overvoltage lockout and reverse blocking,TPS259474LRPWR,C2864845,VQFN-10-HR(2x2),6384,2026-12-20,Texas Instruments,1,Extended,Power,Phase 2 pick,SLVSFC9C
 D101,"VBUS TVS, 22 V standoff",TVS2200DRVR,C523793,WSON-6-EP(2x2),0,2026-12-20,Texas Instruments,1,Extended,Power,"Footprint only, fit if JLCPCB has stock at ordering (decided Dec 20 2026)",SLVSED5C
 U204,USB D+ and D- ESD protection,TPD2E2U06DRLR,C1972959,SOT-553-5,15347,2026-12-20,Texas Instruments,1,Extended,Config_JTAG_USB,Phase 2 pick,SLLSEG9C
-Y201,"12 MHz crystal for the FT2232H, 20 pF, 22 ppm worst case",E3SB12E00004KE,C2757519,SMD3225-4P,2249,2026-12-20,Hosonic,1,Extended,Config_JTAG_USB,Proposed for Phase 3,Hosonic part specification issued 2015-09-06
+Y201,"12 MHz crystal for the FT2232H, 20 pF, 22 ppm worst case",E3SB12E00004KE,C2757519,SMD3225-4P,2249,2026-12-20,Hosonic,1,Extended,Config_JTAG_USB,Phase 3 pick,Hosonic part specification issued 2015-09-06
 Y602,100 MHz LVDS oscillator for the MIG and system clock on a bank 35 clock pair,OB2EL89CLIB112YLC-100M,C27636948,SMD3225-6P,2853,2026-12-20,YXC,1,Extended,Clocking,Decided Dec 20 2026,YXC YSO230LR series datasheet
 J701,RJ45 with gigabit magnetics and two LEDs,HR911130A,C54408,TH,29127,2026-12-20,HanRun,1,Extended,Ethernet,Phase 3 pick,HanRun HR911130A drawing
 Y701,"25 MHz crystal for the RTL8211F, 12 pF, ESR 20 ohm",L327S250L11L,C5261161,SMD3225-4P,2640,2026-12-21,Lucki,1,Extended,Ethernet,"Phase 3 replacement for X322525MOB4SI (ESR 50 ohm equalled the PHY limit), decided Dec 21 2026",Lucki L327S250L11L specification sheet
 J501 J502,"Analog input SMA jack, edge launch for a 1.6 mm board",SMA-KE-347-H13.5-1.6,C5723200,Edge launch,848,2026-12-20,XUNPU,2,Extended,ADC_AFE,"Phase 3 pick, low stock",XUNPU SMA-KE-347 drawing
 J202,2 mm 2x7 JTAG header for the AMD cable,87831-1420,C240854,TH 2x7 P2.00,4347,2026-12-20,Molex,1,Extended,Config_JTAG_USB,Phase 3 pick,"Molex 87831 drawing, AMD DS593"
-J301,2.54 mm 2x12 shrouded expansion header,2.54-2*12P box header,C9137,TH 2x12 P2.54,14928,2026-12-20,BOOMELE,1,Extended,FPGA_Banks,"Phase 3 pick, pin 1 position assumed",BOOMELE layout drawing
+J301,2.54 mm 2x12 shrouded expansion header,2.54-2*12P,C9137,TH 2x12 P2.54,14928,2026-12-20,BOOMELE,1,Extended,FPGA_Banks,"Phase 3 pick, pin 1 position assumed",BOOMELE layout drawing
 SW301 SW302,"SMD tactile switch, reset and user",TS-1187A-B-A-B,C318884,SMD 5.1x5.1,674427,2026-12-20,XKB,2,Basic,FPGA_Banks,Phase 3 pick,XKB TS-1187A drawing
-D3xx red,Red status LED 0603,KT-0603R,C2286,0603,9460000,2026-12-20,KENTO,as needed,Basic,FPGA_Banks,"Phase 3 pick, cathode is KENTO pin 2 and goes on footprint pad 1",KENTO KT-0603R
-D3xx green,Green status LED 0603,KT-0603G,C12624,0603,360150,2026-12-20,KENTO,as needed,Extended,FPGA_Banks,"Phase 3 pick, no Basic green 0603 exists",KENTO KT-0603G
+D303 D304,Red status LED 0603,KT-0603R,C2286,0603,9460000,2026-12-20,KENTO,2,Basic,FPGA_Banks,"Phase 3 pick, cathode is KENTO pin 2 and goes on footprint pad 1",KENTO KT-0603R
+D301 D302,Green status LED 0603,KT-0603G,C12624,0603,360150,2026-12-20,KENTO,2,Extended,FPGA_Banks,"Phase 3 pick, no Basic green 0603 exists, cathode is KENTO pin 2 and goes on footprint pad 1",KENTO KT-0603G
 D501 D502,"Input clamp diode pair, one per channel (TI THS4541 circuit)","BAV99,215",C2500,SOT-23,1110406,2026-12-21,Nexperia,2,Basic,ADC_AFE,Added Dec 21 2026,Nexperia BAV99 series
 FB201 FB202,"Ferrite beads for the FT2232H VPHY and VPLL filters, 600 ohm at 100 MHz",GZ1608D601TF,C1002,0603,788184,2026-12-21,Sunlord,2,Basic,Config_JTAG_USB,Phase 4 pick,Sunlord GZ1608 series
 SW201,PROGRAM_B pushbutton to reload the FPGA,TS-1187A-B-A-B,C318884,SMD-4P 5.1x5.1,668772,2026-12-21,XKB Connection,1,Basic,Config_JTAG_USB,Phase 4 pick,XKB TS-1187A
-D201,"FPGA DONE LED, green",KT-0603G,C12624,0603,357439,2026-12-21,KENTO,1,Extended,Config_JTAG_USB,Phase 4 pick,KENTO KT-0603G
+D201,"FPGA DONE LED, green",KT-0603G,C12624,0603,357439,2026-12-21,KENTO,1,Extended,Config_JTAG_USB,"Phase 4 pick, cathode is KENTO pin 2 and goes on footprint pad 1",KENTO KT-0603G
 L501 L502 L503 L504,"100 nH filter inductors, two per channel",LQW18ANR10J00D,C98089,0603,17384,2026-12-21,Murata,4,,ADC_AFE,"Phase 4 pick",Murata LQW18A series
 D102,Schottky from +2V5 to +3V3 beside U107 for power down,B5819W SL,C8598,SOD-123,1488844,2026-12-21,JSCJ,1,Basic,Power,Added Dec 21 2026 after review,JSCJ B5819W

@@ -98,7 +98,9 @@ def find_passive(pt):
             if want == "X7R" and have == "X5R":
                 continue
         best.append(r)
-    best.sort(key=lambda r: ({"Basic": 0, "Preferred": 1}.get(r["jlc_library_type"], 2), r["pct"]))
+    # among equal library types take the tolerance asked for, not a tighter and dearer part
+    want_pct = float(tol.group(1)) if kind == "resistor" and tol else 0.0
+    best.sort(key=lambda r: ({"Basic": 0, "Preferred": 1}.get(r["jlc_library_type"], 2), abs(r["pct"] - want_pct)))
     return best[0] if best else None
 
 

@@ -321,6 +321,9 @@ def build():
                                      ("R545", "SDOUT_ADC", "ADC_SDOUT", "SDOUT, at U501 pin 64")):
         s.add(res(ref, xr, y, 0, "22", f"RES 22R 1% 1/16W 0402 (series {what}, SBAS533E Figure 9-1)", adc_net, port))
         y -= 400
+    # RESET stays low while U301 is not configured: 15 uA of pin leakage (DS181 Table 3) into the ADC's own 150k
+    # would reach 2.25 V against VIH 1.3 V (SBAS533E Table 7.8). With 10k it is 0.15 V.
+    s.add(vres("R547", 17200, 7600, "10k", "RES 10k 1% 1/16W 0402 (RESET pull down while U301 is unconfigured)", "RESET_ADC", "GND"))
     s.text(17000, 8600, "ADC SERIAL INTERFACE (bank 15, 2.5 V)")
 
     notes = [

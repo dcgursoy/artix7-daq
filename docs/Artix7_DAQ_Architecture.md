@@ -93,7 +93,7 @@ The detailed power tree, with feedback dividers, capacitors, the power good chai
 | 5 V in | USB-C sink, at least 3 A advertised | 15 W available | USB-C CC pulldowns and input protection, see power_tree.md |
 | 1.0 V | VCCINT and VCCBRAM | 1.5 A | TPS62130ARGTR buck |
 | 1.8 V | VCCAUX, VCCADC through a ferrite filter | 0.33 A | TPS62130ARGTR buck |
-| 3.3 V | VCCO banks 0 and 14, PHY, FT2232H, flash, 100 MHz oscillator, and the AVDD, DRVDD and 2.5 V LDOs | 1.35 A | TPS62130ARGTR buck |
+| 3.3 V | VCCO banks 0 and 14, PHY, FT2232H, flash, 100 MHz oscillator, the AVDD, DRVDD and 2.5 V LDOs, and up to 0.5 A for accessories on J301 | 1.85 A | TPS62130ARGTR buck |
 | 1.35 V | DDR3L VDD and VDDQ, VCCO banks 34 and 35, VTT regulator input | 1.15 A | TPS62130ARGTR buck |
 | 0.675 V VTT | DDR3L address and command termination | 0.5 A sink or source | TPS51200DRCR |
 | VREF | DDR3L VREFCA and VREFDQ, and the VREF pins of banks 34 and 35 | Microamps | TPS51200 REFOUT from a 0.1 percent divider of 1.35 V |
@@ -101,9 +101,9 @@ The detailed power tree, with feedback dividers, capacitors, the power good chai
 | 1.8 V digital for the ADC | ADC DRVDD | 0.12 A | A second TPS7A2018PDBVR from 3.3 V, enabled with the 2.5 V LDO so the ADC never drives an unpowered bank 15 (decided Dec 21, 2026) |
 | 2.5 V | VCCO bank 15 | 0.1 A | TLV73325PDBVR LDO from 3.3 V, stable with the bank's 58 µF of decoupling |
 | 3.3 V analog | Two THS4541-Q1 drivers, two LM7705, the 125 MHz ADC clock | 0.1 A | TPS7A2033PDBVR low noise LDO from 5 V |
-| Minus 0.232 V | Negative supply of each driver | 11 mA each | LM7705MM/NOPB, one per channel |
+| Minus 0.232 V | Negative supply of each driver | 14 mA each | LM7705MM/NOPB, one per channel |
 
-The bucks deliver about 8.1 W, inside a 5 V 3 A USB-C supply. The power up order is 1.0 V, then 1.8 V, then 3.3 V, then 1.35 V with the four LDOs, then VTT, chained through power good pins. This follows the DS181 order, Micron's power up Condition A and the RTL8211F rise time limit. The FPGA power estimate gets refined with AMD's Power Estimator once the logic is sketched.
+The bucks deliver about 9.8 W with the 0.5 A for accessories, inside a 5 V 3 A USB-C supply. The power up order is 1.0 V, then 1.8 V, then 3.3 V, then 1.35 V with the four LDOs, then VTT, chained through power good pins. After a restart a TPS3808G01 holds 3.3 V off for at least 0.21 s and two 200 Ω resistors empty the rail in under 0.1 s, so the Ethernet PHY sees the 100 ms off time it needs (added Dec 21, 2026). This follows the DS181 order, Micron's power up Condition A and the RTL8211F rise time limit. The FPGA power estimate gets refined with AMD's Power Estimator once the logic is sketched.
 
 ## Stackup
 

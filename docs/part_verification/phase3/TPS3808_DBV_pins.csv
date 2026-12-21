@@ -1,0 +1,7 @@
+pin,name,type,active_low,strap,description,source
+1,RESET,open-drain,yes,no,"Low while SENSE is below 0.405 V or MR is low and for the delay time afterwards. Needs a 10 kOhm to 1 MOhm pullup","SBVS050N Rev N (Aug 2026) Table 5-1 and Figure 5-1, PDF p.4"
+2,GND,ground,no,no,Ground,"SBVS050N Rev N (Aug 2026) Table 5-1 and Figure 5-1, PDF p.4"
+3,MR,input,yes,no,"Manual reset, low asserts RESET. Internal 90 kOhm pullup to VDD","SBVS050N Rev N (Aug 2026) Table 5-1 and Figure 5-1, PDF p.4"
+4,CT,analog,no,no,"Delay programming. Capacitor of 100 pF or more to GND sets the delay, open gives 20 ms, 40 to 200 kOhm to VDD gives 300 ms","SBVS050N Rev N (Aug 2026) Table 5-1 and Figure 5-1, PDF p.4"
+5,SENSE,input,no,no,"Monitored voltage. RESET asserts when it falls below 0.405 V","SBVS050N Rev N (Aug 2026) Table 5-1 and Figure 5-1, PDF p.4"
+6,VDD,power,no,no,"Supply, 1.7 to 6.5 V. Place a 0.1 uF ceramic capacitor close to the pin","SBVS050N Rev N (Aug 2026) Table 5-1 and Figure 5-1, PDF p.4"

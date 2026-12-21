@@ -103,7 +103,7 @@ def build():
     s.wire(n, (5600, n[1]), (5600, yn), (11400, yn))
     # unfitted DC path across the Y602 outputs, on the oscillator side of the capacitors (spec, open question 1)
     r607 = s.add(vpart(RES, "R607", 6200, 9800, "DNP",
-                       "RES 1k 1% 0402 (not fitted, DC path for Y602 if bring up shows it is needed)",
+                       "RES 560R 1% 0402 (not fitted, DC path for Y602 if bring up shows it is needed)",
                        "~SYSCLK_OSC_P", "~SYSCLK_OSC_N"))
     r607.params["Fitting"] = "Not fitted"
     s.wire(s.end("R607", "2"), (6200, yp))
@@ -148,7 +148,7 @@ def build():
         "5. Layout: route ADC_CLK_OSC and SYSCLK_OSC as 100 ohm differential pairs over solid GND. R601, C603 and C604 go at U501",
         "   pins 25 and 26. C607, C608 and R602 to R606 go at the U301 clock pair balls, R602 nearest the balls. C601 and C605 sit",
         "   at pin 6 of their oscillator with a direct GND via.",
-        "6. R607 (1k) is not fitted. It sits next to Y602 as a DC path across OUT+ and OUT- in case bring up shows Y602 needs one.",
+        "6. R607 (560 ohm) is not fitted. It sits next to Y602 as a DC path across OUT+ and OUT- in case bring up shows Y602 needs one.",
     ]
     for i, line in enumerate(notes):
         s.text(1000, 7400 - 300 * i, line)

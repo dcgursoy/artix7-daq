@@ -1,9 +1,9 @@
-"""Sheet 01 Power: USB C input, eFuse, four bucks, three LDOs, ferrite filtered rails.
+"""Sheet 01 Power: USB C input, eFuse, four bucks, restart delay, four LDOs, ferrite filtered rails.
 
 Every value comes from docs/power_tree.md (Phase 2), which names the datasheet
 section behind it, except where a comment below names its own source (Phase 4
 additions: TPS25947 PGTH divider and ITIMER capacitor, +5V0 bulk capacitors,
-test pads, U108 for ADC DRVDD, the VCCADC filter damping from docs/sheet_specs/ferrite_filters.md).
+test pads, U108 for ADC DRVDD, U109 for the +3V3 restart delay, the VCCADC filter damping from docs/sheet_specs/ferrite_filters.md).
 """
 
 from core import Part, Sheet
@@ -25,6 +25,7 @@ MPN = {
     "U105": {"Manufacturer": TI, "Manufacturer Part Number": "TPS7A2018PDBVR", "LCSC": "C963430"},
     "U106": {"Manufacturer": TI, "Manufacturer Part Number": "TPS7A2033PDBVR", "LCSC": "C2862740"},
     "U107": {"Manufacturer": TI, "Manufacturer Part Number": "TLV73325PDBVR", "LCSC": "C882825"},
+    "U109": {"Manufacturer": TI, "Manufacturer Part Number": "TPS3808G01DBVR", "LCSC": "C19653"},
     "fb": {"Manufacturer": "Murata", "Manufacturer Part Number": "BLM18PG121SN1D", "LCSC": "C14709"},
 }
 
@@ -156,9 +157,9 @@ def build():
 
     # ---------------- four bucks, PG chain 1.0 V > 1.8 V > 3.3 V > 1.35 V ----------------
     buck(s, 1, 600, 12400, "+1V0", "51k", "200k", "PG_5V0", "PG_1V0", "+5V0")
-    buck(s, 2, 7200, 12400, "+1V8", "200k", "160k", "PG_1V0", "PG_1V8", "+5V0")
-    buck(s, 4, 600, 9000, "+3V3", "470k", "150k", "PG_1V8", "PG_3V3", "+3V3")
-    buck(s, 3, 7200, 9000, "+1V35", "110k", "160k", "PG_3V3", "PG_1V35", "+3V3")
+    buck(s, 2, 7200, 12400, "+1V8", "15k", "12k", "PG_1V0", "PG_1V8", "+5V0")
+    buck(s, 4, 600, 9000, "+3V3", "47k", "15k", "EN_3V3", "PG_3V3", "+3V3")
+    buck(s, 3, 7200, 9000, "+1V35", "15k", "22k", "PG_3V3", "PG_1V35", "+3V3")
 
     s.port_row(["PG_1V35"], 12600, 7000, "R")  # U103 PG, to the VTT regulator enable on the DDR3L sheet
 
@@ -182,8 +183,19 @@ def build():
                {"Manufacturer": "JSCJ", "Manufacturer Part Number": "B5819W SL", "LCSC": "C8598",
                 "Description": "Schottky 40 V 1 A SOD-123, +2V5 to +3V3 reverse current path around U107"},
                {"2": "+2V5", "1": "+3V3"}))
-    # bleed for +3V3: the RTL8211F needs its supplies at 0 V for 100 ms between power cycles (Rev 1.7 Table 53 note 2)
-    s.add(vres("R144", 6600, 7500, "1k", "RES 1k 1% 0402 (+3V3 bleed, 11 mW)", "+3V3", "GND"))
+    # The RTL8211F needs 3.3 V off and at 0 V for 100 ms before it returns (Rev 1.7 Table 53 Rt2 and note 2). The PG chain
+    # alone would bring +3V3 back about 3 ms after a dip. R144 and R146 empty +3V3 and +2V5 (through D102) within 0.1 s, and
+    # U109 holds U104 off for 0.21 to 0.83 s after PG_1V8 returns (SBVS050N Section 6.6 scaled to CT = 82 nF, with capacitor
+    # tolerance). Under 1 s keeps the FT2232H inside the USB 2.0 connect timing.
+    s.add(vres("R144", 6600, 7500, "200", "RES 200R 1% 0603 (+3V3 bleed, 60 mW)", "+3V3", "GND"))
+    s.add(vres("R146", 7000, 7000, "200", "RES 200R 1% 0603 (+3V3 bleed, 60 mW)", "+3V3", "GND"))
+    s.text(7000, 6200, "+3V3 RESTART DELAY: U109 keeps +3V3 off for 0.21 to 0.83 s (RTL8211F Rev 1.7 Table 53)")
+    s.add(Part("U109", SYM["TPS3808_DBV"], 8800, 5800, 0, "TPS3808G01DBVR",
+               {**MPN["U109"], "Description": "Supply supervisor, 0.405 V sense, 1 s delay, +3V3 restart delay"},
+               {"6": "+5V0", "5": "PG_1V8", "3": "+5V0", "1": "EN_3V3", "4": "CT_3V3", "2": "GND"}))
+    s.add(vcap("C145", 7400, 5300, "100nF", "CAP 100nF 16V X7R 0402 (U109 VDD, SBVS050N Table 5-1)", "+5V0"))
+    s.add(vres("R145", 11200, 5400, "100k", "RES 100k 1% 0402 (U109 output pull up, U104 EN)", "+5V0", "EN_3V3"))
+    s.add(vcap("C146", 12200, 5400, "82nF", "CAP 82nF 50V X7R 0603 (U109 CT, 0.47 s, Equation 1)", "CT_3V3"))
 
     # ---------------- ADC DRVDD LDO, enabled with U107 so DRVDD never leads VCCO 15 (power_tree.md 3) ----------------
     s.add(Part("U108", SYM["TPS7A20_DBV"], 18800, 7600, 0, "TPS7A2018PDBVR",
@@ -216,7 +228,7 @@ def build():
         "1. 5 V only USB C sink, no PD. Use a source that advertises 5 V 3 A (10k Rp); the board does not read CC.",
         "2. U100 TPS259474L: OVLO 6.02 V typical, current limit 3.03 A with 1.8 ms blanking, latches off, PG at 3.75 V.",
         "3. D101 is fitted only if JLCPCB has the TVS2200 in stock at ordering.",
-        "4. Power good chain: U100 > U101 1.0 V > U102 1.8 V > U104 3.3 V > U103 1.35 V, U105, U106, U107, U108.",
+        "4. Power good chain: U100 > U101 1.0 V > U102 1.8 V > U109 delay > U104 3.3 V > U103 1.35 V, U105, U106, U107, U108.",
         "   U103 PG (PG_1V35) enables the VTT regulator on the DDR3L sheet. Order meets DS181 and Micron Condition A.",
         "5. Bucks: TPS62130A at 2.5 MHz (FSW low), SLVSAG7F Figure 9-49 parts, VOUT = 0.8 V x (1 + R1/R2).",
         "6. Layout: each buck's 10 uF and 100 nF at PVIN/AVIN, the loop SW > L > 22 uF > PGND as short as possible.",

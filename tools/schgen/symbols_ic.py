@@ -57,6 +57,10 @@ add(from_table("TPD2E2U06_DRL", "TI TPD2E2U06 two channel ESD protection for USB
                right=["1", "2"],
                bottom=[None, "4"], width=800))
 
+# J_supervisor.json: holds +3V3 off long enough for the RTL8211F after a restart
+add(from_table("TPS3808_DBV", "TI TPS3808G01 supply supervisor, 0.405 V sense threshold, delay set by CT, SOT-23-6 DBV",
+               "U?", left=["6", "3", None, "5"], right=["1", None, "4"], bottom=[None, "2"], width=1000))
+
 # I_power_parts.json: anode on the left (+2V5), cathode on the right (+3V3), beside U107
 add(from_table("B5819W_SOD123", "JSCJ B5819W SL 40 V 1 A Schottky diode, SOD-123 (pin 1 cathode, pin 2 anode)",
                "D?", left=["2"], right=["1"], width=600))

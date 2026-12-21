@@ -14,6 +14,9 @@ This sheet turns the USB C data pair into a JTAG cable and a UART for the host, 
 | FT_000114 | FTDI FT2232H Mini Module datasheet, version 1.7, clearance FTDI#72, LCSC datasheet copy for C17634560 | VPHY and VPLL ferrite bead value |
 | UG908 | AMD Vivado Programming and Debugging, 2025.2, released 2025-11-20, web page "Programming FTDI Devices for Vivado Hardware Manager Support" | program_ftdi, channel A as JTAG |
 | Trenz | Trenz Electronic wiki page "AMD FTDI JTAG Programmer", wiki.trenz-electronic.de/display/PD/AMD+FTDI+JTAG+Programmer, last modified January 14, 2026, read 2026-12-21. Third party source, not AMD | ADBUS4 and ADBUS6 functions, FT_PROG warning |
+| Ethereal Wake | "Xilinx JTAG Support on FTDI", etherealwake.com/2024/06/xilinx-ftdi-jtag, June 23, 2024, copyright Jonathan McGee, read 2026-12-21. Third party source, not AMD | ADBUS4 to ADBUS7 on six AMD boards |
+| UG1366 | AMD VCK190 Evaluation Board User Guide, v1.2, September 13, 2024, sections "System Reset POR_B" and "PMC MIO[42:43] UART0", read on docs.amd.com on 2026-12-21 | FT4232HL U20 as a POR_B source, its port AD as JTAG |
+| ftdieeprom.tcl | AMD script `scripts/program_ftdi/ftdieeprom.tcl` in Vivado 2025.2.1, FT2232H record | What program_ftdi writes to U202 |
 | UG470 | AMD 7 Series FPGAs Configuration User Guide, v1.17, December 5, 2023, fetched from docs.amd.com on 2026-12-21 | Mode pins, CFGBVS, pullups, master SPI x4, JTAG pins |
 | UG480 | AMD XADC User Guide, v1.11, June 13, 2022 (Japanese edition) | XADC pins when only on chip sensors are used |
 | UG475 | AMD 7 Series Packaging and Pinout, v1.20, March 13, 2024 | DXP, DXN, VCCBATT, CFGBVS |
@@ -54,7 +57,7 @@ Page numbers are PDF pages. For FT_000061, UG470, UG480, UG483 and DS593 the PDF
 | C214 | CAP | 100 nF | U202 VCC, CAP 100nF 10% 16V X7R 0402 | passive | FT_000061 Figure 7.1 |
 | C215, C216 | CAP | 33 pF | Y201 load capacitors, CAP 33pF 5% 50V C0G 0402 | passive | Calculation 1 |
 | C217 | CAP | 100 nF | U203 VCC, CAP 100nF 10% 16V X7R 0402 | passive | Open question 3 |
-| C218 | CAP | 470 nF | VCCADC_0 to GNDADC_0, CAP 470nF 10% 16V X5R 0402 | passive | UG480 Figure 6-1, power_tree.md 6 |
+| C218 | CAP | 470 nF | VCCADC_0 to GNDADC_0, CAP 470nF 10% 50V X5R 0402 | passive | UG480 Figure 6-1, power_tree.md 6 |
 | C219 | CAP | 100 nF | VCCADC_0 to GNDADC_0 at the balls, CAP 100nF 10% 16V X7R 0402 | passive | UG480 Figure 6-1 note 1 |
 | C220 | CAP | 47 µF | VCCO_0 at U301 L6, CAP 47uF 20% 10V X5R 1206 | passive | UG483 Table 2-2 bank 0 column, power_tree.md 2 |
 | R201 | RES | 12 kΩ | U201 REF to GND, RES 12k 1% 0402 | passive | FT_000061 Table 3.3, p.27 |
@@ -70,11 +73,11 @@ Page numbers are PDF pages. For FT_000061, UG470, UG480, UG483 and DS593 the PDF
 | R215 | RES | 2.2 kΩ | FCS_B pullup, RES 2.2k 1% 0402 | passive | UG470 Table 2-4 (4.7 kΩ or less) |
 | R216, R217 | RES | 4.7 kΩ | D02 and D03 pullups, RES 4.7k 1% 0402 | passive | UG470 Table 2-4, Figure 2-14 |
 | R218 | RES | 10 kΩ | FTDI_RXD pullup, RES 10k 1% 0402 | passive | Calculation 5 |
-| R219 | RES | 10 kΩ | ADBUS4 pullup, VCCO_TAG_ON high, RES 10k 1% 0402 | passive | Trenz, JTAG section |
+| R219 | RES | 10 kΩ | ADBUS4 pullup, VCCO_TAG_ON high, RES 10k 1% 0402 | passive | Trenz and Ethereal Wake, JTAG section |
 
 50 parts. The one new part number is the ferrite bead, Sunlord GZ1608D601TF (C1002), a JLCPCB Basic part with 787,684 in stock on 2026-12-21. The GZ sheet (p.3) rates it 600 Ω at 100 MHz, 0.45 Ω maximum DC resistance and 200 mA. Its footprint SUNLORD_GZ1608_0603 is recorded in `H_config_parts.json`. Sunlord's Table 4-1 (GZ10130000 p.3) gives the gap, land length and land width each as 0.60 to 0.80 mm, and the footprint uses the middle of each range, 0.70 mm. SW201, D201, FB201 and FB202 are approved and listed in parts.csv.
 
-The passives match rows of `passives.csv`. That catalogue has no 3.3 µF, no 2.4 kΩ and no 470 nF X7R in 0402, so C202, R215 and C218 use the nearest catalogue parts that still meet their sources, as explained below.
+The passives match rows of `passives.csv`. The catalogue now also lists a 3.3 µF part (C51412), a 2.4 kΩ part (C25882) and a 470 nF X7R part in 0402 (C471404). C202, R215 and C218 keep the parts they were drawn with, because those still meet their sources, as explained below.
 
 Pin numbers come only from the phase 3 pin tables. Bank 0 balls come from `xc7a35tftg256pkg.txt` through `symbols_fpga.build()`, and bank 0 has a single VCCO_0 ball, L6.
 
@@ -115,9 +118,17 @@ U202 follows Figure 7.1 (p.55), which draws this exact 93LC56BT-I/OT. EECS (63) 
 
 UG908 says program_ftdi makes channel A the USB to JTAG interface of an FT2232H and leaves the other channel as a UART. FT_000061 Table 3.9 (p.14) maps MPSSE channel A to ADBUS0 TCK out, ADBUS1 TDI out, ADBUS2 TDO in and ADBUS3 TMS out. These four lines run through R207 to R210 to the shared nets JTAG_TCK, JTAG_TDI, JTAG_TDO and JTAG_TMS, which reach U301 bank 0 (TCK L7, TDI N7, TDO N8, TMS M7) and J202 (TMS 4, TCK 6, TDO 8, TDI 10, DS593 Figure 14, p.15).
 
-The series resistors exist because two masters can reach the same pins. The AMD cable tristates its drivers between operations behind 30.1 Ω and 20 kΩ pullups (DS593 p.20). In MPSSE mode the FT2232H drives TCK, TDI and TMS as outputs (Table 3.9), and with a blank EEPROM channel A starts as a UART whose TXD and RTS# outputs land on TCK and TDO (Table 3.5, p.11, and Section 4.2, p.27). Without resistors either case puts two push pull drivers against each other. DS593 Figure 16 (p.17) shows AMD's other answer, multiplexers switched by the cable's PGND pin, which needs a new part. The resistors sit at U201 so the FPGA and header side of each line stays strong. With 220 Ω the contention current stays below 14 mA and the cable can always pull a line low against the FT2232H. It can pull a line high in typical conditions but not in every worst case, and the FPGA's TDO meets the cable's low threshold only in typical conditions while U202 is blank (Calculation 2). So the resistors protect the drivers in a clash, and the working rule is to close the FT2232H's channel A in Vivado before using a cable on J202. They also slow the edges, which with the FPGA and FT2232H timing limits TCK to 15 MHz or less, and to 10 MHz or less while an idle cable hangs on J202. No external JTAG pullups are added, because TCK, TMS, TDI and TDO have internal pullups (UG470 Table 3-1, p.64) and UG470 asks for 10 kΩ only on buffered lines (Table 2-4, p.20).
+The series resistors exist because two masters can reach the same pins. The AMD cable tristates its drivers between operations behind 30.1 Ω and 20 kΩ pullups (DS593 p.20). In MPSSE mode the FT2232H drives TCK, TDI and TMS as outputs (Table 3.9), and with a blank EEPROM channel A starts as a UART whose TXD and RTS# outputs land on TCK and TDO (Table 3.5, p.11, and Section 4.2, p.27). Without resistors either case puts two push pull drivers against each other. DS593 Figure 16 (p.17) shows AMD's other answer, multiplexers switched by the cable's PGND pin, which needs a new part. The resistors sit at U201 so the FPGA and header side of each line stays strong. With 220 Ω the contention current stays below 14 mA and the cable can always pull a line low against the FT2232H. It can pull a line high in typical conditions but not in every worst case. The 330 Ω of R209 keeps the FPGA's TDO below the cable's low threshold even if ADBUS2 drives high (Calculation 2). So the resistors protect the drivers in a clash, and the working rule is to close the FT2232H's channel A in Vivado before using a cable on J202. They also slow the edges, which with the FPGA and FT2232H timing limits TCK to 15 MHz or less, and to 10 MHz or less while an idle cable hangs on J202. No external JTAG pullups are added, because TCK, TMS, TDI and TDO have internal pullups (UG470 Table 3-1, p.64) and UG470 asks for 10 kΩ only on buffered lines (Table 2-4, p.20).
 
-UG908 also asks for FTDI connectivity "including ADBUS0-7" to match the VCK190 schematic XTP610. That download returned an empty archive without an AMD account, so XTP610 is still unread (open question 1). The best substitute found is a third party page. The Trenz wiki describes FTDI devices that carry AMD's cable EEPROM, and it says ADBUS4 is VCCO_TAG_ON, an input that must be high or floating to enable JTAG, and ADBUS6 is FTDI_PROG_B, an optional output. It measured a floating ADBUS4 at only about 2.5 V against the 2.0 V input threshold. R219 therefore pulls ADBUS4 to +3V3 with 10 kΩ. The pin's leakage of about 10 µA (FT_000061 Table 5.3) drops 0.1 V on it, so ADBUS4 sits at 3.1 V or more. With a blank U202 the same pin is the DTR# output (Table 3.5), which sinks only 0.34 mA through R219. ADBUS5, ADBUS6 and ADBUS7 stay open.
+UG908 also asks for FTDI connectivity "including ADBUS0-7" to match the VCK190 schematic XTP610. AMD's XTP610 download stays an empty archive even with a signed in account (tried twice on December 21, 2026), so the pins were settled from other sources.
+
+* Ethereal Wake tabulates the FTDI pins of AMD's KR260, KV260, SP701, VCK190, VCU128 and ZCU216. ADBUS4 is VCCO_ON, an input that is high when the target is powered. ADBUS5 is OE_B, an optional active low output enable for level shifters. ADBUS6 is POR_B and ADBUS7 is SRST_B, resets for processor devices that stay open for plain FPGAs. For the VCK190 it lists only VCCO_ON and POR_B as used.
+* UG1366 confirms the POR_B part. It names the FTDI chip U20, an FT4232HL, as one source of POR_B, and its port table gives port AD to the JTAG chain.
+* The Trenz wiki describes FTDI devices that carry AMD's cable EEPROM and is consistent with this on ADBUS4 and ADBUS6. It calls ADBUS4 VCCO_TAG_ON, an input that must be high or floating to enable JTAG, and ADBUS6 FTDI_PROG_B, an optional output. It does not mention ADBUS5 or ADBUS7.
+
+The sheet matches this for an FPGA without a processor. ADBUS4 is tied high to +3V3, which is VCCO_0, and ADBUS5, ADBUS6 and ADBUS7 stay open. The use of ADBUS4 rests on two agreeing third party sources, and that of ADBUS5 and ADBUS7 on Ethereal Wake alone. None of the three rests on AMD's schematic itself.
+
+Trenz measured a floating ADBUS4 at only about 2.5 V against the 2.0 V input threshold. R219 therefore pulls ADBUS4 to +3V3 with 10 kΩ. The pin's leakage of about 10 µA (FT_000061 Table 5.3) drops 0.1 V on it, so ADBUS4 sits at 3.08 V or more. With a blank U202 the same pin is the DTR# output (Table 3.5), which sinks only 0.35 mA through R219.
 
 J202 VREF (pin 2) goes straight to +3V3, the bank 0 supply. DS593 p.20 says VREF must be a regulated voltage with no current limiting resistor in series, and the cable powers its buffers from it. Pins 3, 5, 7, 9 and 11 are GND (DS593 Figure 15 note 2). PGND (13) is an optional open drain signal and HALT/INIT/WP (14) is not used for 7 series JTAG, so both stay open with pins 1 and 12, as the pin table records.
 
@@ -129,14 +140,14 @@ Channel B in RS232 mode puts TXD on BDBUS0 (38) as an output and RXD on BDBUS1 (
 
 * M[2:0] = 001 selects master SPI for x1, x2 and x4 (UG470 Table 2-2, p.18). M0 (M9) goes to +3V3, M1 (M10) and M2 (M11) to GND, directly as Figure 2-14 shows and Table 2-4 (p.20) allows.
 * CFGBVS (E7) goes to VCCO_0. Table 2-4 (p.20) and UG475 Table 1-12 (p.22) require this when VCCO_0 is 2.5 V or 3.3 V. Bank 14 also runs at 3.3 V, which Table 2-4 asks for when its configuration pins are used.
-* VCCO_0 (L6) is +3V3 with its own 47 µF, C220. UG483 Table 2-2 (p.15) gives bank 0 of the XC7A35T in FTG256 a separate column with one 47 µF and no smaller capacitors, and power_tree.md section 2 follows that strict reading. UG483 Table 2-5 (p.19) asks for X7R or X5R at 6.3 V or more and allows a body smaller than its 1210, so the 0805 catalogue part fits. A 6.3 V X5R part loses capacitance at 3.3 V, a loss UG483 does not mention, and its ESR was not checked against the 1 to 40 mΩ of Table 2-5.
+* VCCO_0 (L6) is +3V3 with its own 47 µF, C220. UG483 Table 2-2 (p.15) gives bank 0 of the XC7A35T in FTG256 a separate column with one 47 µF and no smaller capacitors, and power_tree.md section 2 follows that strict reading. UG483 Table 2-5 (p.19) asks for X7R or X5R at 6.3 V or more and allows a body smaller than its 1210, so the CL31A476MPHNNNE fits, an X5R part rated 10 V in 1206. It still loses about 43 percent of its capacitance at 3.3 V (03_FPGA_Banks.md, Calculation 6), a loss UG483 does not mention, and its ESR was not checked against the 1 to 40 mΩ of Table 2-5.
 * VCCBATT (F8) goes to GND. The AES key battery is not used, and UG470 Table 2-4 (p.28), UG470 Table 5-7 (p.80) and DS181 Table 2 note 9 (p.3) allow GND or VCCAUX. Figure 2-14 shows GND.
 
 ### PROGRAM_B, INIT_B, DONE
 
 * PROGRAM_B (L9) has R211, 4.7 kΩ to VCCO_0 (Table 2-4, p.21, asks for 4.7 kΩ or less). Table 2-4 also recommends a push button to GND, which is SW201.
 * INIT_B (K10) has R212, 4.7 kΩ to VCCO_0 (Table 2-4, p.21, 4.7 kΩ or less).
-* DONE (H10) has R213, 330 Ω to VCCO_0 as in Figure 2-14 (p.51). Table 2-4 (p.22) says DONE has an internal pullup of about 10 kΩ and that the external 330 Ω circuit may still be used. D201 with R214 hangs from DONE to GND, so it lights only after the FPGA releases DONE. R213 and R214 in series set the LED current, and DONE then sits at the LED voltage plus the drop on R214, well above VIH (Calculation 3). While DONE is low the FPGA sinks 10.4 mA, inside the 12 mA drive of its dedicated outputs (UG470 p.17), and the LED is dark.
+* DONE (H10) has R213, 330 Ω to VCCO_0 as in Figure 2-14 (p.51). Table 2-4 (p.22) says DONE has an internal pullup of about 10 kΩ and that the external 330 Ω circuit may still be used. D201 with R214 hangs from DONE to GND, so it lights only after the FPGA releases DONE. R213 and R214 in series set the LED current, and DONE then sits at the LED voltage plus the drop on R214, well above VIH (Calculation 3). While DONE is low the FPGA sinks 10.5 mA, inside the 12 mA drive of its dedicated outputs (UG470 p.17), and the LED is dark.
 
 ### Flash
 
@@ -151,7 +162,7 @@ U203 is wired as Figure 2-14 (p.51) and Table 2-4 (pp.24 to 27) describe.
 | D02 | K15, FPGA sheet | /WP IO2 (3) | QSPI_DQ2 | R216 4.7 kΩ to +3V3 |
 | D03 | K16, FPGA sheet | /HOLD IO3 (7) | QSPI_DQ3 | R217 4.7 kΩ to +3V3 |
 
-Table 2-4 asks for 4.7 kΩ or less on FCS_B (p.27) and exactly 4.7 kΩ on D02 and D03 (p.26), all to VCCO_14. Figure 2-14 draws 2.4 kΩ on FCS_B. R215 is 2.2 kΩ, which meets the table and is the nearest value in the parts catalogue. VCCO_14 is the same +3V3 rail. The FCS_B pullup also keeps /CS tracking VCC at power up, as W25Q128JV pp.10 and 13 ask. UG470 (p.53, Power-on Sequence Precautions) wants the flash ready before the FPGA sends its read command, and that holds here because both run from +3V3 and the FPGA waits at least 10 ms after power up (DS181 Table 66 TPOR, p.58) while the flash needs only 20 µs after its supply is valid (W25Q128JV tVSL, PDF p.62). The IQ part ships with QE fixed at 1, so pins 3 and 7 work as IO2 and IO3 (design log, Phase 1 item 3). The datasheet gives no decoupling value, so C217 is the usual 100 nF at VCC (open question 3). UG470 Figure 2-14 notes 4 and 6 say CCLK may need termination and the flash data lines may need series resistors, both decided by simulation. The decision is to fit neither and to keep these traces short, as the layout notes say.
+Table 2-4 asks for 4.7 kΩ or less on FCS_B (p.27) and exactly 4.7 kΩ on D02 and D03 (p.26), all to VCCO_14. Figure 2-14 draws 2.4 kΩ on FCS_B. R215 is 2.2 kΩ, which meets the table and is close to the figure. VCCO_14 is the same +3V3 rail. The FCS_B pullup also keeps /CS tracking VCC at power up, as W25Q128JV pp.10 and 13 ask. UG470 (p.53, Power-on Sequence Precautions) wants the flash ready before the FPGA sends its read command, and that holds here because both run from +3V3 and the FPGA waits at least 10 ms after power up (DS181 Table 66 TPOR, p.58) while the flash needs only 20 µs after its supply is valid (W25Q128JV tVSL, PDF p.62). The IQ part ships with QE fixed at 1, so pins 3 and 7 work as IO2 and IO3 (design log, Phase 1 item 3). The datasheet gives no decoupling value, so C217 is the usual 100 nF at VCC (open question 3). UG470 Figure 2-14 notes 4 and 6 say CCLK may need termination and the flash data lines may need series resistors, both decided by simulation. The decision is to fit neither and to keep these traces short, as the layout notes say.
 
 ### PUDC_B high during configuration
 
@@ -194,28 +205,30 @@ Hosonic gives no motional capacitance, so the pulling in ppm per pF cannot be co
 
 ### 2. JTAG series resistors
 
-The board values are 3.418 V at most and 3.307 V nominal on +3V3 (power_tree.md section 2). The FPGA inputs need 0.8 V or less for a low and 2.0 V or more for a high (DS181 Table 8, p.9). The FT2232H inputs have the same two limits (FT_000061 Table 5.3, p.48).
+The board values on +3V3 are 3.182 V at least, 3.307 V nominal and 3.456 V at most, with the converter's power save mode counted (power_tree.md section 2). The FPGA inputs need 0.8 V or less for a low and 2.0 V or more for a high (DS181 Table 8, p.9). The FT2232H inputs have the same two limits (FT_000061 Table 5.3, p.48).
 
 **Cable output.** DS593 Table 9 (p.33) gives the Platform Cable USB II a VOL of 0.40 V at most at 16 mA and a VOH of 2.25 V at least at 8 mA, both at a VREF of 3.3 V. The table does not say where on the output they apply. The cable's own 30.1 Ω resistor (p.20 and Figure 20) drops 0.48 V at 16 mA, more than the whole VOL limit, so the limits must describe the buffer before that resistor. That makes the cable's source resistance at most 0.40 V / 16 mA + 30.1 Ω = 55 Ω for a low and (3.3 − 2.25) V / 8 mA + 30.1 Ω = 161 Ω for a high.
 
 | Clash on TCK, TDI or TMS | Formula | Level at the FPGA | Margin |
 |---|---|---|---|
-| Cable low against an ideal FT2232H high | 3.418 × 55.1 / 275.1 | 0.69 V | 0.11 V below VIL |
+| Cable low against an ideal FT2232H high | 3.456 × 55.1 / 275.1 | 0.69 V | 0.11 V below VIL |
 | Cable high against an FT2232H low at its 4 mA setting, typical 90 Ω | 3.3 × 310 / 471 | 2.17 V | 0.17 V above VIH |
 | Cable high against an FT2232H low at its 16 mA setting, typical 35 Ω | 3.3 × 255 / 416 | 2.02 V | 0.02 V above VIH |
 | Cable high against an ideal FT2232H low | 3.3 × 220 / 381 | 1.90 V | 0.10 V below VIH, not a valid high |
 
-The largest contention current is 3.418 V / 250.1 Ω = 13.7 mA even with a perfect cable driver. That is under the FT2232H's 16 mA drive setting and the cable's 24 mA absolute maximum (DS593 Table 7, p.33). So the drivers are safe in every case, but a cable high against a strongly driven FT2232H low is not guaranteed on paper. With a blank U202 only the first row applies to TCK, because UART TXD idles high there.
+The largest contention current is 3.456 V / 250.1 Ω = 13.8 mA even with a perfect cable driver. That is under the FT2232H's 16 mA drive setting and the cable's 24 mA absolute maximum (DS593 Table 7, p.33). So the drivers are safe in every case, but a cable high against a strongly driven FT2232H low is not guaranteed on paper. With +3V3 at its low end of 3.182 V the 16 mA row falls to 1.95 V, under VIH, and the 4 mA row to 2.09 V. AMD's EEPROM script sets 4 mA (ftdieeprom.tcl), and the rule to close channel A before using a cable already covers this case. With a blank U202 only the first row applies to TCK, because UART TXD idles high there.
 
 **TDO with U202 blank and a cable on J202.** ADBUS2 is then the RTS# output and can drive high against a low TDO through R209. DS181 Table 8 and UG470 p.17 give the FPGA's 12 mA driver a VOL of 0.40 V at most, so at most 33 Ω. The cable adds its 20 kΩ pullup. DS593 Table 9 asks for 0.45 V or less for a low and 1.35 V or more for a high.
 
 | RTS# state | TDO level at the cable | Against DS593 Table 9 |
 |---|---|---|
-| High, ideal FT2232H driver, FPGA at its VOL limit | 0.454 V at 13.5 mA | At the 0.45 V limit, no margin |
-| High, typical FT2232H output, 80 Ω from its 3.14 V at 2 mA | 0.35 V at 10.2 mA | 0.10 V of margin |
-| Low, FPGA driving high from 3.196 V | 2.78 V | 1.4 V of margin |
+| High, ideal FT2232H driver, FPGA at its VOL limit | 0.32 V at 9.5 mA | 0.13 V of margin |
+| High, typical FT2232H output, 80 Ω from its 3.14 V at 2 mA | 0.27 V at 7.8 mA | 0.18 V of margin |
+| Low, FPGA driving high from 3.182 V | 2.89 V | 1.5 V of margin |
 
-So the header should work before U202 is written, with little margin in the first case. Writing U202 removes the conflict, because ADBUS2 is an input in MPSSE mode. R209 is therefore 330 Ω since December 21, 2026, which lowers the first row to 0.32 V and costs about 1.6 ns on TDO.
+R209 was 220 Ω at first, which put the first row at 0.46 V, just over the limit. It is 330 Ω since December 21, 2026, which costs about 1.6 ns on TDO, and the header should work before U202 is written.
+
+**TDO with U202 written.** Writing U202 does not make ADBUS2 an MPSSE input. A driver command enables MPSSE (FT_000061 Section 4.6, p.34), and it is not among the EEPROM options of Section 7 (p.55). AMD's program_ftdi sets channel A to FIFO mode and channel B to a virtual COM port (ftdieeprom.tcl, IFAIsFifo7 1 and BIsVCP7 1). Until a program enables MPSSE, ADBUS2 is then FIFO data bit D2, which is normally an input and drives only while RD# is low (Table 3.7, p.12). RD# is ACBUS2 (28), which is open on this board, and Table 3.1 (p.9) marks no internal pullup on it in FIFO mode. So a conflict is unlikely with U202 written but not excluded, and the 330 Ω of R209 covers it as in the table above.
 
 **TCK speed.** The FT2232H's 30 MHz MPSSE maximum is out of reach. The FPGA changes TDO on the falling edge of TCK and the FT2232H samples it on the next rising edge, so one half period must hold the whole round trip.
 
@@ -239,17 +252,17 @@ TCK is therefore set to 15 MHz or less. DS593 gives no capacitance for the cable
 |---|---|---|
 | VF at 5 mA | 2.6 to 3.1 V in bins, ±0.05 V | KENTO p.4 |
 | Typical VF at 1 to 2 mA | about 2.4 to 2.5 V | KENTO p.5 curve |
-| VCCO_0 | 3.196 to 3.418 V, 3.307 V nominal | power_tree.md section 2 |
+| VCCO_0 | 3.182 to 3.456 V, 3.307 V nominal | power_tree.md section 2 |
 | LVCMOS33 VIH | 2.0 V | DS181 Table 8, p.9 |
 
 * LED current I = (VCCO_0 − VF) / (330 + 150) Ω. With a typical 2.45 V it is (3.307 − 2.45) / 480 = 1.8 mA.
 * DONE voltage = VF + 150 Ω × I, which is always above VF. Typically 2.45 + 0.27 = 2.72 V. At the lowest supply and a low 2.3 V forward voltage it is still 2.58 V, so DONE reads high with more than 0.5 V of margin.
 * In the highest VF bin the LED drops about 2.85 V at 1 mA, which gives about 0.95 mA. The KENTO curve (p.5) puts 1 mA near a quarter of the 5 mA intensity, so the dimmest part still gives roughly 50 mcd.
-* While DONE is low, R213 carries 3.418 / 330 = 10.4 mA and dissipates 35 mW, inside an 0402's 62.5 mW. The LED current is 30 mA maximum (KENTO p.3) and never approached.
+* While DONE is low, R213 carries 3.456 / 330 = 10.5 mA and dissipates 36 mW, inside an 0402's 62.5 mW. The LED current is 30 mA maximum (KENTO p.3) and never approached.
 
 ### 4. VPHY and VPLL filters
 
-The bead drops at most 60 mA × 0.45 Ω = 27 mV. From the 3.196 V worst case of +3V3, VPHY stays at 3.169 V or more, above the 3.0 V minimum of Table 5.4 (p.49).
+The bead drops at most 60 mA × 0.45 Ω = 27 mV. From the 3.182 V worst case of +3V3, VPHY stays at 3.155 V or more, above the 3.0 V minimum of Table 5.4 (p.49).
 
 The filter's resonance is mild, so it is accepted as drawn. An independent review estimated a Q of about 1 to 3, and Sunlord's own data agrees with it.
 
@@ -264,13 +277,13 @@ FTDI's Mini Module uses the same topology, a 600 Ω bead followed by 4.7 µF and
 
 The leakage is 15 µA for an FPGA pin (DS181 Table 3, p.3), 2 µA for a flash pin (W25Q128JV Section 9.4, PDF p.63) and 10 µA typical for a tristated FT2232H pin (FT_000061 Table 5.3, p.48).
 
-| Line | Drop on the pullup | Lowest level at 3.196 V | Needed high level |
+| Line | Drop on the pullup | Lowest level at 3.182 V | Needed high level |
 |---|---|---|---|
-| QSPI_CS_N | 17 µA × 2.2 kΩ = 0.04 V | 3.16 V | 2.24 V, 0.7 times VCC |
-| QSPI_DQ2, QSPI_DQ3 | 17 µA × 4.7 kΩ = 0.08 V | 3.12 V | 2.24 V |
-| FTDI_RXD | 25 µA × 10 kΩ = 0.25 V | 2.95 V | 2.0 V (FT_000061 Table 5.3) |
+| QSPI_CS_N | 17 µA × 2.2 kΩ = 0.04 V | 3.14 V | 2.23 V, 0.7 times VCC |
+| QSPI_DQ2, QSPI_DQ3 | 17 µA × 4.7 kΩ = 0.08 V | 3.10 V | 2.23 V |
+| FTDI_RXD | 25 µA × 10 kΩ = 0.25 V | 2.93 V | 2.0 V (FT_000061 Table 5.3) |
 
-FT_000061 gives no maximum for its leakage, so the FTDI_RXD row uses the typical figure and relies on almost 1 V of margin. Once configured, the FPGA sinks 3.418 V / 10 kΩ = 0.34 mA through R218 to send a low.
+FT_000061 gives no maximum for its leakage, so the FTDI_RXD row uses the typical figure and relies on almost 1 V of margin. Once configured, the FPGA sinks 3.456 V / 10 kΩ = 0.35 mA through R218 to send a low.
 
 ## Interface
 
@@ -310,7 +323,7 @@ Note for the Power sheet. C218 and C219 sit here at the XADC balls, so FB102's o
 * **12 MHz crystal.** Run a long MPSSE shift on channel A and measure the TCK frequency at J202 pin 6 with a counter accurate to about 1 ppm. The FT2232H makes its clocks from the crystal through its PLL (FT_000061 Sections 4.1 and 4.2, pp.26 and 27), so TCK carries the same ppm error. It must be within 30 ppm of its nominal value (Table 6.1, p.54). Do not probe OSCI or OSCO, because the probe adds load capacitance. If the frequency is high, raise C215 and C216, and if it is low, reduce them.
 * **EEPROM.** Run program_ftdi before expecting Vivado to list the FT2232H, and keep FT_PROG away from U202 afterwards. Trenz reports that Vivado lost the cable once the EEPROM was read back with FT_PROG and written again with the same configuration. UG908 disagrees in part, since it allows FT_PROG for changing the other channels. If the cable disappears, run program_ftdi again.
 * **TCK rate.** Set the FT2232H cable to 15 MHz or less in Vivado, and to 10 MHz or less while an idle cable is on J202. If the chain does not read back, lower the rate first, then check that ADBUS4 (U201 pin 21) reads near 3.3 V.
-* **Header.** Check that an AMD cable on J202 finds the FPGA with U202 still blank, and measure the TDO low level at J202 pin 8, which must be 0.45 V or less. Close channel A of the FT2232H in Vivado before using J202 once U202 is written.
+* **Header.** Check that an AMD cable on J202 finds the FPGA with U202 still blank, and measure the TDO low level at J202 pin 8, which must be 0.45 V or less. Repeat both with U202 written, after a power cycle and before Vivado opens channel A, because ADBUS2 is then a FIFO data pin and not an MPSSE input (Calculation 2). Close channel A of the FT2232H in Vivado before using J202.
 
 ## Decisions received on 2026-12-21
 
@@ -320,18 +333,18 @@ Note for the Power sheet. C218 and C219 sit here at the XADC balls, so FB102's o
 | VCCADC damping pair | On the Power sheet next to FB102 |
 | SW201, D201, FB201, FB202 | Approved and in parts.csv |
 | PUDC_B | High through a resistor on the FPGA sheet |
-| JTAG series resistors | 220 Ω stay |
+| JTAG series resistors | 220 Ω stay on TCK, TDI and TMS, and R209 on TDO is 330 Ω |
 | CCLK and flash data lines | No termination, short traces |
 | Crystal load capacitors | 33 pF stay, with the frequency check above |
-| ADBUS4 | 10 kΩ to +3V3 (R219) after the independent review, from the Trenz page |
-| ADBUS5 to ADBUS7 | Stay open, XTP610 question remains |
+| ADBUS4 | 10 kΩ to +3V3 (R219) after the independent review, from the Trenz page, which Ethereal Wake supports |
+| ADBUS5 to ADBUS7 | Stay open, settled without XTP610 (JTAG section) |
 | VPHY and VPLL filters | Accepted as drawn |
 | TCK rate | 15 MHz or less |
 
 ## Open questions
 
-1. **XTP610, open.** UG908 2025.2 asks that the FTDI connections "including ADBUS0-7" match the VCK190 schematic XTP610. The archive came back empty without an AMD login, so it was not read. ADBUS0 to ADBUS3 follow FT_000061 Table 3.9. ADBUS4 is pulled high and ADBUS5 to ADBUS7 are open on the word of the Trenz page, a third party source. ADBUS4 to ADBUS7 still have to be checked against it.
+1. **XTP610.** Closed on December 21, 2026. UG908 2025.2 asks that the FTDI connections "including ADBUS0-7" match the VCK190 schematic XTP610, and AMD's download stays empty even when signed in. ADBUS0 to ADBUS3 follow FT_000061 Table 3.9. ADBUS4 is pulled high on the word of two third party sources, and ADBUS5 to ADBUS7 are open, where UG1366 supports only the reset use of ADBUS6 (JTAG section).
 2. **USB series resistors.** FT_000061 Figures 6.1 to 6.4 connect DM and DP directly, while FTDI's Mini Module (FT_000114 Figure 5.1, R4 and R5) puts 10 Ω in each line. The sheet follows the datasheet. Adding the two resistors now would keep both options open.
-3. **Flash decoupling.** The W25Q128JV datasheet gives no capacitor value. C217 is 100 nF by convention.
+3. **Flash decoupling.** Settled on December 21, 2026. Winbond gives no value in the W25Q128JV datasheet or in AN0000009. Four outputs that switch the 30 pF test load take 0.41 nC, which moves 100 nF by 4 mV, so C217 is large enough for the edges. The bank 14 capacitors on +3V3 supply slower changes.
 4. **Wording conflicts, resolved here but not confirmed.** One sentence in FT_000061 Section 4.2 (p.27) says to connect VREGOUT to VREGIN, against Table 3.2 and Figures 6.1 to 6.4, and the sheet keeps VREGIN on +3V3. Figure 7.1 labels the EEPROM series resistor 2k where Table 3.4 says 2.2 kΩ, and 2.2 kΩ is used. UG480 Table 1-1 (p.8) sends VREFN to GND while p.63 and Figure 6-1 use GNDADC, and the sheet uses GNDADC as power_tree.md does.
 5. **R209 value.** Decided on December 21, 2026. R209 is 330 Ω, which gives 0.13 V of margin on TDO while U202 is blank and a cable is on J202 (Calculation 2).

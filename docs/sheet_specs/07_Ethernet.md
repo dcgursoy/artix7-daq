@@ -19,6 +19,7 @@ The sheet holds the gigabit Ethernet PHY U701 (Realtek RTL8211F-CG), its 25 MHz 
 | UG471 | 7 Series FPGAs SelectIO Resources User Guide v1.10, May 8, 2018 (printed page = PDF page) | docs.amd.com |
 | UG470 | 7 Series FPGAs Configuration User Guide v1.17, December 5, 2023 | not in this repository |
 | Linux driver | drivers/net/phy/realtek/realtek_main.c, torvalds/linux master, fetched December 21, 2026. Not a Realtek document | not in this repository |
+| UG908 | Vivado Programming and Debugging 2025.2, page "7 Series Bitstream Settings" | docs.amd.com, read December 21, 2026 |
 | UG475 | 7 Series FPGAs Packaging and Pinout v1.20, March 13, 2024 | not in this repository |
 | Abracon | ABMM crystal datasheet, revised 02.26.12, only to decode the crystal on the Digilent board | not in this repository |
 
@@ -41,7 +42,7 @@ Third party reference designs served only as cross checks and never override the
 | C707 | CAP | 100 nF 10 % 16 V X7R 0402 | Cout2 after L701 | catalog task | Rev 1.1 Figure 10, Rev 1.7 Section 9.1 |
 | C708 to C710 | CAP | 100 nF 10 % 16 V X7R 0402 | AVDD10 pins 3, 8 and 38 | catalog task | Reference designs |
 | C711 | CAP | 100 nF 10 % 16 V X7R 0402 | DVDD10 pin 21 | catalog task | Reference designs |
-| C712, C713 | CAP | 15 pF 5 % 50 V C0G 0402 | Crystal load capacitors | catalog task | Calculation 1, open question 2 |
+| C712, C713 | CAP | 18 pF 5 % 50 V C0G 0402 | Crystal load capacitors | Fenghua 0402CG180J500NT, C1549 in passives.csv | Calculation 1, open question 2 |
 | C714 | CAP | 100 nF 10 % 16 V X7R 0402 | J701 chip side centre taps to GND | catalog task | Radxa ROCK 3A, settled list |
 | R701 | RES | 2.49 kΩ 1 % 0402 | RSET to GND | catalog task | Reference designs, open question 1 |
 | R702 to R705 | RES | 4.7 kΩ 1 % 0402 | Straps pulled up (PHYAD0, TXDLY, RXDLY, CFG_EXT) | catalog task | Rev 1.7 Tables 10 and 11, Section 7.9 |
@@ -91,7 +92,7 @@ The strap pins are type LI, which Rev 1.7 defines as latched during power up or 
 
 Rev 1.7 documents no register that changes TXDLY or RXDLY after reset (Table 45, MIICR, PDF page 55, has only the in-band CRS bit). The Linux Realtek driver does change both on the RTL8211F. It writes page 0xd08 register 0x11 bit 8 for the TX delay and page 0xd08 register 0x15 bit 3 for the RX delay, and its messages name the RXD1 and RXD0 straps as the source of the starting value. Realtek marks bit 3 of register 0x15 as reserved, so this is undocumented and serves only as an escape at bring up. The straps set the intended values.
 
-The RX straps sit on the U701 side of the 22 Ω resistors, on nets PHY_RXC, PHY_RX_CTL and PHY_RXD0 to PHY_RXD3. The datasheet does not say at which instant of power up or reset they latch, so the levels must be right the whole time. PUDC_B is tied high to +3V3 on the FPGA sheet, which disables the FPGA's pull ups on every SelectIO pin after power up and during configuration (UG470 Table 2-4, page 22). U301 therefore adds only leakage before configuration ends (Calculation 5). After that the FPGA design must keep the six RGMII RX pins as inputs with no PULLUP or PULLDOWN constraint.
+The RX straps sit on the U701 side of the 22 Ω resistors, on nets PHY_RXC, PHY_RX_CTL and PHY_RXD0 to PHY_RXD3. The datasheet does not say at which instant of power up or reset they latch, so the levels must be right the whole time. PUDC_B is tied high to +3V3 on the FPGA sheet, which disables the FPGA's pull ups on every SelectIO pin after power up and during configuration (UG470 Table 2-4, page 22). U301 therefore adds only leakage before configuration ends (Calculation 5). After that the FPGA design must keep the six RGMII RX pins as inputs with no PULLUP or PULLDOWN constraint. Vivado's default pulldown on unused pins (UG908, BITSTREAM.CONFIG.UNUSEDPIN) draws 68 to 330 µA (DS181 Table 3) and could change the straps in a test bitstream without these ports, so the project's constraint file sets it to PULLNONE.
 
 ### RGMII series resistors
 
@@ -139,7 +140,7 @@ RSET pin 39 goes to GND through R701, 2.49 kΩ 1 %. Realtek's own documents give
 
 ### Crystal
 
-Y701 pin 1 (Lucki's input terminal) goes to XTAL_IN pin 36 and pin 3 to XTAL_OUT pin 37 through R722. Each crystal terminal has a 15 pF C0G capacitor to GND (Calculation 1). R722 is a 0 Ω position. If the drive level turns out too high at bring up, a real value goes there, as FriendlyElec does with 100 Ω. C713 stays on the crystal side of R722 so that a fitted value limits what the pin can push into the crystal. ROCK 3A fits 22 Ω in the same place. Pins 2 and 4 go to GND. Against Table 56 (PDF page 62), the Lucki sheet states fundamental mode, ±10 ppm, ±20 ppm over temperature and ±2 ppm per year, ±32 ppm in all against ±50 ppm. It prints ESR 20 Ω without the word maximum, against the 50 Ω limit. It does not state AT cut, which Table 56 asks for, and it does not fix the drive level rating (Calculation 2). So Y701 is not shown to meet every line of Table 56 (open question 4). CLKOUT pin 35 stays open, as Table 2 asks when the MAC does not use it. U301 runs on its own 100 MHz clock and RGMII carries its own clocks, so CLKOUT has no use here.
+Y701 pin 1 (Lucki's input terminal) goes to XTAL_IN pin 36 and pin 3 to XTAL_OUT pin 37 through R722. Each crystal terminal has an 18 pF C0G capacitor to GND (Calculation 1). R722 is a 0 Ω position. If the drive level turns out too high at bring up, a real value goes there, as FriendlyElec does with 100 Ω. C713 stays on the crystal side of R722 so that a fitted value limits what the pin can push into the crystal. ROCK 3A fits 22 Ω in the same place. Pins 2 and 4 go to GND. Against Table 56 (PDF page 62), the Lucki sheet states fundamental mode, ±10 ppm, ±20 ppm over temperature and ±2 ppm per year, ±32 ppm in all against ±50 ppm. It prints ESR 20 Ω without the word maximum, against the 50 Ω limit. It does not state AT cut, which Table 56 asks for, and it does not fix the drive level rating (Calculation 2). So Y701 is not shown to meet every line of Table 56 (open question 4). CLKOUT pin 35 stays open, as Table 2 asks when the MAC does not use it. U301 runs on its own 100 MHz clock and RGMII carries its own clocks, so CLKOUT has no use here.
 
 ### MDI and J701
 
@@ -167,28 +168,37 @@ CL is 12 pF (Lucki sheet). Rev 1.7 and Rev 1.1 give no XTAL pin capacitance, so 
 
 Radxa ROCK 3A fits the same 8.2 pF as the ROCK 4D, but its schematic does not state the crystal's CL, so it is left out. ROCK64 fits 12 pF without a stated CL.
 
-The first two agree on about 9.4 pF per pin. With that value C = 2 × 12 − 9.4 = 14.6 pF, and the nearest E12 value is 15 pF, which gives CL = (15 + 9.4) / 2 = 12.2 pF. The NanoPi reading would give C = 23 pF (22 pF). The sheet uses 15 pF (confirmed Dec 21, 2026) and open question 2 carries the check at bring up.
+The references imply 1.0 to 9.8 pF per pin. The first two agree on about 9.4 pF, which alone would lead to 15 pF, but the ROCK 4D reading is weak because that crystal is not fitted. The NanoPi reading alone would lead to 22 pF. So the capacitor is chosen for the whole range.
+
+| C712 and C713 | CL at Cpar = 1.0 pF | CL at Cpar = 9.8 pF | Largest error against 12 pF |
+|---|---|---|---|
+| 15 pF | 8.0 pF | 12.4 pF | 4.0 pF low |
+| 18 pF | 9.5 pF | 13.9 pF | 2.5 pF low |
+
+The sheet uses 18 pF (changed from 15 pF on Dec 21, 2026). It stays within 2.5 pF of the 12 pF either way, and the low side matters more because the pulling per pF grows as the load falls. Open question 2 carries the check at bring up.
 
 Frequency budget. Table 56 allows ±50 ppm including first year aging, the load capacitors and layout (Note 3). Y701 uses ±10 ppm at 25 °C, ±20 ppm over temperature and ±2 ppm in the first year, so ±32 ppm, which leaves 18 ppm for the capacitor and layout error. Lucki gives no motional capacitance, so the pulling per pF cannot be computed. The first board should be checked at CLKOUT pin 35, which runs by default (PHYCR2 bit 0 = 1, Page 0xa43 Register 25, PDF page 52), with a frequency counter before U301 turns it off. The pin has no trace or test pad, so the probe has to touch the pin itself.
 
 ### 2. Crystal drive level estimate
 
-The current through the crystal is the current that the XTAL_IN pin voltage drives through the capacitance on that pin, because the pin itself takes almost none. That capacitance is C712 plus Cpar, 15 + 9.4 = 24.4 pF (Calculation 1). The first draft used C0 + CL, about half of this, and came out too low.
+The current through the crystal is the current that the XTAL_IN pin voltage drives through the capacitance on that pin, because the pin itself takes almost none. That capacitance is C712 plus Cpar. With the 9.4 pF of the first two references, near the top of the range, it is 18 + 9.4 = 27.4 pF (Calculation 1). The first draft used C0 + CL, about half of this, and came out too low.
 
-I = 2π × 25 MHz × 24.4 pF × Vrms = 3.83 mA per volt rms, and DL = ESR × I².
+I = 2π × 25 MHz × 27.4 pF × Vrms = 4.30 mA per volt rms, and DL = ESR × I².
 
 Table 56 gives the crystal output levels as at least 1.4 V high and at most 0.4 V low, so the swing is at least 1.0 Vpp. Realtek gives no maximum, and 3.3 Vpp is taken as the ceiling. Both ends assume the same swing on XTAL_IN and XTAL_OUT.
 
 | Swing | Vrms | Current | DL at 20 Ω | DL if 20 Ω is the motional resistance and C0 is 2 pF |
 |---|---|---|---|---|
-| 1.0 Vpp | 0.354 V | 1.36 mA | 37 µW | 50 µW |
-| 3.3 Vpp | 1.167 V | 4.47 mA | 400 µW | 540 µW |
+| 1.0 Vpp | 0.354 V | 1.52 mA | 46 µW | 61 µW |
+| 3.3 Vpp | 1.167 V | 5.02 mA | 504 µW | 662 µW |
 
-The last column multiplies by (1 + C0 / CL)² = (1 + 2 / 12.2)² = 1.36, since the shunt capacitance raises the current in the quartz itself. Lucki does not say which resistance its 20 Ω is, and 2 pF is its maximum for C0.
+The last column multiplies by (1 + C0 / CL)² = (1 + 2 / 13.7)² = 1.31, since the shunt capacitance raises the current in the quartz itself. Lucki does not say which resistance its 20 Ω is, and 2 pF is its maximum for C0.
 
 Lucki offers 10, 100 or 300 µW without saying which applies to L327S250L11L. The upper end exceeds all three. Table 56 also lists 0.5 mW under the heading Crystal Requirements, which can be read as the most the PHY delivers or as the level the crystal must tolerate. Under the second reading none of Lucki's listed ratings would be enough.
 
-R722 is the place to lower the drive. ROCK 3A fits 22 Ω there and NanoPi R5S 100 Ω. The capacitance of the C713 node has a reactance of 261 Ω at 25 MHz, so values that small may change the drive only a little. The final value has to come from a measurement (open question 3).
+The change to 18 pF is a trade. It raises the estimated drive by 26 percent, and the upper end now passes the 0.5 mW of Table 56, just barely at 504 µW and by about a third at 662 µW. With 15 pF the figure with shunt capacitance was already above it at 540 µW, and the crystal load could fall 4 pF low, which risked the frequency limit. Both estimates assume the full 3.3 V swing at the pin, which Realtek does not state. R722 is there to cut the drive after a measurement on the first board.
+
+R722 is the place to lower the drive. ROCK 3A fits 22 Ω there and NanoPi R5S 100 Ω. The capacitance of the C713 node has a reactance of 232 Ω at 25 MHz, so values that small may change the drive only a little. The final value has to come from a measurement (open question 3).
 
 ### 3. Supply capacitance
 
@@ -202,10 +212,10 @@ L701 is rated 3.1 A at 10 percent drop with 15 mΩ DCR (power_tree.md 2), above 
 
 PHYRSTB must stay below the 0.8 V VIL of a 3.3 V input (Rev 1.7 Table 58, PDF page 63) while U301 is not yet configured. With PUDC_B high the FPGA's pull up is disabled (UG470 Table 2-4, page 22), so U301 adds at most its 15 µA leakage (DS181 Table 3, page 3). The other current comes from U701's internal pull up (Table 5, type I/PU). No Realtek revision on file gives its value, so the check solves for the smallest value that still works.
 
-Inputs are the +3V3 worst case of 3.418 V (power_tree.md 2) and R713 at plus 1 percent, 1.01 kΩ.
+Inputs are the +3V3 worst case of 3.456 V (power_tree.md 2, power save counted) and R713 at plus 1 percent, 1.01 kΩ.
 
 - Leakage alone gives 15 µA × 1.01 kΩ = 0.015 V.
-- At 0.8 V the resistor sinks 792 µA. Less 15 µA of leakage, 777 µA is left for the internal pull up, which then has 2.618 V across it. The limit is 2.618 V / 777 µA = 3.4 kΩ.
+- At 0.8 V the resistor sinks 792 µA. Less 15 µA of leakage, 777 µA is left for the internal pull up, which then has 2.656 V across it. The limit is 2.656 V / 777 µA = 3.4 kΩ.
 
 So 1 kΩ keeps the pin low for any internal pull up above 3.4 kΩ, far below what an integrated pull up would be. 4.7 kΩ would need the pull up to be above 17 kΩ, and Realtek publishes no value, so I kept 1 kΩ on December 21, 2026. PHY_RST_N is still measured on the first board with U301 unconfigured.
 
@@ -274,8 +284,8 @@ The names and directions match interface.py exactly and every port reaches a U70
 ## Open questions
 
 1. **RSET value.** Rev 1.1, Rev 1.4 and Rev 1.7 name pin 39 but give no value anywhere, including their application diagrams. Six reference boards use 2.49 kΩ, and the sheet uses 2.49 kΩ 1 %. It should be confirmed against Realtek's own reference schematic, which is not on disk.
-2. **Crystal frequency.** 15 pF is kept. Digilent Arty Z7 (fitted) and Radxa ROCK 4D (a crystal option that board does not fit) imply about 9.4 pF of parasitic capacitance per pin and lead to 15 pF. FriendlyElec NanoPi R5S (fitted) implies about 1 pF and would lead to 22 pF. Only 18 ppm of the 50 ppm budget is left, so the frequency has to be measured on the first board.
-3. **Crystal drive level.** Calculation 2 puts the drive between about 37 and 400 µW, and up to about 540 µW with the shunt capacitance counted. Lucki lists 10, 100 or 300 µW without saying which applies, and Table 56 can be read as asking for a crystal that tolerates 0.5 mW. Ask Lucki for the rating, measure the drive on the first board, then set R722.
+2. **Crystal frequency.** C712 and C713 are 18 pF since December 21, 2026. The references imply 1.0 to 9.8 pF of parasitic capacitance per pin, so the crystal sees 9.5 to 13.9 pF against its 12 pF (Calculation 1). Only 18 ppm of the 50 ppm budget is left, so the frequency has to be measured on the first board.
+3. **Crystal drive level.** Calculation 2 puts the drive between about 46 and 504 µW, and up to about 662 µW with the shunt capacitance counted, so the upper end passes 0.5 mW. Lucki lists 10, 100 or 300 µW without saying which applies, and Table 56 can be read as asking for a crystal that tolerates 0.5 mW. Ask Lucki for the rating, measure the drive on the first board, then set R722.
 4. **Lucki sheet gaps.** The sheet does not state AT cut and does not call the 20 Ω a maximum. A related Lucki sheet (L327S250V11L, noted in F_xtal25.json) lists 20 Ω as the maximum, but it is another part number. Ask Lucki together with question 3.
 5. **RGMII series value.** 22 Ω is to be checked again when the layout gives the U701 to U301 trace lengths.
 
@@ -287,7 +297,8 @@ I made these decisions after the first draft of this sheet.
 - A 0 Ω position in series with XTAL_OUT.
 - PUDC_B tied high to +3V3 on the FPGA sheet. R713 stays at 1 kΩ (see Calculation 4).
 - C715, 4.7 µF at DVDD_RG, added after the independent review.
-- C714 stays at 100 nF, J701 pin 10 and the shield go to GND, and C712 and C713 stay at 15 pF.
+- C714 stays at 100 nF, and J701 pin 10 and the shield go to GND.
+- C712 and C713 go from 15 pF to 18 pF, which centers the crystal load better over the range of parasitic capacitance (Calculation 1).
 
 AVDD33 has no ferrite bead. Digilent fits one, but Realtek does not ask for it.
 

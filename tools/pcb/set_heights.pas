@@ -48,6 +48,7 @@ Map.Add('NEXPERIA_SOT23=1.100');
 Map.Add('MURATA_LQW18A_0603=1.000');
 Map.Add('SUNLORD_GZ1608_0603=0.950');
 Map.Add('JSCJ_SOD123=1.250');
+Map.Add('TI_DBV0006A_SOT23_6=1.450');
 n := 0;
 for i := 0 to Map.Count - 1 do
 begin

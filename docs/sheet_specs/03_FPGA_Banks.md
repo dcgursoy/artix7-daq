@@ -21,7 +21,7 @@ The generator reads every I/O net from the pin plan, so the plan and the schemat
 | UG483 | AMD 7 Series PCB Design v1.14, May 21, 2019 | Decoupling (Table 2-2, p.15, Table 2-5, p.19 and p.20), VREF capacitors (p.36) |
 | DS181 | AMD Artix 7 data sheet v1.27.1, July 3, 2024 | Levels and limits (Tables 1, 2, 3, 8, 11 and 16) |
 | Rev. P | Micron 4Gb DDR3L SDRAM Rev. P 5/17 | RESET# levels (p.20) |
-| SLVSAG7F | TI TPS62130 | Short circuit behaviour of U104 (Section 8.4.4, p.12) |
+| SLVSAG7F | TI TPS62130 | Short circuit behaviour of U104 (Section 8.4.4, p.12), power save threshold (Section 8.4.1, p.11) |
 | KENTO | KT-0603R and KT-0603G specifications, revision A.0, 2018-12-06 | LED forward voltage and intensity (p.3 to p.5) |
 | XKB | TS-1187A-X-X-X drawing, revision A0 | Switch contacts and rating |
 | BOOMELE | 2.54-2xnP box header drawing, no revision or date | 1 A contact rating |
@@ -71,7 +71,7 @@ A script separate from the generator checked the CSV against the package file an
 | D303, D304 | LED | Red | LED2 and LED3 | KENTO KT-0603R, C2286 | parts.csv |
 | C301 | CAP | 100 µF 20 % 6.3 V X5R 1206 | VCCINT | passive | UG483 Table 2-2 |
 | C302, C303 | CAP | 4.7 µF 10 % 16 V X5R 0603 | VCCINT | passive | UG483 Table 2-2 |
-| C304 to C306 | CAP | 470 nF 10 % 16 V X5R 0402 | VCCINT | passive | UG483 Table 2-2 |
+| C304 to C306 | CAP | 470 nF 10 % 50 V X5R 0402 | VCCINT | passive | UG483 Table 2-2 |
 | C307, C308 | CAP | 47 µF 0805 and 470 nF 0402 | VCCBRAM | passive | UG483 Table 2-2 |
 | C309 to C314 | CAP | 47 µF, two 4.7 µF, three 470 nF | VCCAUX | passive | UG483 Table 2-2 |
 | C315 | CAP | 47 µF 20 % 10 V X5R 1206 | VCCO bank 14 | passive, C96123 | UG483 Table 2-2, Calculation 6 |
@@ -81,7 +81,7 @@ A script separate from the generator checked the CSV against the package file an
 | C329 | CAP | 47 µF 20 % 6.3 V X5R 0805 | VCCO banks 34 and 35, shared | passive | UG483 Table 2-2 note 3 |
 | C330 to C335 | CAP | two 4.7 µF, four 470 nF | VCCO bank 34 | passive | UG483 Table 2-2 |
 | C336 to C341 | CAP | two 4.7 µF, four 470 nF | VCCO bank 35 | passive | UG483 Table 2-2 |
-| C342, C343, C344 | CAP | 22 nF 10 % 16 V X7R 0402 | VREF at N4, D5 and J4 | passive | UG483 p.36, Calculation 1 |
+| C342, C343, C344 | CAP | 22 nF 10 % 50 V X7R 0402 | VREF at N4, D5 and J4 | passive | UG483 p.36, Calculation 1 |
 | C345 | CAP | 4.7 µF 10 % 16 V X5R 0603 | J301 +3V3 | passive | Expansion header section |
 | C346, C347 | CAP | 100 nF 10 % 16 V X7R 0402 | J301 pins 1 and 19 | passive | Expansion header section |
 | R301 | RES | 1 kΩ 1 % 0402 | PUDC_B to +3V3 | passive | UG470 Table 2-4, p.22 |
@@ -199,7 +199,7 @@ There is no debounce capacitor. A capacitor would turn the release into a slow e
 
 **Protection.** Each I/O has 330 Ω in series (Calculation 3). It survives a short to GND or +3V3 and a 3.3 V accessory that drives the board while it is off. It also survives a 5 V signal while the board runs, but only as long as the ball is an input or high impedance. Two cases are not covered. A ball that drives low into 5.5 V sinks 16.8 mA, and the resistor then dissipates 93 mW, more than its 62.5 mW rating. A 5 V signal while the board is off exceeds the clamp limit. The cost is speed, and outputs into a cable are good to about 10 MHz. A faster accessory needs lower values in the same 0402 positions.
 
-**Supply.** The +3V3 pins connect straight to the rail, with 4.7 µF and one 100 nF at each pin. If the output is shorted below 0.5 V, U104 reduces its current limit to 1.6 A typical (SLVSAG7F Section 8.4.4). The board then resets, and the two 1 A contacts share that current. A partial overload can instead trip the eFuse U100, which latches off until the USB cable is unplugged and plugged in again. There is no fuse, because U104 limits its own current and recovers when the short is gone (decided December 21, 2026). Accessories may draw at most 0.5 A in total from pins 1 and 19 (Calculation 7). That load needs about 4.5 V at U100, so the board then wants a short, good cable and a 5 V 3 A source. The sheet states both.
+**Supply.** The +3V3 pins connect straight to the rail, with 4.7 µF and one 100 nF at each pin. No datasheet sets these values. C346 and C347 return the signal current of the +3V3 wires to ground. Sixteen outputs into 50 pF each move 2.6 nC, which is 13 mV on 200 nF. C345 is local bulk beside the 170 µF already on the rail. If the output is shorted below 0.5 V, U104 reduces its current limit to 1.6 A typical (SLVSAG7F Section 8.4.4). The board then resets, and the two 1 A contacts share that current. A partial overload can instead trip the eFuse U100, which latches off until the USB cable is unplugged and plugged in again. There is no fuse, because U104 limits its own current and recovers when the short is gone (decided December 21, 2026). Accessories may draw at most 0.5 A in total from pins 1 and 19 (Calculation 7). That load needs about 4.5 V at U100, so the board then wants a short, good cable and a 5 V 3 A source. The sheet states both.
 
 ## Calculations
 
@@ -212,21 +212,21 @@ There is no debounce capacitor. A capacitor would turn the release into a slow e
 | Red | (3.307 − 1.93) / 330 = 4.2 mA | 145 to 300 mcd at 20 mA (p.3) times about 0.22 (p.5), 32 to 66 mcd |
 | Green | (3.307 − 2.47) / 330 = 2.5 mA | 210 to 430 mcd at 5 mA (p.3) times about 0.6 (p.5), 125 to 260 mcd |
 
-The highest green bin drops about 2.9 V at 1 mA, which leaves (3.196 − 2.9) / 330 = 0.9 mA at the lowest supply. That is still visible. LVCMOS33 at DRIVE 8 loses at most 0.4 V at 8 mA (DS181 Table 8), so the real currents are slightly lower. The four LEDs draw under 17 mA in all.
+The highest green bin drops about 2.9 V at 1 mA, which leaves (3.182 − 2.9) / 330 = 0.9 mA at the lowest supply. That is still visible. LVCMOS33 at DRIVE 8 loses at most 0.4 V at 8 mA (DS181 Table 8), so the real currents are slightly lower. The four LEDs draw under 17 mA in all.
 
 **3. Header series resistors.** DS181 Table 2 limits the current through a pin's clamp diode to 10 mA, and note 8 limits a bank to 200 mA. DS181 gives no diode voltage, so the first case assumes none and the second takes the 0.55 V that Table 1 allows above VCCO.
 
 | Case | Current with 330 Ω − 1 % | Limit |
 |---|---|---|
-| 5.5 V applied to an input, board on, VCCO 3.196 V | (5.5 − 3.196) / 327 = 7.0 mA | 10 mA |
+| 5.5 V applied to an input, board on, VCCO 3.182 V | (5.5 − 3.182) / 327 = 7.1 mA | 10 mA |
 | 3.465 V applied, board off | (3.465 − 0.55) / 327 = 8.9 mA | 10 mA |
 | The same on all 16 pins | 143 mA | 200 mA per bank |
-| Output shorted to the other rail | 3.418 / 327 = 10.5 mA, 36 mW | 16 mA largest drive setting (UG471 Table 1-8), 62.5 mW |
+| Output shorted to the other rail | 3.456 / 327 = 10.6 mA, 37 mW | 16 mA largest drive setting (UG471 Table 1-8), 62.5 mW |
 | Output driving low into 5.5 V, not covered | 5.5 / 327 = 16.8 mA, 93 mW | The same two limits, both exceeded |
 
 At 4.5 V the resistor in the last case would sit just at its rating, so a design should keep a header pin as an input until the accessory's level is known to be 3.3 V. With 220 Ω the second case would be 13 mA, over the limit, which is why the header does not reuse the 220 Ω of the JTAG lines. An input sees 330 Ω into 8 pF of die capacitance (DS181 Table 3), a time constant of 2.6 ns. An output into 50 pF of cable, an assumed value, has 16.5 ns and rises in about 36 ns.
 
-**4. Button levels.** Pressed, the ball sees 0 V through 330 Ω. The 15 µA leakage of DS181 Table 3 adds 5 mV, against a VIL of 0.8 V. Released, the leakage through 10.33 kΩ costs 0.16 V, so the ball sits at 3.04 V or more against a VIH of 2.0 V (DS181 Table 8). The switch carries 0.33 mA of its 50 mA rating.
+**4. Button levels.** Pressed, the ball sees 0 V through 330 Ω. The 15 µA leakage of DS181 Table 3 adds 5 mV, against a VIL of 0.8 V. Released, the leakage through 10.33 kΩ costs 0.16 V, so the ball sits at 3.03 V or more against a VIH of 2.0 V (DS181 Table 8). The switch carries 0.33 mA of its 50 mA rating.
 
 **5. DDR_RESET_N level.** DS181 Table 8 gives SSTL135 at least VCCO/2 + 0.15 V at 13 mA, so the output resistance is at most (0.675 − 0.15) / 13 mA = 40 Ω. The 4.7 kΩ pulldown draws 0.29 mA, which costs 12 mV. The high level is then about 1.34 V, above the 0.8 × VDD of 1.08 V that Micron asks for (Rev. P p.20). The low level is near 0 V.
 
@@ -242,7 +242,7 @@ At 4.5 V the resistor in the last case would sit just at its rating, so a design
 
 The loss is small on +1V0 and moderate on +1V35. On +1V8 it is 28 percent, and the 1206 part would win back only 5 µF, so C309 keeps the 0805 part. UG483 Table 2-5 specifies nominal values, and its own suggested 6.3 V part loses capacitance in the same way, although AMD gives no figure.
 
-**7. Header supply.** The limit for accessories is 0.5 A in total from J301 pins 1 and 19. power_tree.md budgets 1.35 A on +3V3 and does not include it. With 0.5 A for accessories the load is 1.85 A of U104's 3 A. J301 adds 4.9 µF to the roughly 170 µF on +3V3, still under the 200 µF limit.
+**7. Header supply.** The limit for accessories is 0.5 A in total from J301 pins 1 and 19. power_tree.md includes it in its budget of 1.85 A on +3V3, against U104's 3 A. J301 adds 4.9 µF to the roughly 170 µF on +3V3, still under the 200 µF limit.
 
 The USB input sets the tighter limit. power_tree.md section 8 allows for 4.0 V at U100 after the cable drop and for an eFuse trip from 2.66 A, which together give 10.6 W. The table takes 88 percent average converter efficiency, which is an assumption until it is measured, 0.1 A through U106 and 45 mΩ in U100.
 
@@ -252,6 +252,8 @@ The USB input sets the tighter limit. power_tree.md section 8 allows for 4.0 V a
 | With 0.5 A on J301 | 9.76 W | 9.76 / 0.88 / 2.56 A = 4.33 V | 4.45 V |
 
 Without accessories the board runs even at 4.0 V. With 0.5 A it does not, since that would take 98 percent efficiency. The 0.5 A limit therefore holds only with about 4.5 V or more at U100, which a short, good cable and a 5 V 3 A source provide. At 5 V the margin with accessories is about 13 percent.
+
+**8. Upper LVCMOS33 input level.** DS181 Table 8 lists 3.450 V as the highest LVCMOS33 input level, and +3V3 could reach 3.456 V in power save (power_tree.md section 2). This is accepted. In PWM the rail stops at 3.422 V, and U104 enters power save only when its load falls below half the inductor ripple current (SLVSAG7F Section 8.4.1). That is about 0.1 A, or 0.15 A at 5.5 V in with the inductor 20 percent low. The ADC regulators alone draw about 0.2 A typical (SBAS533E Table 7.7), and the FT2232H, the PHY and Y602 come on top. Only a design that powers down the ADC could come near the threshold. The excess would then be 6 mV over a recommended level, while DS181 Table 2 allows inputs up to VCCO plus 0.20 V.
 
 ## Interface
 
@@ -264,12 +266,12 @@ Notes for the other sheets.
 - Sheet 06 keeps every part on SYSCLK. The pair is E3 and D3.
 - Sheet 07 keeps the pulls on PHY_MDIO, PHY_INT_N and PHY_RST_N.
 
-### For Phase 5
+### Phase 5 tasks
 
-- Enter the DDR3L balls through the MIG tool's fixed pinout option and press Validate (UG586 p.30). Settings are DDR3L, x16, data mask on, 100 MHz differential system clock and external VREF.
-- UG586 p.49 wants sys_rst outside the memory banks. BTN_RST_N in bank 14 or an internal connection meets that.
-- Set INTERNAL_VREF 0.90 for bank 15 only.
-- Run the noise report for bank 14 with all six RGMII outputs and the header outputs switching.
+- Done. MIG took the DDR3L balls as a fixed pinout, with DDR3L, x16, data mask on, a 100 MHz differential system clock and external VREF. The Validate button (UG586 p.30) was not pressed, and placing MIG's example design took its place (design_log.md, Phase 5 DDR3L pinout in MIG).
+- Done. INTERNAL_VREF is 0.90 for bank 15 only, in docs/pinout/artix7_daq_io.xdc.
+- Left to the FPGA design. UG586 p.49 wants sys_rst outside the memory banks. BTN_RST_N in bank 14 or an internal connection meets that.
+- Not done. The noise report for bank 14, with all six RGMII outputs and the header outputs switching, has not been run.
 
 ## Layout notes for later
 
@@ -289,15 +291,15 @@ Notes for the other sheets.
 - C315 and C322 are 47 µF 10 V 1206 parts, and so is bank 0's C220 on sheet 02. The large capacitors on +1V0, +1V35 and +1V8 stay as they were.
 - J301 has no fuse. Accessories may draw 0.5 A in total, with at least about 4.5 V at U100.
 
-## Checks for Phase 5
+## Phase 5 checks, answered on December 21, 2026
 
-1. **MIG support for the partly bonded bank 34.** UG475 p.35 says bank 34 is partially bonded out in FTG256. UG586 does not say whether the MIG tool offers its T0 group in this package. The rules on p.48 are all met. This should be the first check, because a refusal would reopen the bank plan.
+1. **MIG support for the partly bonded bank 34.** UG475 p.35 says bank 34 is partially bonded out in FTG256. UG586 does not say whether the MIG tool offers its T0 group in this package. MIG 4.2 accepted data byte 1 there, and its example design places with all 51 memory and clock pins on their planned balls (design_log.md, Phase 5 DDR3L pinout in MIG). The Validate button of the wizard was not pressed and the design was not routed.
 
-2. **One VREF ball in bank 34.** UG471 p.18 says the two VREF pins of a bank must be used as VREF inputs. FTG256 bonds out only N4 in bank 34, and L19N_T3_VREF_34 has no ball. UG471 p.50 says a bank has a single VREF plane, which suggests that one ball is enough, but no AMD text says so. UG586 p.173 allows the INTERNAL_VREF fallback up to 800 Mb/s, and DS181 Table 16 note 2 agrees. The board stays the same either way.
+2. **One VREF ball in bank 34.** UG471 p.18 says the two VREF pins of a bank must be used as VREF inputs. FTG256 bonds out only N4 in bank 34, and L19N_T3_VREF_34 has no ball. Vivado accepts N4 as the only one. That is weak evidence, because it also stayed silent when bank 15 had no reference at all. The better support is UG471 p.50, "Each bank has a single VREF plane", which suggests that one ball is enough. No AMD text covers a bank with one bonded VREF ball. The fallback is INTERNAL_VREF 0.675, which UG586 p.173 allows up to 800 Mb/s, and DS181 Table 16 note 2 agrees. The board stays the same either way.
 
-3. **I/O standard names for DDR3L.** UG586 v4.2 never mentions DDR3L or 1.35 V standards. The names here come from UG471 Table 1-55. The MIG run should confirm them, above all SSTL135 on DDR_RESET_N, where p.180 says LVCMOS15.
+3. **I/O standard names for DDR3L.** UG586 v4.2 never mentions DDR3L or 1.35 V standards. The names here come from UG471 Table 1-55. MIG took them from our project file, and its placed example design uses them on every memory pin, with SSTL135 on DDR_RESET_N, where p.180 says LVCMOS15.
 
-4. **ADC_SDOUT.** HSTL_I_18 with INTERNAL_VREF 0.90 passes every rule I found in UG471. Vivado's design rule check still has to accept it. If it refuses, sheet 05 names the way out.
+4. **ADC_SDOUT.** HSTL_I_18 with INTERNAL_VREF 0.90 passes every rule I found in UG471. Vivado's design rule check and the placement of a test design accept it (design_log.md, Phase 5 pin check in Vivado). Vivado does not notice a missing INTERNAL_VREF, so every design must keep that constraint.
 
 ## Open questions
 

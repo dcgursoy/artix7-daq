@@ -222,11 +222,11 @@ UG480 asks that the filter keep the noise on the reference output to 1 LSB, 250 
 | 1.0 Ω in series with FB102 | 4.3 dB | 148 kHz | 43.4 dB | 47.4 dB |
 | 2.2 Ω in series with FB102 | 0.0 dB | 65 kHz | 43.5 dB | 47.5 dB |
 
-A series resistor would drop 25 to 55 mV at the 25 mA maximum, against 38 mV of room between the 1.748 V worst case of +1V8 and the 1.71 V minimum for VCCADC (DS181 Table 2), before the beads take their own 2.5 mV. The parallel leg costs no voltage, so it is the better choice. The 0.56 Ω and 10 µF 0805 pair is the same two BOM lines as the FB101 damping leg. In the corners it peaks at 0.9 to 2.7 dB between 26 and 41 kHz, with 38.9 to 46.5 dB of attenuation at 2.0 MHz and 42.7 to 50.3 dB at 2.5 MHz. If the BGA area is too crowded, the 1.2 Ω and 2.2 µF 0603 pair is a smaller alternative at 3.7 dB.
+A series resistor would drop 25 to 55 mV at the 25 mA maximum, against 29 mV of room between the 1.739 V worst case of +1V8 and the 1.71 V minimum for VCCADC (DS181 Table 2), before the beads take their own 2.5 mV. The parallel leg costs no voltage, so it is the better choice. The 0.56 Ω and 10 µF 0805 pair is the same two BOM lines as the FB101 damping leg. In the corners it peaks at 0.9 to 2.7 dB between 26 and 41 kHz, with 38.9 to 46.5 dB of attenuation at 2.0 MHz and 42.7 to 50.3 dB at 2.5 MHz. If the BGA area is too crowded, the 1.2 Ω and 2.2 µF 0603 pair is a smaller alternative at 3.7 dB.
 
 ### 6.4 DC drop
 
-The XADC current flows out through FB102 and back through FB103, so it sees both beads. At 25 mA the netlist gives 2.0 mV and the 0.05 Ω maximum gives 2.5 mV. VCCADC stays at 1.745 V or more, above 1.71 V.
+The XADC current flows out through FB102 and back through FB103, so it sees both beads. At 25 mA the netlist gives 2.0 mV and the 0.05 Ω maximum gives 2.5 mV. VCCADC stays at 1.736 V or more, above 1.71 V.
 
 ## 7. Transfer function from 10 kHz to 100 MHz
 
@@ -257,4 +257,4 @@ The bump near 10 MHz in the FB101 columns is the 2.2 µF part's ESL resonating a
 2. The 0.5 nH mounting inductance and the 3 to 20 nH feeds are assumptions until Phase 5 fixes the layout. Neither changes the resonance or the 2 MHz figures by more than a few dB.
 3. The Samsung DC bias and ESR curves are typical values. Another maker's part of the same size can lose more capacitance at 1.8 V, so a substitute should be checked against its own curve.
 4. The local text of the Murata reference specification carries the number JENF243A-0003AJ-01 on all twelve pages, while parts.csv, power_tree.md and design_log.md cite JENF243A-0003AC-01. The ratings used here are the same in either case, but the citation should be checked.
-5. The FB102 damping pair is an addition to the UG480 network and needs my approval. Without it the filter still meets the 2.0 to 2.5 MHz attenuation above, with a Q of about 10 near 165 kHz.
+5. Closed on December 21, 2026. The FB102 damping pair is an addition to the UG480 network. It is on the Power sheet as R161, 0.56 Ω 5 percent, and C161, 10 µF 25 V X5R 0805, and docs/design_log.md records it. The corners in section 4 already cover a 5 percent resistor. Without the pair the filter still meets the 2.0 to 2.5 MHz attenuation above, with a Q of about 10 near 165 kHz.

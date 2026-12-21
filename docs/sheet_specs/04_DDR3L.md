@@ -16,7 +16,7 @@ This sheet holds the capture memory U401, the terminations at the far end of its
 | SLUS812E | TI TPS51200, revised September 2025 | U402 |
 | UG483 | AMD 7 Series PCB Design Guide v1.14 | FPGA VREF pin capacitors |
 | DS181 | AMD Artix 7 DC and AC characteristics v1.27.1 | FPGA pin leakage, LVCMOS33 threshold |
-| SLUSC35B | TI AM3358-EP datasheet, April 2015, revised April 2019, fetched from ti.com | CK termination for one x16 DDR3 device, bypass capacitor counts |
+| SLUSC35B | TI AM3358-EP datasheet, April 2015, revised April 2019, fetched from ti.com | CK termination for one x16 DDR3 device, bypass capacitor counts, VREF capacitors |
 | UG933 | AMD Zynq 7000 PCB Design Guide v1.12, September 27, 2016, copy from cdn.hackaday.io | Relation of termination to trace impedance |
 | SPRABI1D | TI DDR3 design requirements for KeyStone devices, Section 6.2.1, read on ti.com | Cross check of the CK termination |
 | Project | `docs/power_tree.md` section 4, `docs/parts.csv`, the pin tables in `docs/part_verification/phase3` | Values already decided, part numbers, pin numbers |
@@ -35,15 +35,15 @@ Page numbers are PDF pages. The file `4Gb_DDR3L_dtsheet.pdf` is Rev. M 08/15. Th
 | R425, R426 | RES | 49.9 Ω 1 % 0402 | CK pair termination legs | passive | UG586 Figure 64 for the circuit, open question 1 for the value |
 | R427 | RES | 4.7 kΩ 1 % 0402 | RESET# pulldown | passive | UG586 p.177 |
 | R428 | RES | 240 Ω 1 % 0402 | RZQ at ball L8 | passive | Rev. P p.21 and p.159 |
-| R429, R430 | RES | 1.00 kΩ 0.1 % 0402 | REFIN divider | passive | power_tree.md section 4 |
+| R429, R430 | RES | 499 Ω 0.1 % 0402 | REFIN divider | YAGEO RT0402BRD07499RL, C852807 | power_tree.md section 4, Calculation 3 |
 | R431 | RES | 10 kΩ 1 % 0402 | PGOOD pullup to +3V3 | passive | SLUS812E 6.3.6, Calculation 9 |
 | R432 | RES | 0 Ω 0402 | VOSNS sense tap at the VTT island, series position of the sense filter | passive | SLUS812E 7.2.2.3 and Figure 7-10 (R4) |
 | C401 | CAP | 4.7 µF 16 V X5R 0603 | U402 VIN | passive | SLUS812E 7.2.2.1 and Table 7-1 |
 | C402, C403 | CAP | 10 µF 10 V X5R 0603 | U402 VLDOIN | passive | SLUS812E 7.4 and Table 7-1 |
 | C404 to C406 | CAP | 10 µF 10 V X5R 0603 | U402 VO | passive | SLUS812E 7.2.2.3 |
-| C407 | CAP | 10 nF 50 V X7R 0402 | REFIN filter | passive | power_tree.md section 4 |
+| C407 | CAP | 22 nF 50 V X7R 0402 | REFIN filter | passive | power_tree.md section 4 |
 | C408 | CAP | 100 nF 16 V X7R 0402 | REFOUT | passive | SLUS812E Table 4-1 |
-| C409, C410 | CAP | 100 nF 16 V X7R 0402 | VREFCA ball M8 and VREFDQ ball H1 | passive | power_tree.md section 4 |
+| C409, C410 | CAP | 100 nF 16 V X7R 0402 | VREFCA ball M8 and VREFDQ ball H1 | passive | SLUSC35B Section 7.7.2.3.3.10 (p.171) |
 | C411 to C416 | CAP | 1 µF 25 V X5R 0402 | VTT island, one per four resistors | passive | UG586 p.175 and p.646 item 12 |
 | C417 | CAP | 100 µF 6.3 V X5R 1206 | VTT island bulk, one per 25 resistors | passive | UG586 p.175 |
 | C418 | CAP | 100 nF 16 V X7R 0402 | CK termination node to +1V35 | passive | UG586 Figure 64, p.176 |
@@ -67,6 +67,8 @@ Pin numbers come from `DDR3L_x16_pins.csv` and `TPS51200_DRC_pins.csv`. A script
 
 **Address.** A 256 Meg x 16 part uses A0 to A14 and BA0 to BA2 (Rev. P Table 2, p.2). There is no A15 on this part.
 
+**VREF balls.** C409 and C410 put 0.1 µF at each of the two VREF balls. TI asks for 0.1 µF bypass capacitors near each device connection of the DDR3 reference (SLUSC35B Section 7.7.2.3.3.10, p.171). Rev. P and TN-41-13 give no value. Calculation 2 shows that the total still fits the REFOUT limit.
+
 **ZQ.** R428 is the 240 Ω 1 percent resistor from ball L8 to VSSQ that calibrates the output drivers and the on die termination (Rev. P p.21 and p.159). It belongs to this device alone.
 
 **NC balls.** J1, J9, L1, L9 and M7 stay unconnected, as Rev. P Table 4 asks (p.21).
@@ -75,13 +77,13 @@ Pin numbers come from `DDR3L_x16_pins.csv` and `TPS51200_DRC_pins.csv`. A script
 
 **RESET#.** The line has no termination. R427 is the 4.7 kΩ pulldown UG586 gives (p.177). It keeps RESET# low while power ramps and until U301 is configured, which Micron's initialization needs (Rev. P p.135). Calculation 5 shows the level.
 
-**CKE and ODT.** Both go to VTT_DDR through 49.9 Ω, because UG586 lists them with the terminated control signals (p.175). They sit near 0.675 V until the FPGA drives them. Micron allows every input other than RESET# to be undefined during the power ramp (Rev. P p.135), and the MIG controller drives CKE low before it releases RESET#.
+**CKE and ODT.** Both go to VTT_DDR through 49.9 Ω, because UG586 lists them with the terminated control signals (p.175). They sit near 0.673 V until the FPGA drives them. Micron allows every input other than RESET# to be undefined during the power ramp (Rev. P p.135), and the MIG controller drives CKE low before it releases RESET#.
 
 ### Terminations
 
 **Address, command and control.** UG586 asks for a pullup to VTT at the far end of each line when a component is used, with 40 Ω at 1,333 Mb/s and above and 50 Ω acceptable below that rate (p.175). The board runs at 650 Mb/s with 50 Ω traces, so all 24 resistors are 49.9 Ω, the nearest 1 percent value. power_tree.md already sized VTT_DDR for this. Micron's fly by example in TN-41-13 Figure 7 (p.20) shows 30 Ω, but that is a DDR3-1333 simulation with four memories on the line, and page 15 says the values are not a recommendation.
 
-**Clock pair.** UG586 recommends the circuit of Figure 64 for CK (p.176). Each line ends in a resistor, and the two resistors meet at a node that couples to VCCO through 0.1 µF. The sheet draws that circuit with C418 to +1V35. R425 and R426 are 49.9 Ω, half of the 100 Ω pair. That value awaits confirmation in open question 1.
+**Clock pair.** UG586 recommends the circuit of Figure 64 for CK (p.176). Each line ends in a resistor, and the two resistors meet at a node that couples to VCCO through 0.1 µF. The sheet draws that circuit with C418 to +1V35. R425 and R426 are 49.9 Ω, half of the 100 Ω pair. I confirmed that value on December 21, 2026 (open question 1).
 
 **Data, strobes and masks.** These have no external resistors. The memory's ODT terminates writes and the FPGA's IN_TERM terminates reads (UG586 p.175 to p.177).
 
@@ -95,9 +97,9 @@ Each connection was checked against SLUS812E while drawing.
 
 | Pin | Connection | Check in SLUS812E |
 |---|---|---|
-| 10 VIN | +3V3 with C401 | 2.375 to 3.5 V recommended (Section 5.3). +3V3 is at most 3.418 V |
+| 10 VIN | +3V3 with C401 | 2.375 to 3.5 V recommended (Section 5.3). +3V3 is at most 3.456 V |
 | 2 VLDOIN | +1V35 with C402 and C403 | 1.1 to 3.5 V (Section 7.4), two 10 µF recommended there. See open question 2 |
-| 1 REFIN | R429 and R430 divider, C407 | 0.5 to 1.8 V (Section 5.3) |
+| 1 REFIN | Divider of R429 and R430, 499 Ω each, with C407, 22 nF | 0.5 to 1.8 V (Section 5.3). The divider gives 0.673 V nominal |
 | 7 EN | PG_1V35 | EN must never exceed VIN (Section 6.3.5). Its pullup on the Power sheet goes to +3V3, the VIN rail |
 | 3 VO | VTT_DDR with C404 to C406 at the pin | More than 20 µF for stability (Section 7.2.2.3) |
 | 5 VOSNS | VTT_SNS, tapped from the island through R432, with the empty position C419 to GND | Section 7.5.1 asks for a separate sense track to the load side. Section 7.2.2.3 and Figure 7-10 show the filter |
@@ -128,21 +130,21 @@ TN-41-13 offers 0.1 µF or 1.0 µF for the core. The core keeps 1 µF so the sma
 
 **2. Capacitance on VREF_DDR.** C408, C409 and C410 give 0.3 µF. The three 22 nF at the FPGA VREF pins add 0.066 µF. The nominal total is 0.366 µF, and 0.403 µF if every part is 10 percent high. Both are under the 0.47 µF limit of SLUS812E Table 4-1. The 47 nF first planned at the FPGA pins would have reached 0.485 µF in that corner.
 
-**3. VREF accuracy.** Micron allows plus or minus 1 percent of VDD (Rev. P Table 24, p.49), which is 13.5 mV at 1.35 V. The errors at 25 °C are 12 mV of REFOUT tolerance, 0.68 mV of divider mismatch and 0.5 mV from the REFIN current, 13.2 mV in all. At the lowest +1V35 of 1.314 V the limit falls to 13.14 mV and the errors add to 13.16 mV.
+**3. VREF accuracy.** Micron allows plus or minus 1 percent of VDD (Rev. P Table 24, p.49), which is 13.45 mV at the 1.345 V nominal. The errors at 25 °C are 12 mV of REFOUT tolerance, 0.67 mV of divider mismatch and 0.25 mV from the REFIN current, 12.92 mV in all. At the lowest +1V35 of 1.304 V (power_tree.md section 2) the limit falls to 13.04 mV and the errors add to 12.90 mV, so 0.14 mV remains. The earlier 1.00 kΩ pair would have been 0.11 mV over there, so R429 and R430 became 499 Ω on December 21, 2026. The pair draws 1.35 mA from +1V35. Its source resistance is 250 Ω, which puts the filter corner with C407 at 29 kHz.
 
-R429 and R430 also drift by up to 25 ppm per °C (passives.csv, YAGEO RT0402BRD071KL). If they drifted in opposite directions over the 60 °C from 25 to 85 °C, REFIN would move by 0.675 V × 25 ppm × 60, about 1.0 mV. The sum would then be 14.2 mV, 0.7 mV over the limit. Both resistors are the same part and sit side by side, so they should drift almost together and the real figure should be far smaller. No tracking limit was looked up, so this is an expectation and not a guarantee. REFOUT alone takes 12 mV of the window, so no choice of divider changes this picture much.
+R429 and R430 also drift by up to 25 ppm per °C (passives.csv, YAGEO RT0402BRD07499RL). If they drifted in opposite directions over the 60 °C from 25 to 85 °C, REFIN would move by 0.673 V × 25 ppm × 60, about 1.0 mV. The sum would then be 13.9 mV, 0.5 mV over the limit at the nominal rail and 0.8 mV over it at 1.304 V. The margins above cover opposite drifts of only about 13 ppm per °C in each resistor at the nominal rail and 3.5 ppm per °C at the lowest. Both resistors are the same part and sit side by side, so they should drift almost together and the real figure should be far smaller. No tracking limit was looked up, so this is an expectation and not a guarantee. REFOUT alone takes 12 mV of the window, so no choice of divider changes this picture much.
 
 **4. Refresh droop.** A refresh draws up to 156 mA (Rev. P Table 22, IDD5B, p.46) for 260 ns (tRFC for 4 Gb, p.85). That is 41 nC. On the 4.8 µF of small capacitors it moves the supply by 8.5 mV, and with the 20 µF of bulk by 1.6 mV, even if nothing else on the rail helped. Micron allows 50 mV of AC noise (Table 23 note 2, p.48).
 
 **5. RESET# level before configuration.** The FPGA pin leaks at most 15 µA (DS181 Table 3) and the memory input at most 2 µA (Rev. P Table 23). Through 4.7 kΩ that is 0.08 V, below 0.2 × VDDQ, which is 0.257 V at 1.283 V. The result needs PUDC_B high, so the FPGA's own pullups stay off before configuration. The Ethernet sheet already relies on PUDC_B being tied high. When the FPGA drives RESET# high, R427 takes 0.29 mA.
 
-**6. VTT current.** 24 × 0.675 V / 49.9 Ω is 0.325 A at most, inside the 0.5 A budget. Each resistor then dissipates 9.1 mW, well under the 62.5 mW rating of an 0402 part.
+**6. VTT current.** With +1V35 at its highest 1.396 V, 24 × 0.698 V / 49.9 Ω is 0.336 A at most, inside the 0.5 A budget. Each resistor then dissipates 9.8 mW, well under the 62.5 mW rating of an 0402 part.
 
-**7. VTT start up.** VTT_DDR carries 30 + 6 + 100 µF, so charging it to 0.675 V takes 92 µC. U402 charges it at half of its 3 to 4.5 A source limit (Section 6.3.4 and Table 5.5), 1.5 to 2.25 A, which takes 41 to 61 µs. U103 is rated for 3 A and carries little else at that moment, because the FPGA is not configured and the memory is in reset.
+**7. VTT start up.** VTT_DDR carries 30 + 6 + 100 µF, so charging it to 0.673 V takes 92 µC. U402 charges it at half of its 3 to 4.5 A source limit (Section 6.3.4 and Table 5.5), 1.5 to 2.25 A, which takes 41 to 61 µs. U103 is rated for 3 A and carries little else at that moment, because the FPGA is not configured and the memory is in reset.
 
-**8. VO capacitance.** Three 10 µF parts at minus 10 percent tolerance and minus 15 percent over temperature leave 23 µF, still above the 20 µF minimum. The bias of 0.675 V on 10 V parts costs almost nothing.
+**8. VO capacitance.** Three 10 µF parts at minus 10 percent tolerance and minus 15 percent over temperature leave 23 µF, still above the 20 µF minimum. The bias of 0.673 V on 10 V parts costs almost nothing.
 
-**9. PGOOD high level.** With PGOOD off, its own leakage of up to 1 µA (SLUS812E Table 5.5) and up to 15 µA at the FPGA pin (DS181 Table 3) flow through R431. With +3V3 at its lowest 3.196 V, 100 kΩ plus 1 percent would leave 1.58 V, below the 2.0 V that DS181 Table 8 (p.9) asks for a LVCMOS33 high. 10 kΩ leaves 3.03 V. When PGOOD is low, R431 sinks 0.35 mA, far below the 4 mA at which SLUS812E gives 0.4 V.
+**9. PGOOD high level.** With PGOOD off, its own leakage of up to 1 µA (SLUS812E Table 5.5) and up to 15 µA at the FPGA pin (DS181 Table 3) flow through R431. With +3V3 at its lowest 3.182 V, 100 kΩ plus 1 percent would leave 1.57 V, below the 2.0 V that DS181 Table 8 (p.9) asks for a LVCMOS33 high. 10 kΩ leaves 3.02 V. When PGOOD is low, R431 sinks 0.35 mA, far below the 4 mA at which SLUS812E gives 0.4 V.
 
 **10. VOSNS filter start values.** SLUS812E Section 7.2.2.3 asks for a filter time constant equal to or slightly below the output capacitance times its ESR. At the 2 mΩ threshold and 136 µF that is 272 ns. 22 Ω with 10 nF gives 220 ns. These are only starting values, since the real ESR has to be measured first.
 
