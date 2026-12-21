@@ -86,7 +86,7 @@ def gap_rules(bd, rep, planes, layers):
     amp = {p.net for p in bd.pads if p.ref in OPEN_L2}
     by = {}
     for t in bd.tracks:
-        if not t.pour and t.net and t.layer in layers:
+        if not t.pour and t.net and t.layer in layers and cls.get(t.net) not in ("PWR_LOW", "PWR_HIGH", "GND"):   # a supply has no return current to guide
             by.setdefault((t.net, t.layer), []).append(t.line)
     for l in layers:
         for pl in NEEDS[l]:
