@@ -34,7 +34,7 @@ EDGE = {
     "J101": dict(line=-3.185, out=(0, -1), lo=-0.10, hi=0.10, why="HRO drawing: PCB edge 5.79 mm in front of the hole line (D_discretes.md)"),
     "J501": dict(line=2.75, out=(0, -1), lo=-0.10, hi=0.10, why="XUNPU drawing: the pads start at the board edge (E_connectors.md)"),
     "J502": dict(line=2.75, out=(0, -1), lo=-0.10, hi=0.10, why="XUNPU drawing: the pads start at the board edge (E_connectors.md)"),
-    "J701": dict(line=10.60, out=(0, 1), lo=0.0, hi=1.0, why="front face 10.80 mm from the peg line (HanRun Rev B). HanRun gives no board edge, the 0 to 1 mm range is a choice"),
+    "J701": dict(line=10.60, out=(0, 1), lo=-0.4, hi=0.0, why="front face 10.80 mm from the peg line (HanRun Rev B). It stays up to 0.4 mm inside the edge so that the handling rail fits, our choice"),
 }
 PAD_EDGE = 0.2      # copper to a routed board edge, JLCPCB capability page
 MH_D = 7.0          # keep-out diameter of an M3 hole, choice: M3 pan head or standoff plus clearance

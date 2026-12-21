@@ -173,6 +173,12 @@ Two project options changed as well. The comparison of net and component classes
 
 The FPGA power estimate replaces the rough budget for the heat calculation. Vivado gives 0.68 W dynamic for the memory interface and 0.84 W for a test design that fills 76 percent of the lookup tables, 80 of 90 multipliers and 30 of 50 memory blocks at 125 MHz, plus 0.18 W of static loss at 50 °C. Vivado rates its own confidence as low, because no simulated activity was given.
 
+### Review of the layout plan
+
+The plan was checked twice. The first check found that the +1V0 margin, the cost sum, the signal delays and the breakout rule needed correcting. The second found that the +5V0 rail could not be drawn in one piece with the first floorplan, that the picture had 42 parts on the bottom where the plan promised 13, and that header lines crossed the pins of J202. Its corrected floorplan is adopted. U104, U106, U107, J202, U201, U202 and U402 moved. All six digital rails now fit on L4 without overlap, with at most 34 mV of drop on +5V0 and 6.6 mV on +3V3.
+
+The board file Artix7_DAQ.PcbDoc exists since stage 7.1. It holds the 3313F stack, the 100 x 100 mm outline with 3 mm corners and four M3 holes, and all three read back from Altium as planned.
+
 ## December 20, 2026. Phase 1 part selection and Phase 2 power tree
 
 ### Review outcome for Phase 1

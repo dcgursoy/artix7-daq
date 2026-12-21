@@ -6,7 +6,7 @@ Written December 21, 2026, after the Phase 6 schematic review. This is the plan 
 
 | Item | Choice | Why |
 |---|---|---|
-| Size | 100 x 100 mm, 3 mm corner radius, four M3 holes 4 mm from the edges | All 429 parts take 35 percent of the top side. A 90 x 90 mm board costs almost the same and squeezes the analog filters |
+| Size | 100 x 100 mm, 3 mm corner radius, four M3 holes 4 mm from the edges | All 429 parts take 36 percent of the top side. A 90 x 90 mm board costs almost the same and squeezes the analog filters |
 | Layers | 6, JLC06161H-3313F, 1.55 mm | Section 2 |
 | Order | L1 signal, L2 GND, L3 signal, L4 power, L5 GND, L6 signal | Architecture document. The production oscilloscope ScopeFun v2 uses the same order with this FPGA package and a x16 DDR3 |
 | Large parts | All on top | Simple to assemble and probe |
@@ -42,7 +42,7 @@ If 3313F cannot be ordered, the default 3313 is the fallback. L1 and L6 keep the
 
 ## 3. Floorplan
 
-The origin is the lower left corner. The full list is docs/layout/floorplan.csv, and tools/pcb/floorplan/compose.py builds it.
+The origin is the lower left corner. docs/layout/floorplan.csv holds the large and critical parts, and tools/pcb/floorplan/floorplan.py checks it, fills in the small parts and draws the picture. An independent review moved seven parts so that every supply rail fits on L4 in one piece.
 
 | Part | Centre x, y in mm | Rotation | Reason |
 |---|---|---|---|
@@ -53,31 +53,38 @@ The origin is the lower left corner. The full list is docs/layout/floorplan.csv,
 | J501 and J502 | Top edge, 24 mm apart | | The input path runs straight down to the ADC |
 | U701 PHY and J701 | 72, 32 and right edge | 180, 270 | RGMII pins meet the balls in order |
 | J101 USB, U201 | Bottom left | | Short USB pair and 5 V input |
-| Bucks | Left and below U301 | | More than 45 mm from the analog inputs. The coupling estimate asks for 30 mm |
+| U103 for 1.35 V | 9, 45.5 | 180 | Beside the memory it feeds |
+| U101, U102, U104 for 1.0, 1.8 and 3.3 V | Below U301 | 180 | Close to their loads. The nearest switching node is 45.6 mm from the ADC inputs, and the coupling estimate asks for 30 mm |
+| U106 for the analog 3.3 V | 38.6, 80.6 | 0 | Its 5 V feed runs up the empty left edge and not across the digital half |
+| J202 JTAG | 37.75, 21.2 | 90 | Out of the way of the header lines |
 | J301 header | Bottom edge | | Below the bank 14 balls it uses |
 
-SMA jacks and the USB connector sit on opposite edges, so JLCPCB can put its handling rails left and right. The face of J701 stays 0.3 mm inside the right edge for the same reason.
+SMA jacks and the USB connector sit on opposite edges, so JLCPCB can put its handling rails left and right. J701 is the one connector on a third edge. Its face stays 0.3 mm inside the edge so that a rail can attach there. If JLCPCB objects, the jack is soldered by hand after the rails are off.
 
 Four small changes to the schematic came out of this study and are already made. The amplifiers U502 and U503 are used mirrored and Y601 has its outputs exchanged, because those pairs crossed in every placement. DDR_DQ4 and DDR_DQ5 traded balls, which shortens the longest line of byte 0 by 21 ps. The UART moved to balls R5 and T5 and the header shifted by one pair, which cuts the crossings there from 22 to 12.
 
 ## 4. Planes and power
 
-L2 and L5 are solid ground without splits. L4 is divided as below, and docs/layout/l4_first_plan.png shows a first drawing. L3 carries no track across a gap in L4 even though L2 is its main reference.
+L2 and L5 are solid ground without splits. L4 is divided as in the picture below. The shapes are stored in docs/layout/l4_regions.json, none of them overlap, and ground fills the rest. L3 carries no track across a gap in L4 even though L2 is its main reference.
+
+![Power layer L4](layout/l4_plan.png)
 
 | Rail | Shape on L4 | Narrowest neck | Vias, 0.3 mm | Calculated drop |
 |---|---|---|---|---|
-| +1V0 | Under the centre of U301, leaving to the south | 3.1 mm | 8 | 13 mV at 1.5 A |
-| +1V35 | Whole left side, under U401 and U402 | 7 mm | 6 | 2.1 mV |
-| +3V3 | Lower right | 5 mm | 6 | 1.2 mV |
+| +1V0 | Under the centre of U301, leaving to the south | 3.1 mm | 8 | 13 mV at 1.5 A on L4 alone |
+| +1V35 | Whole left side, under U401 and U402 | 7 mm | 8 | 1.8 mV |
+| +3V3 | Lower right, then up past U107 to the analog regulators | 5 mm | 8 | 6.6 mV |
 | +2V5 | Upper right of U301 | 1 mm | 2 | 0.2 mV |
 | +1V8 | Strip through U301, fed on L6 at 1.5 mm | 1 mm | 2 | About 11 mV with the feed |
-| Analog rails | Islands near U501, ground around them | 1 mm | 2 | Small |
-| +5V0 and VBUS | L1 and L4 beside the bucks | 8 mm | 12 | Small |
+| +5V0 | Lower left to the bucks, and a 2 mm strip up the left edge to U106 | 3.2 mm to the bucks | 6 or more at each buck | 34 mV at the farthest buck |
+| Analog rails | Islands near U501 | 1 mm | 2 | Small |
+
+The +3V3 balls E7, L6 and P7 lie outside the +3V3 shape and get short links on L1 or L6. RGMII uses L1 and L3 and not L6, because the +1V8 feed crosses there. L4 is unbroken +3V3 under those lines.
 
 - Each buck is one repeated block of 12 x 9 mm. The input loop stays under 6 mm² with C1n1 within 0.6 mm of PVIN (SLVSAG7F Section 11.1 asks for the shortest loop and gives no number).
 - Both sense pins of each buck connect at its own output capacitor, as SLVSAG7F Section 11.1 draws it. That would leave 18 mV for +1V0 at the FPGA, less than the 20 mV of ripple UG483 expects. So +1V0 gets a second area on L6 in parallel, which cuts the calculated drop to about 3.4 mV and leaves about 28 mV.
 - R429, R430 and C407 take +1V35 at U401 and not at the converter, because the drop along the rail would use up the VREF margin.
-- There is one ground plane for analog and digital (SBAS533E Section 9.4.1.1). The area above U501 is a dead end, so no supply current crosses it.
+- There is one ground plane for analog and digital (SBAS533E Section 9.4.1.1). The area above U501 is a dead end for all digital current. Only the analog 3.3 V supply of the second channel passes between the two channels, on a path fixed at placement.
 - L2 is open under pins 1 to 4 and 10 to 11 of each amplifier and under their gain resistors (SLOS930C Section 9.4.1). L4 to L6 stay solid there. TI asks to open the power plane too, and keeping L4 closed is our own choice because it lies more than 1 mm below.
 - Every signal that changes layers gets a ground via within 1.27 mm (UG586 page 642).
 
@@ -96,7 +103,7 @@ docs/layout/net_constraints.csv gives the class of each of the 394 nets, and dif
 | CK after DQS at U401, both bytes | L3 | 60 to 100 ps later | 50 to 1,600 ps later | UG586 pages 178 and 221. Any value above 0 works, 150 ps is AMD's wish |
 | Address and control to CK | L3, L6 and L1 | 25 ps | 100 ps early to 50 ps late | UG586 page 178, relaxed in Table 69 |
 | ADC data to ADC_CLKOUT | L1, six pairs on L6 | 30 ps | 100 ps, CLKOUT never the longest | SBAS533E Table 7-1 and DS181 Table 47 leave about 200 ps |
-| RGMII transmit and receive, each to its clock | L1 and L6 | 10 ps | 50 ps, TXC not longer than the shortest data line | RTL8211F Rev 1.7 Table 60 |
+| RGMII transmit and receive, each to its clock | L1 and L3 | 10 ps | 50 ps, TXC not longer than the shortest data line | RTL8211F Rev 1.7 Table 60 |
 | Halves of a DQS, CK or clock pair | One layer | 2 ps | 5 ps | Own choice |
 | Halves of an ADC or Ethernet pair | One layer | 3 ps | 10 ps | Own choice |
 | USB pair | L1 | 0.5 mm | 1.27 mm | TI SPRAAR7J |
@@ -127,18 +134,18 @@ Every stage ends with its check and a local commit. Work goes straight on to the
 |---|---|---|
 | 7.1 Board file | Create the PcbDoc, set the 3313F stack and the outline, holes and keep outs | The stackup read back from Altium equals section 2 |
 | 7.2 Rules | Net classes, pairs, widths, clearances and via styles from the CSV files | Every rule reads back unchanged, and a planted fault trips each kind of rule |
-| 7.3 Netlist, by hand | Design, Import Changes From Artix7_DAQ.PrjPcb, then Validate and Execute | 429 parts on the board and an empty change list |
-| 7.4 Placement | Place from floorplan.csv, then the small parts by hand rules | No courtyard overlap, every decoupling distance met, a trial routing of DDR3L and the ADC closes |
-| 7.5 Ground and fanout | L2 and L5 pours, thermal vias, dog bones at both BGAs, decoupling vias | Every ball that has a net leaves its BGA |
+| 7.3 Netlist, by hand | Check pin 1 of J301 and the leg gap of the SMA jack on real parts if they are at hand. Then Design, Import Changes From Artix7_DAQ.PrjPcb, then Validate and Execute | 429 parts on the board and an empty change list |
+| 7.4 Placement | Place from floorplan_placed.csv, then adjust the small parts | No courtyard overlap, every decoupling distance met, 13 parts on the bottom, nothing above 1.5 mm inside the heatsink area, each supply pad over its own rail, and the DDR3L and ADC routing closes on the final positions |
+| 7.5 Ground, power shapes and fanout | L2 and L5 pours, the L4 shapes, thermal vias, dog bones at both BGAs, decoupling vias | Every ball that has a net leaves its BGA, each rail on L4 is one piece, and the L3 split check runs from here on |
 | 7.6 DDR3L | Byte lanes, CK, address, VTT, VREF, then length matching | The delay report meets section 5 |
 | 7.7 ADC and clocks | 15 LVDS pairs, both clocks, analog paths | The delay report and the analog list of section 7 pass |
 | 7.8 Ethernet, USB, flash | RGMII, MDI, USB, CCLK group | Same |
-| 7.9 Power | L4 shapes, buck copper, analog islands | Each rail is one piece, necks and via counts meet section 4 |
+| 7.9 Power on the outer layers | Buck copper, +5V0, the second +1V0 area on L6, analog islands | Necks and via counts meet section 4 |
 | 7.10 Slow signals | JTAG, UART, header, LEDs, resets | No open net |
 | 7.11 Finish | Ground stitching at 5 mm, silkscreen, test pads, full DRC | DRC shows 0 violations and ran to the end |
-| 7.12 Release | Gerber, drill, parts list, placement file, drawings | Files checked against the board, then ready to order |
+| 7.12 Release | Final netlist comparison, Gerber, drill, parts list, placement file, drawings | Files checked against the board and accepted by JLCPCB's file check, then ready to order |
 
-DDR3L goes first after the ground planes because it has the least freedom. Power shapes come after the fast signals so that they can follow the routes, but their regions are reserved from the start.
+DDR3L goes first after the ground planes because it has the least freedom. The power shapes on L4 are fixed before any L3 track is drawn, because L3 must not cross their gaps.
 
 ### Who routes what
 
@@ -178,7 +185,8 @@ These are sums from JLCPCB's public price pages on December 21, 2026 and not a q
 | The FPGA runs too hot when it is full | Heatsink area, ground vias, feet, and the power report of each FPGA design |
 | No published board splits a x16 DDR3 over banks 34 and 35 of this package | MIG places the pinout, and the trial router closed it |
 | The SMA jack does not fit the board edge | Leg gap 1.65 to 1.85 mm against 1.55 mm nominal thickness. Ask JLCPCB, or solder the two jacks by hand |
-| JLCPCB refuses parts closer than 2.5 mm to the edge | Edge connectors sit only on two opposite sides. Ask before ordering |
+| JLCPCB refuses parts closer than 2.5 mm to the edge | Only the four edge connectors are closer. Ask before ordering, and solder J701 and the SMA jacks by hand if needed |
+| 3313F turns out not to be orderable | The default 3313 needs unbroken L4 under every L3 track, which the split does not give everywhere. Ask JLCPCB before stage 7.6 |
 | J301 is mirrored | Check pin 1 on a real header before stage 7.11 |
 
 ## 10. Not known yet
