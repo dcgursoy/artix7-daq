@@ -1286,3 +1286,76 @@ TRACK|-146.654|110.236|146.654|110.236|1.969|Mechanical Layer 15
 TRACK|146.654|110.236|146.654|-110.236|1.969|Mechanical Layer 15
 TRACK|146.654|-110.236|-146.654|-110.236|1.969|Mechanical Layer 15
 TRACK|-146.654|-110.236|-146.654|110.236|1.969|Mechanical Layer 15
+FOOTPRINT|LUCKI_L327S_SMD3225_4PAD|L327S250L11L; MANUFACTURER; LUCKI CM ELECTRONICS Co.,Ltd specification sheet for LK P/N L327S250L11L (1 page, www.lucki.com.cn; sections 'Features', 'Specififications' [sic], 'Dimensions (unit: mm)', 'Land pattern (unit: mm)', 'Pin / Function' table)
+PAD|1|-43.307|-33.465|0|Top Layer|1|0|0|0|0|55.118|47.244|2|
+PAD|2|43.307|-33.465|0|Top Layer|1|0|0|0|0|55.118|47.244|2|
+PAD|3|43.307|33.465|0|Top Layer|1|0|0|0|0|55.118|47.244|2|
+PAD|4|-43.307|33.465|0|Top Layer|1|0|0|0|0|55.118|47.244|2|
+TRACK|-3.937|51.181|3.937|51.181|5.906|Top Overlay
+TRACK|-3.937|-51.181|3.937|-51.181|5.906|Top Overlay
+ARC|-88.583|-33.465|2.953|0|360|5.906|Top Overlay
+TRACK|-64.961|51.181|64.961|51.181|3.937|Mechanical Layer 13
+TRACK|64.961|51.181|64.961|-51.181|3.937|Mechanical Layer 13
+TRACK|64.961|-51.181|-64.961|-51.181|3.937|Mechanical Layer 13
+TRACK|-64.961|-51.181|-64.961|51.181|3.937|Mechanical Layer 13
+TRACK|-95.472|65.945|79.724|65.945|1.969|Mechanical Layer 15
+TRACK|79.724|65.945|79.724|-65.945|1.969|Mechanical Layer 15
+TRACK|79.724|-65.945|-95.472|-65.945|1.969|Mechanical Layer 15
+TRACK|-95.472|-65.945|-95.472|65.945|1.969|Mechanical Layer 15
+FOOTPRINT|NEXPERIA_SOT23|BAV99,215; MANUFACTURER; Nexperia 'BAV99 High-speed switching diode' product data sheet (10 pages) 1 July 2022; LCSC copy for C2500 downloaded 2026-12-21 (Nexperia's own site refused the automated download) p.7 Fig. 8 'Reflow soldering footprint for 
+PAD|1|-37.402|-39.370|0|Top Layer|1|0|0|0|0|23.622|27.559|2|0||||||||2|-157.480|1|0
+PAD|2|37.402|-39.370|0|Top Layer|1|0|0|0|0|23.622|27.559|2|0||||||||2|-157.480|1|0
+PAD|3|0.000|39.370|0|Top Layer|1|0|0|0|0|23.622|27.559|2|0||||||||2|-157.480|1|0
+REGION|Top Paste|0|-47.244|-51.181|-27.559|-51.181|-27.559|-27.559|-47.244|-27.559
+REGION|Top Paste|0|27.559|-51.181|47.244|-51.181|47.244|-27.559|27.559|-27.559
+REGION|Top Paste|0|-9.843|27.559|9.843|27.559|9.843|51.181|-9.843|51.181
+TRACK|-59.055|27.559|-23.622|27.559|5.906|Top Overlay
+TRACK|23.622|27.559|59.055|27.559|5.906|Top Overlay
+TRACK|-13.780|-27.559|13.780|-27.559|5.906|Top Overlay
+TRACK|-59.055|-13.780|-59.055|27.559|5.906|Top Overlay
+TRACK|59.055|-13.780|59.055|27.559|5.906|Top Overlay
+ARC|-37.402|-70.866|2.953|0|360|5.906|Top Overlay
+TRACK|-59.055|27.559|59.055|27.559|3.937|Mechanical Layer 13
+TRACK|59.055|27.559|59.055|-27.559|3.937|Mechanical Layer 13
+TRACK|59.055|-27.559|-59.055|-27.559|3.937|Mechanical Layer 13
+TRACK|-59.055|-27.559|-59.055|27.559|3.937|Mechanical Layer 13
+TRACK|-67.913|62.008|67.913|62.008|1.969|Mechanical Layer 15
+TRACK|67.913|62.008|67.913|-77.756|1.969|Mechanical Layer 15
+TRACK|67.913|-77.756|-67.913|-77.756|1.969|Mechanical Layer 15
+TRACK|-67.913|-77.756|-67.913|62.008|1.969|Mechanical Layer 15
+FOOTPRINT|MURATA_LQW18A_0603|LQW18ANR10J00D; MANUFACTURER; Murata reference specification 'CHIP COIL (CHIP INDUCTORS) LQW18AN**00D', Spec. No. JELF243A-0024Y-01 (11 pages) JELF243A-0024Y-01, marked 'Reference Only'; LCSC copy for C98089 downloaded 2026-12-21 P.7/11 section 11.1 
+PAD|1|-26.575|0.000|0|Top Layer|1|0|0|0|0|25.591|31.496|2|
+PAD|2|26.575|0.000|0|Top Layer|1|0|0|0|0|25.591|31.496|2|
+TRACK|-35.433|19.685|35.433|19.685|3.937|Mechanical Layer 13
+TRACK|35.433|19.685|35.433|-19.685|3.937|Mechanical Layer 13
+TRACK|35.433|-19.685|-35.433|-19.685|3.937|Mechanical Layer 13
+TRACK|-35.433|-19.685|-35.433|19.685|3.937|Mechanical Layer 13
+TRACK|-48.228|28.543|48.228|28.543|1.969|Mechanical Layer 15
+TRACK|48.228|28.543|48.228|-28.543|1.969|Mechanical Layer 15
+TRACK|48.228|-28.543|-48.228|-28.543|1.969|Mechanical Layer 15
+TRACK|-48.228|-28.543|-48.228|28.543|1.969|Mechanical Layer 15
+FOOTPRINT|SUNLORD_GZ1608_0603|GZ1608D601TF; MANUFACTURER; Sunlord 'Specifications for Multi-layer Chip Ferrite Bead', GZ Series, SPEC No. GZ10130000 (17 pages) Rev. 01 (New release, effective date left blank on p.2); PDF created 2013-11-19 (metadata); LCSC copy linked for C74328 
+PAD|1|-27.559|0.000|0|Top Layer|1|0|0|0|0|27.559|27.559|2|
+PAD|2|27.559|0.000|0|Top Layer|1|0|0|0|0|27.559|27.559|2|
+TRACK|-34.449|18.701|34.449|18.701|3.937|Mechanical Layer 13
+TRACK|34.449|18.701|34.449|-18.701|3.937|Mechanical Layer 13
+TRACK|34.449|-18.701|-34.449|-18.701|3.937|Mechanical Layer 13
+TRACK|-34.449|-18.701|-34.449|18.701|3.937|Mechanical Layer 13
+TRACK|-50.197|27.559|50.197|27.559|1.969|Mechanical Layer 15
+TRACK|50.197|27.559|50.197|-27.559|1.969|Mechanical Layer 15
+TRACK|50.197|-27.559|-50.197|-27.559|1.969|Mechanical Layer 15
+TRACK|-50.197|-27.559|-50.197|27.559|1.969|Mechanical Layer 15
+FOOTPRINT|JSCJ_SOD123|B5819W SL; MANUFACTURER; Jiangsu Changjiang Electronics Technology (JCET / JSCJ) 'B5817W-5819W SCHOTTKY BARRIER DIODE, SOD-123 Plastic-Encapsulate Diodes' data sheet (4 pages) D, Mar 2015 (page footer); LCSC copy for C8598 downloaded 2026-12-21 p.3 '
+PAD|1|-63.780|0.000|0|Top Layer|1|0|0|0|0|31.496|39.370|2|
+PAD|2|63.780|0.000|0|Top Layer|1|0|0|0|0|31.496|39.370|2|
+TRACK|-55.118|33.465|55.118|33.465|5.906|Top Overlay
+TRACK|-55.118|-33.465|55.118|-33.465|5.906|Top Overlay
+ARC|-97.244|0.000|2.953|0|360|5.906|Top Overlay
+TRACK|-55.118|33.465|55.118|33.465|3.937|Mechanical Layer 13
+TRACK|55.118|33.465|55.118|-33.465|3.937|Mechanical Layer 13
+TRACK|55.118|-33.465|-55.118|-33.465|3.937|Mechanical Layer 13
+TRACK|-55.118|-33.465|-55.118|33.465|3.937|Mechanical Layer 13
+TRACK|-104.134|42.323|88.386|42.323|1.969|Mechanical Layer 15
+TRACK|88.386|42.323|88.386|-42.323|1.969|Mechanical Layer 15
+TRACK|88.386|-42.323|-104.134|-42.323|1.969|Mechanical Layer 15
+TRACK|-104.134|-42.323|-104.134|42.323|1.969|Mechanical Layer 15

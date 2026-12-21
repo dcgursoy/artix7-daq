@@ -2,6 +2,96 @@
 
 Each working session gets one dated entry. It records what changed, why it changed and which datasheet section backs it. PDF page numbers count from the first page of the PDF file.
 
+## December 21, 2026. Phase 3 close and Phase 4 start
+
+### Phase 3 close
+
+I chose the TPS51200 package land pattern, the 0.34 mm DDR3L land and a 25 MHz crystal with margin, and asked for local commits. Three commits now hold Phases 1 to 3. The RTL8211F crystal is now the Lucki L327S250L11L (C5261161, Extended, 2,640 in stock). Lucki's own sheet gives 12 pF, plus or minus 10 ppm, plus or minus 20 ppm from minus 40 to 85 °C and 2 ppm first year aging, so plus or minus 32 ppm in all. Its ESR is 20 Ω against the YXC part's 50 Ω, which equalled the PHY's limit. The sheet prints 20 Ω without the word maximum, and the approval sheet of its 22 pF sibling lists 20 Ω as the maximum. Its land pattern is identical to the YXC footprint, but it gets its own footprint LUCKI_L327S_SMD3225_4PAD and symbol XTAL25_L327S250L11L so the BOM names the right part. The YXC symbol and footprint stay in the libraries unused.
+
+### Phase 4 method
+
+The sheets are generated from Python, the same method as the GaN drive project. tools/schgen/interface.py lists every signal that crosses sheets with its direction, so both ends of a port can only change together. Each sheet module places parts and draws wires, and build_sheets.py checks every module before anything is drawn. It reports duplicate designators, pins that are neither connected nor marked no connect, nets that short or open in the drawn wiring, and symbols drawn over each other. apply_jobs.pas then redraws the sheet in Altium. The eight sheets exist and are in the project. The FPGA symbol's seven parts can now sit on different sheets, with bank 0 on Config_JTAG_USB and the other banks on FPGA_Banks.
+
+### Power sheet
+
+docs/sheet_specs/01_Power.md records the sheet. Three values were missing from Phase 2. The eFuse PGTH pin needs a divider, because PG only asserts above 1.20 V on that pin (SLVSFC9C Section 7.3.11). 100 kΩ over 47 kΩ from the output sets PG at 3.75 V, below the 4.16 V worst case input and above the bucks' 3 V minimum. ITIMER gets 2.2 nF, about 1.8 ms of overcurrent blanking (Equation 18, the value TI's own example uses), so a short current spike does not latch the board off. Two 22 µF capacitors add bulk on +5V0. The ferrite filter capacitors wait for a check against Murata's model of the bead, as Phase 2 planned.
+
+### Bank 35 pin budget
+
+Counting MIG's pin rules against bank 35 shows the planned interface does not fit as drawn in the architecture doc. Bank 35 has 50 I/O in four byte groups of 12 plus two single pins. A x16 DDR3L needs two data byte groups of 11 pins (8 DQ, DM and the DQS pair) and 27 address, command, control, clock and reset pins. UG586 v4.2 (PDF page 171) puts address and control in byte groups that hold no data and allows the two single pins only next to an address group that has a spare pin or holds CK. The 100 MHz clock also needs a clock capable pair, and all four of bank 35's pairs sit in the middle byte groups. With DM and CS kept, the sum is 51 pins or more, so it fails. Two arrangements work.
+- Keep everything in bank 35 by turning off the MIG data mask and chip select options and using internal VREF, which UG586 allows at 800 Mb/s and below. The clock then sits on a spare clock pair inside a data byte group. UG586 page 27 says the data mask cannot be turned off for an AXI interface, so the FPGA design must use MIG's native interface.
+- Move one data byte to bank 34 byte group T0, which is complete in this package (the package file lists 12 pins with a DQS pair). Bank 34 then runs at 1.35 V, which the architecture doc already allows, and the expansion header and LEDs move to bank 14. DM, CS, AXI and external tracking VREF all stay.
+
+I chose the second arrangement on December 21, 2026. Bank 34 now runs at 1.35 V, the architecture doc and power tree are updated, and MIG checks the pinout in Phase 5.
+
+### Decisions on the ADC supply and inputs
+
+Drafting the ADC sheet showed that DRVDD, taken from the 1.8 V buck, would come up about 2 ms before bank 15's 2.5 V supply and stay up after it at power down. SBAS533E gives no output current limit for the ADC's LVDS outputs, so nothing proved they stay inside the 10 mA per pin that DS181 Table 2 note 8 allows into an unpowered bank. I chose a second TPS7A2018, U108, enabled together with the 2.5 V LDO. The DRVDD ferrite filter is gone. The +3V3 budget rises to 1.35 A and the +1V8 budget falls to 0.33 A, and the buck peak currents were recomputed.
+
+The architecture doc had no input range. I chose 1 Vpp at full scale, which is TI's own gain of 2 circuit for the THS4541 (SLOS930C Figure 9-4), and a BAV99 clamp on each input as that figure shows.
+
+### Review results and second round of decisions
+
+Every drafted sheet was reviewed pin by pin against its datasheets. No netlist error was found on any of them. The findings led to four questions, which I settled as follows.
+
+- The eFuse overvoltage cutoff moves from 5.69 V to 6.02 V with R104 at 402 kΩ. A legal source at 5.5 V could stay locked out after a transient at the old setting, because the eFuse reconnected only below 5.17 V.
+- The DDR3L clock termination is 49.9 Ω per leg for a 100 Ω pair. UG586 contradicts itself between Figure 64, its caption and its text. My first note also cited AMD UG933 in support, and that was wrong, since UG933 gives 80 Ω differential for DDR3 and 100 Ω only for DDR2. The value still rests on the UG586 text (PDF page 175) and on TI's AM3358 rule that each leg equals the trace impedance (SLUSC35B Table 7-68 row 19).
+- ADC input overdrive is accepted with a stated limit. Every pin stays inside its absolute maximum up to 0.85 V either side of ground at the SMA. A later study found that other gain resistor values would hold the ADC pins to 1.86 V at the cost of about 3 dB more third harmonic distortion. That option stays recorded in docs/sheet_specs/05_ADC_AFE.md and is not used.
+- The SW pins of the TPS62130A symbol become power pins, which clears a false rule error on every buck.
+
+From here on every choice is logged with its reason.
+
+### Choices taken without asking
+
+- The output pins of the TPS7A20, TLV733P, LM7705 and TPS51200 symbols become power pins for the same reason as the SW pins. Only the electrical type changed.
+- DDR byte 1 rather than byte 0 sits in bank 34, because that order leaves the two byte lanes uncrossed on the way to the memory (UG586 page 172 allows it).
+- D102, a B5819W Schottky, carries current from +2V5 to +3V3 at power down so it does not flow through U107 (SBVS235C Section 7.3.3). C158 gives U107 the 1 µF its pin table recommends.
+- R144 bleeds +3V3, because the RTL8211F needs its supplies at 0 V for at least 100 ms between power cycles (Rev. 1.7 Table 53 note 2).
+- The amplifiers take their enable from +1V8_AVDD, so they stop driving the ADC when its supply falls.
+- Each FPGA VREF pin gets 22 nF, which keeps VREF_DDR under the TPS51200's 0.47 µF limit with worst case parts.
+- The VTT_PG pullup is 10 kΩ, since 100 kΩ could sit below the FPGA's input threshold with 15 µA of leakage.
+- ADBUS4 of the FT2232H gets a 10 kΩ pullup. A Trenz page reports that AMD's programmed FTDI devices use it as an enable. AMD's own schematic XTP610 still needs an AMD login.
+- R209 in the TDO line is 330 Ω, which gives the AMD cable margin while the FTDI EEPROM is blank.
+- The header J301 has no fuse. U104 limits its own current, and the sheet states a 0.5 A accessory limit.
+- The 47 µF capacitors on +3V3 and +2V5 are 10 V 1206 parts, because the 0805 parts lose about half their value at those voltages.
+
+### Smaller choices made while drafting
+
+- PUDC_B ties high, so the FPGA's I/O float during configuration instead of being pulled up (UG470 Table 2-4).
+- PHY_RST_N gets a 1 kΩ pulldown. Realtek gives no value for the PHY's internal pull up on that pin, and 1 kΩ works for any pull up above 3.4 kΩ.
+- The VCCADC filter gets 0.56 Ω in series with 10 µF across it. Murata's SPICE model of the bead shows the plain UG480 values peak by about 20 dB near 165 kHz, and the added pair holds that to 1.6 dB (docs/sheet_specs/ferrite_filters.md).
+- Bank 0 gets its own 47 µF, because UG483 Table 2-2 gives it a separate column.
+- The LM7705 VDD pins get 10 µF and 0.1 µF, as SNVS420D Figure 36 shows. Phase 2 had missed that figure.
+- A PROGRAM_B button and a DONE LED join the Config sheet, since UG470 recommends the button.
+
+### Phase 4 result
+
+All eight sheets are drawn and saved. Altium compiles the project with no errors. The netlist it compiles was compared with the design in tools/schgen, and all 307 nets match pin by pin with no differences. The other 85 nets are single pins marked no connect. The hierarchy check finds no unmatched port or sheet entry, and the drafting check finds nothing left to fix on the sheets. The board has 423 parts, and every resistor and capacitor carries a JLCPCB part number and a footprint.
+
+The ERC still gives 152 warnings, all in classes with a known cause.
+
+| Class | Why it is expected |
+|---|---|
+| Bidirectional pin meets an output or input pin or port | FPGA I/O and FT2232H bus pins are typed bidirectional, and they meet the ADC, PHY and sheet ports that have a direction |
+| Net with no driving source | The net is driven through a passive part only, such as a feedback divider, a soft start capacitor, a crystal, a pullup or a coupling capacitor |
+| VREF_DDR joins I/O and power pins | The FPGA VREF balls are ordinary I/O pins in AMD's package file, and U402 REFOUT is a power pin |
+
+### Things learned about Altium
+
+- Placing a copy of a library symbol also copies its unique IDs, so parts shared IDs and the compiler merged them. The drawing script now gives every object its own ID and derives each part's ID from its designator, so a redraw keeps the link to the PCB.
+- After a sheet with parts on it is redrawn, Altium's compiled model keeps the old parts and reports duplicates that are not in the file. Closing and reopening the project clears it.
+- A copied symbol sometimes arrives without its pins, and the ERC does not report it as an error. tools/schgen/check_pins.py now compares every placed part with its symbol, and check_ids.py checks the IDs.
+
+### Phase 5 preparation
+
+docs/pinout/fpga_pin_plan.csv holds the ball, net, bank, I/O standard and rule for every used FPGA pin. tools/pinout/make_xdc.py writes two constraint files from it, one for the Vivado I/O planner and one with the DDR3L pins under MIG's port names. Neither has been through Vivado, which is not installed on this machine.
+
+These points need Vivado or the first board.
+
+- MIG has to accept a data byte in bank 34, which is only partly bonded out in this package. If it refuses, the bank plan changes, so this is the first check.
+- Bank 34 has one bonded VREF ball, while UG471 speaks of using both. The fallback is an internal VREF of 0.675 V and needs no board change.
+- The SSTL135 names for DDR3L and the HSTL_I_18 input for ADC_SDOUT in a 2.5 V bank need Vivado's design rule check.
+
 ## December 20, 2026. Phase 1 part selection and Phase 2 power tree
 
 ### Review outcome for Phase 1

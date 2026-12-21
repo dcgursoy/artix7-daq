@@ -1,0 +1,4 @@
+pin,name,type,active_low,strap,description,source
+1,A1,passive,no,no,Anode (diode 1),"Nexperia BAV99 product data sheet (1 July 2022), Table 2 Pinning information, PDF p.2"
+2,K2,passive,no,no,Cathode (diode 2),"Nexperia BAV99 product data sheet (1 July 2022), Table 2 Pinning information, PDF p.2"
+3,"K1, A2",passive,no,no,"Cathode (diode 1) and anode (diode 2), the common node of the series pair","Nexperia BAV99 product data sheet (1 July 2022), Table 2 Pinning information, PDF p.2"

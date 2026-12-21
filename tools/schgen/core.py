@@ -139,11 +139,14 @@ class Part:
     params: dict = field(default_factory=dict)
     nets: dict = field(default_factory=dict)  # pin number or name -> net
     stub: int = 200  # stub length for this part's pins
+    part: int = 1  # part of a multi-part symbol (U301 parts 1 to 7)
 
     def pin_ends(self, key):
         """Absolute electrical end and outward direction of each pin matching key."""
         out = []
         for p in self.sym.pin(key):
+            if self.sym.part_count > 1 and p.part != self.part:
+                continue
             ex, ey = p.end
             rx, ry = rotate(ex, ey, self.rot)
             out.append((p, self.x + rx, self.y + ry, rotate_dir(p.direction, self.rot)))
@@ -164,6 +167,8 @@ class Sheet:
         self.port_rows = []  # (net, x, y, d): a port in free space, joined to a label by a wire
         self.labels = []  # (net, x, y, d): label, port or power port at the end of a drawn wire
         self.texts = []  # (x, y, text): sheet notes
+        self.group_gap = GRID  # power pins this close on one part share one power port
+        self.wire_labels = set()  # nets named by wire_label (no automatic label needed)
 
     # ---- explicit wiring: pins whose net starts with '~' get no stub; draw them here ----
     def part(self, ref):
@@ -199,6 +204,12 @@ class Sheet:
 
     def text(self, x, y, s):
         self.texts.append((x, y, s))
+
+    def wire_label(self, net, x, y, vertical=False):
+        """Net label lying on a drawn wire at (x, y), text reading along the wire."""
+        self.extra_ops.append({"op": "add_net_label", "x": x, "y": y, "text": net,
+                               "orientation": 1 if vertical else 0, "justification": 0})
+        self.wire_labels.add(net)
 
     def vchain(self, x, y_top, specs, nets, pitch=600, tap="R", tap_len=300):
         """Two-pin parts stacked at x (rotation 90: pin 2 on top), the first centred at
@@ -266,11 +277,14 @@ class Sheet:
         for pt in self.parts:
             ops.append({"op": "place_component", "library": library, "symbol": pt.sym.name,
                         "designator": pt.ref, "x": pt.x, "y": pt.y, "rotation": pt.rot,
-                        "comment": pt.value})
+                        "comment": pt.value, "part": pt.part})
             if pt.value:
                 ops.append({"op": "set_parameter", "designator": pt.ref, "name": "Value",
                             "value": pt.value, "visible": False})
             for k, v in pt.params.items():
+                if k == "Footprint":  # a footprint model, not a parameter
+                    ops.append({"op": "set_footprint", "designator": pt.ref, "footprint": v})
+                    continue
                 ops.append({"op": "set_parameter", "designator": pt.ref, "name": k,
                             "value": v, "visible": False})
         seen = set()
@@ -308,7 +322,7 @@ class Sheet:
         (NetQ101_1) and the board's net classes miss it (found at the Phase 4 netlist
         import: GH_x, GL_x, SW5, BRAKE_SW, ...). The label sits on the longest drawn wire
         that touches one of the net's pins, at its middle snapped to the 100 mil grid."""
-        named = {n for n, *_ in self.labels}
+        named = {n for n, *_ in self.labels} | self.wire_labels
         wired = {}
         for pt in self.parts:
             for key, net in pt.nets.items():
@@ -351,7 +365,7 @@ class Sheet:
         for p in ends[1:]:
             prev = cur[-1]
             gap = abs(p[1] - prev[1]) if horiz else abs(p[0] - prev[0])
-            if gap <= GRID:
+            if gap <= getattr(self, "group_gap", GRID):
                 cur.append(p)
             else:
                 runs.append(cur)
@@ -380,7 +394,7 @@ class Sheet:
         if net in self.power_nets:
             style = self.power_nets[net]
             return [{"op": "add_power_port", "x": x, "y": y, "text": net, "style": style,
-                     "orientation": PORT_ORIENT[d], "show_net_name": style != "power_ground"}]
+                     "orientation": PORT_ORIENT[d], "show_net_name": style not in ("power_ground", "earth")}]
         if net in self.port_nets and net not in self._ported:
             self._ported.add(net)  # one port per net; other pins of the net get net labels
             width = self._port_w  # same width for every port on the sheet
@@ -543,6 +557,44 @@ def check_wiring(sheet, library="LIB"):
             if not mates:
                 problems.append(f"open: {who} ({net}) reaches nothing")
     return problems
+
+
+def auto_text_ops(sheet):
+    """Default text spots for parts drawn as a box: designator and part number above the
+    top left corner, where no ground port or bottom pin wire runs. A part with pins on
+    its top edge gets its part number under the bottom left corner. Rotated parts and
+    two pin symbols keep Altium's own spots; a one pin test pad with its pin down gets
+    its texts above it."""
+    ops = []
+    for pt in sheet.parts:
+        if pt.rot != 0:
+            continue
+        pins = [p for p in pt.sym.pins if pt.sym.part_count == 1 or p.part == pt.part]
+        rects = [g.split("|") for g in pt.sym.graphics if g.startswith("rectangle|")]
+        rects = [f for f in rects if pt.sym.part_count == 1 or f[1] == str(pt.part)]
+        if rects and not any(p.direction == "U" for p in pins):
+            x1, y1, x2, y2 = map(int, rects[0][-4:])
+            x, top = pt.x + min(x1, x2), pt.y + max(y1, y2)
+        elif rects:  # pins on the top edge: part number under the bottom left corner instead
+            x1, y1, x2, y2 = map(int, rects[0][-4:])
+            part = pt.part if pt.sym.part_count > 1 else ""
+            ops.append({"op": "text_pos", "ref": pt.ref, "param": "Designator", "x": pt.x + min(x1, x2),
+                        "y": pt.y + max(y1, y2) + 50, "orient": 0, "just": 0, "part": part})
+            down = [p.body_x for p in pins if p.direction == "D"]
+            cx = min(x1, x2)
+            if down and 65 * len(pt.value) > min(down) - cx - 50:
+                cx = max(down) + 100  # too long to end before the bottom pins, so start after them
+            ops.append({"op": "text_pos", "ref": pt.ref, "param": "Comment", "x": pt.x + cx,
+                        "y": pt.y + min(y1, y2) - 50, "orient": 0, "just": 6, "part": part})
+            continue
+        elif len(pins) == 1 and pins[0].direction == "D":
+            x, top = pt.x - 30, pt.y + 60
+        else:
+            continue
+        for param, dy in (("Designator", 140), ("Comment", 50)):
+            ops.append({"op": "text_pos", "ref": pt.ref, "param": param, "x": x, "y": top + dy,
+                        "orient": 0, "just": 0, "part": pt.part if pt.sym.part_count > 1 else ""})
+    return ops
 
 
 def textfix_ops(module_name):

@@ -1,0 +1,3 @@
+pin,name,type,active_low,strap,description,source
+1,K,passive,no,no,"Cathode, marked '-' and by the bar on the body. The maker prints no pin numbers; 1 = cathode is the project convention. Pad 1 at -x.","JCET B5817W-5819W data sheet (D, Mar 2015), p.1 marking table, package sketch and 'The marking bar indicates the cathode'; p.3 package outline ('-' at the bar)"
+2,A,passive,no,no,"Anode, marked '+', the end without the bar. The maker prints no pin numbers; 2 = anode is the project convention. Pad 2 at +x.","JCET B5817W-5819W data sheet (D, Mar 2015), p.1 marking table and package sketch; p.3 package outline ('+')"

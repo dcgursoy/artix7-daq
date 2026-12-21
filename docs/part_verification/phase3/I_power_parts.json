@@ -1,0 +1,72 @@
+[
+ {
+  "footprint": "JSCJ_SOD123",
+  "parts": [
+   "B5819W SL"
+  ],
+  "refs": [
+   "D102"
+  ],
+  "symbol": "B5819W_SOD123",
+  "source": {
+   "doc": "Jiangsu Changjiang Electronics Technology (JCET / JSCJ) 'B5817W-5819W SCHOTTKY BARRIER DIODE, SOD-123 Plastic-Encapsulate Diodes' data sheet (4 pages)",
+   "rev": "D, Mar 2015 (page footer); LCSC copy for C8598 downloaded 2026-12-21",
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--B5819W-SL_C8598.pdf (file served from https://datasheet.lcsc.com/datasheet/pdf/4ac2c059be7c462694ab0715ce987a85.pdf)",
+   "land_pattern_page": "p.3 'SOD-123 Suggested Pad Layout': two lands 0.8 (along the part) x 1 (across), 3.24 centre to centre, general tolerance +/-0.05 mm, 'for reference purposes only'",
+   "outline_page": "p.3 'SOD-123 Package Outline Dimensions': E 2.6 to 2.8 and D 1.5 to 1.7 (body), E1 3.55 to 3.85 (over the leads), A 1.05 to 1.25 (height), b 0.45 to 0.65 (lead width), L1 0.25 to 0.45 (foot length); polarity on p.1 and p.3"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.62,
+    "y": 0.0,
+    "w": 0.8,
+    "h": 1.0,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 1.62,
+    "y": 0.0,
+    "w": 0.8,
+    "h": 1.0,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by the maker. Copper-defined (NSMD) pads with the board default mask expansion; no stencil aperture is given, so paste is 1:1 with the pads.",
+  "thermal_vias": null,
+  "body": {
+   "x": 2.8,
+   "y": 1.7,
+   "h_max": 1.25
+  },
+  "pin1": "Pad 1 = cathode (-), the end with the marking bar, at -x. Pad 2 = anode (+) at +x. The maker prints no pin numbers, only '-' and '+' (p.1 marking table and package sketch, p.3 outline) and the sentence that the marking bar indicates the cathode (p.1). Numbering the cathode 1 is this project's convention for diodes and LEDs (tools/schgen/symbols_generic.py, LED_pins.csv).",
+  "min_pad_gap_mm": 2.44,
+  "flags": [
+   "JLCPCB C8598, BASIC, 1,488,844 in stock (JLCPCB part detail endpoint, 2026-12-21).",
+   "Pad geometry: 3.24 is dimensioned between the land centre lines, so x = +/-3.24/2 = +/-1.62. Inner gap 3.24 - 0.8 = 2.44, outer span 3.24 + 0.8 = 4.04.",
+   "Lead coverage: the lead tips are at +/-1.775 to +/-1.925 (E1/2) and the lands span +/-1.22 to +/-2.02, so at least 0.095 mm of land is left outside the tip. Land width 1.0 against a lead of 0.65 maximum.",
+   "Orientation: the p.3 outline draws the cathode bar on the right, while the p.1 marking table draws it on the left. This footprint follows p.1, with the cathode (pad 1) at -x. Check that the JLCPCB placement preview puts the bar over pad 1.",
+   "Pin numbers are a project convention, not the maker's: 1 = cathode, 2 = anode.",
+   "Circuit use: anode (pad 2) on +2V5, cathode (pad 1) on +3V3, beside U107. D102 is a proposed designator, the next free D number on the power sheet.",
+   "Peak current at power down: with 170 uF and a 1 A load on +3V3 and 60 uF on +2V5, the diode carries 1 A x 60/(170 + 60) = 0.26 A. At the 1.35 A rail budget it is 0.35 A. With the +3V3 capacitance derated to 100 uF as well it is 0.51 A. Ratings: 1 A average, 1.5 A repetitive peak, 9 A surge for 8.3 ms (p.1).",
+   "Forward voltage read from the p.2 B5819W curve (vector data, typical): 0.35 V at 0.26 A, 0.37 V at 0.35 A and 0.40 V at 0.51 A at 25 C; 0.28, 0.30 and 0.34 V at 100 C. The only guaranteed limits are 0.6 V at 1 A and 0.9 V at 3 A at 25 C (p.1).",
+   "Reverse leakage read from the p.2 B5819W curve at 1 V, the lowest voltage plotted (typical): 4.8 uA at 25 C, 54 uA at 75 C, 0.42 mA at 100 C. The normal 0.8 V reverse is just below the plotted range. The guaranteed limit is 1 mA at 40 V and 25 C (p.1). Reverse rating 40 V."
+  ],
+  "unverified": [
+   "The maker does not state the solder mask opening or a stencil aperture.",
+   "The forward voltage at the estimated peak current and the leakage near 0.8 V are typical curve readings, not guaranteed limits.",
+   "The maker calls its pad layout a reference only."
+  ]
+ }
+]

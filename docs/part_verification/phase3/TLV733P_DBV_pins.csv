@@ -3,4 +3,4 @@ pin,name,type,active_low,strap,description,source
 2,GND,ground,no,no,Ground pin,"SBVS235C Rev C (Jul 2019) Pin Functions table and DBV Package figure, PDF p.4"
 3,EN,input,no,no,"Enable, above VEN(HI) turns the regulator on and below VEN(LO) shuts it down. There is no internal pulldown, connect EN to IN if shutdown is not needed (Section 7.3.2, p.14)","SBVS235C Rev C (Jul 2019) Pin Functions table and DBV Package figure, PDF p.4, Section 7.3.2 PDF p.14"
 4,NC,no connect,no,no,No internal connection,"SBVS235C Rev C (Jul 2019) Pin Functions table and DBV Package figure, PDF p.4"
-5,OUT,output,no,no,Regulated output voltage pin,"SBVS235C Rev C (Jul 2019) Pin Functions table and DBV Package figure, PDF p.4"
+5,OUT,power output,no,no,Regulated output voltage pin,"SBVS235C Rev C (Jul 2019) Pin Functions table and DBV Package figure, PDF p.4"

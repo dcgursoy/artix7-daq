@@ -3,4 +3,4 @@ pin,name,type,active_low,strap,description,source
 2,GND,ground,no,no,Common ground,"SBVS338H Rev H (Jul 2024) Pin Functions X2SON SOT-23 table and Figure 4-4, PDF p.4"
 3,EN,input,no,no,"Enable, high turns the regulator on and low turns it off and discharges OUT. Internal 500 kOhm pulldown holds it off by default and is disconnected when EN is high","SBVS338H Rev H (Jul 2024) Pin Functions X2SON SOT-23 table and Figure 4-4, PDF p.4"
 4,N/C,no connect,no,no,No internal electrical connection,"SBVS338H Rev H (Jul 2024) Pin Functions X2SON SOT-23 table and Figure 4-4, PDF p.4"
-5,OUT,output,no,no,"Regulated output voltage, needs a low ESR capacitor to ground. Internal 150 Ohm pulldown discharges it in shutdown","SBVS338H Rev H (Jul 2024) Pin Functions X2SON SOT-23 table and Figure 4-4, PDF p.4"
+5,OUT,power output,no,no,"Regulated output voltage, needs a low ESR capacitor to ground. Internal 150 Ohm pulldown discharges it in shutdown","SBVS338H Rev H (Jul 2024) Pin Functions X2SON SOT-23 table and Figure 4-4, PDF p.4"

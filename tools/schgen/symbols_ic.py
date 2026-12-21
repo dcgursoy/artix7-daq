@@ -57,6 +57,10 @@ add(from_table("TPD2E2U06_DRL", "TI TPD2E2U06 two channel ESD protection for USB
                right=["1", "2"],
                bottom=[None, "4"], width=800))
 
+# I_power_parts.json: anode on the left (+2V5), cathode on the right (+3V3), beside U107
+add(from_table("B5819W_SOD123", "JSCJ B5819W SL 40 V 1 A Schottky diode, SOD-123 (pin 1 cathode, pin 2 anode)",
+               "D?", left=["2"], right=["1"], width=600))
+
 
 # Group B, analog and digital ICs (B_ics.json / B_ics.md)
 add(from_table("THS4541Q1_RGT", "TI THS4541-Q1 850 MHz negative rail input fully differential amplifier, VQFN-16 RGT",
@@ -149,6 +153,10 @@ add(from_table("XTAL_YSX321SL", "YXC YSX321SL 3225 crystal (Y701 25 MHz), pins 1
                "Y?", left=["1"], right=["3"], bottom=["2", "4"], width=800,
                rename={"1": "XTAL1", "3": "XTAL2"}))
 
+add(from_table("XTAL25_L327S250L11L", "Lucki L327S250L11L 25 MHz 12 pF 3225 crystal (Y701), pins 1 and 3 crystal, 2 and 4 ground",
+               "Y?", left=["1"], right=["3"], bottom=["2", "4"], width=800,
+               rename={"1": "XTAL_IN", "3": "XTAL_OUT"}))
+
 add(from_table("SMA_EDGE", "XUNPU SMA-KE-347 edge launch SMA jack for a 1.6 mm board, 50 ohm",
                "J?", left=["1"], right=[], bottom=[None, "2"], width=600))
 
@@ -165,3 +173,12 @@ add(from_table("CONN_02x12_BOX", "2.54 mm 2x12 shrouded box header (expansion), 
 
 add(from_table("SW_TACT_TS1187A", "XKB TS-1187A SMD tactile switch, A and B joined, C and D joined, press joins both pairs",
                "SW?", left=["A", "B"], right=["C", "D"], width=600))
+
+# Group G, ADC sheet parts (G_adc_parts.json). K2 and the common node sit where the clamp on the
+# ADC sheet needs them: K2 goes to the positive rail, A1 to ground, the common node to the signal.
+add(from_table("BAV99_SOT23", "Nexperia BAV99 high speed switching diode, two diodes in series, SOT-23 "
+               "(1 = A1 anode of diode 1, 2 = K2 cathode of diode 2, 3 = common node K1 and A2)",
+               "D?", left=["2", None, "1"], right=[None, "3"], width=600))
+
+# by library name, for the sheet modules: SYM["TPS62130_RGT"]
+SYM = {s.name: s for s in IC}

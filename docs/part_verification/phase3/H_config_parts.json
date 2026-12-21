@@ -1,0 +1,67 @@
+[
+ {
+  "footprint": "SUNLORD_GZ1608_0603",
+  "parts": [
+   "GZ1608D601TF"
+  ],
+  "refs": [
+   "FB201",
+   "FB202"
+  ],
+  "symbol": "FB",
+  "source": {
+   "doc": "Sunlord 'Specifications for Multi-layer Chip Ferrite Bead', GZ Series, SPEC No. GZ10130000 (17 pages)",
+   "rev": "Rev. 01 (New release, effective date left blank on p.2); PDF created 2013-11-19 (metadata); LCSC copy linked for C74328 (GZ1608D400TFB2P-VH), downloaded 2026-12-21",
+   "url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Sunlord-GZ1608D400TFB2P-VH-SMT-_C74328.pdf",
+   "land_pattern_page": "p.3 Fig. 4-2 and Table 4-1 'recommended PCB pattern for reflow soldering', type 1608 [0603]: A 0.60~0.80 (gap between lands), B 0.60~0.80 (land length), C 0.60~0.80 (land width), mm",
+   "outline_page": "p.3 Fig. 4-1, Fig. 4-3 and Table 4-1, type 1608 [0603]: L 1.6+/-0.15, W 0.8+/-0.15, T 0.8+/-0.15, terminal a 0.3+/-0.2 mm. Same values on p.1 of the current GZ Series catalogue sheet (Revised 2024/6/19), the PDF JLCPCB links for C1002"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.7,
+    "y": 0.0,
+    "w": 0.7,
+    "h": 0.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.7,
+    "y": 0.0,
+    "w": 0.7,
+    "h": 0.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Fig. 4-2 draws solder resist across the trace at the outer end of each land, so the land ends at the resist edge. Sunlord gives no mask expansion and no stencil aperture. Default 1:1 / NSMD.",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.75,
+   "y": 0.95,
+   "h_max": 0.95
+  },
+  "pin1": "Pad 1 at -x. Unpolarised two terminal part; the specification shows no polarity mark.",
+  "min_pad_gap_mm": 0.7,
+  "flags": [
+   "Sunlord states ranges, not single values: A, B and C are each 0.60 to 0.80 mm for type 1608. The middle of each range, 0.70 mm, is used for all three. Pads are B x C = 0.70 x 0.70 at x = +/-(A + B)/2 = +/-0.70. Choosing the midpoint is an engineering choice inside the maker's limits.",
+   "The current GZ Series sheet linked for C1002 (Revised 2024/6/19, 12 pages) has no land pattern. The pattern comes from the older GZ Series specification SPEC No. GZ10130000, whose Appendix A lists GZ1608D601TF on p.9 (600 ohm +/-25 % at 100 MHz, DCR 0.45 ohm max, 200 mA max), the same rating as p.3 of the 2024 sheet. L, W, T and a for type 1608 are identical in both documents.",
+   "Body x, y and h_max are the maximum L, W and T (1.6 + 0.15, 0.8 + 0.15, 0.8 + 0.15).",
+   "JLCPCB C1002, BASIC, 787,684 in stock (JLCPCB parts API, 2026-12-21)."
+  ],
+  "unverified": [
+   "No later Sunlord land pattern for the GZ1608 was found, so the 2013 pattern was not checked against a current revision.",
+   "No stencil recommendation in either document."
+  ]
+ }
+]

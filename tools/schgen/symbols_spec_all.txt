@@ -330,9 +330,9 @@ PIN|13|EN|eElectricInput|eRotate180|0|-500|1|200|1|1
 PIN|9|SS/TR|eElectricInput|eRotate180|0|-600|1|200|1|1
 PIN|7|FSW|eElectricInput|eRotate180|0|-700|1|200|1|1
 PIN|8|DEF|eElectricInput|eRotate180|0|-800|1|200|1|1
-PIN|1|SW|eElectricOutput|eRotate0|1400|-100|1|200|1|1
-PIN|2|SW|eElectricOutput|eRotate0|1400|-200|1|200|1|1
-PIN|3|SW|eElectricOutput|eRotate0|1400|-300|1|200|1|1
+PIN|1|SW|eElectricPower|eRotate0|1400|-100|1|200|1|1
+PIN|2|SW|eElectricPower|eRotate0|1400|-200|1|200|1|1
+PIN|3|SW|eElectricPower|eRotate0|1400|-300|1|200|1|1
 PIN|14|VOS|eElectricInput|eRotate0|1400|-500|1|200|1|1
 PIN|5|FB|eElectricInput|eRotate0|1400|-600|1|200|1|1
 PIN|4|PG|eElectricOpenCollector|eRotate0|1400|-800|1|200|1|1
@@ -349,9 +349,9 @@ PIN|10|VIN|eElectricPower|eRotate180|0|-100|1|200|1|1
 PIN|2|VLDOIN|eElectricPower|eRotate180|0|-200|1|200|1|1
 PIN|1|REFIN|eElectricInput|eRotate180|0|-400|1|200|1|1
 PIN|7|EN|eElectricInput|eRotate180|0|-500|1|200|1|1
-PIN|3|VO|eElectricOutput|eRotate0|1500|-100|1|200|1|1
+PIN|3|VO|eElectricPower|eRotate0|1500|-100|1|200|1|1
 PIN|5|VOSNS|eElectricInput|eRotate0|1500|-200|1|200|1|1
-PIN|6|REFOUT|eElectricOutput|eRotate0|1500|-300|1|200|1|1
+PIN|6|REFOUT|eElectricPower|eRotate0|1500|-300|1|200|1|1
 PIN|9|PGOOD|eElectricOpenCollector|eRotate0|1500|-500|1|200|1|1
 PIN|8|GND|eElectricPower|eRotate270|600|-1000|1|200|1|1
 PIN|4|PGND|eElectricPower|eRotate270|700|-1000|1|200|1|1
@@ -364,7 +364,7 @@ SYMBOL|TPS7A20_DBV|TI TPS7A20 300 mA low noise LDO, SOT-23-5 DBV (EN has an inte
 PIN|1|IN|eElectricPower|eRotate180|0|-100|1|200|1|1
 PIN|3|EN|eElectricInput|eRotate180|0|-200|1|200|1|1
 PIN|4|N/C|eElectricPassive|eRotate180|0|-400|1|200|1|1
-PIN|5|OUT|eElectricOutput|eRotate0|900|-100|1|200|1|1
+PIN|5|OUT|eElectricPower|eRotate0|900|-100|1|200|1|1
 PIN|2|GND|eElectricPower|eRotate270|500|-500|1|200|1|1
 GRAPHIC|rectangle|1|1|0|0|0|900|-500
 DESIGNATOR|U?
@@ -374,7 +374,7 @@ SYMBOL|TLV733P_DBV|TI TLV733P 300 mA LDO with active discharge, SOT-23-5 DBV (EN
 PIN|1|IN|eElectricPower|eRotate180|0|-100|1|200|1|1
 PIN|3|EN|eElectricInput|eRotate180|0|-200|1|200|1|1
 PIN|4|NC|eElectricPassive|eRotate180|0|-400|1|200|1|1
-PIN|5|OUT|eElectricOutput|eRotate0|900|-100|1|200|1|1
+PIN|5|OUT|eElectricPower|eRotate0|900|-100|1|200|1|1
 PIN|2|GND|eElectricPower|eRotate270|500|-500|1|200|1|1
 GRAPHIC|rectangle|1|1|0|0|0|900|-500
 DESIGNATOR|U?
@@ -400,7 +400,7 @@ PIN|4|VDD|eElectricPower|eRotate180|0|-100|1|200|1|1
 PIN|3|SD|eElectricInput|eRotate180|0|-200|1|200|1|1
 PIN|1|CF+|eElectricPassive|eRotate180|0|-400|1|200|1|1
 PIN|8|CF-|eElectricPassive|eRotate180|0|-500|1|200|1|1
-PIN|6|VOUT|eElectricOutput|eRotate0|1000|-100|1|200|1|1
+PIN|6|VOUT|eElectricPower|eRotate0|1000|-100|1|200|1|1
 PIN|7|CRES|eElectricPassive|eRotate0|1000|-200|1|200|1|1
 PIN|2|VSS|eElectricPower|eRotate270|400|-600|1|200|1|1
 PIN|5|VSS|eElectricPower|eRotate270|500|-600|1|200|1|1
@@ -428,6 +428,13 @@ PIN|2|NC|eElectricPassive|eRotate0|900|-200|1|200|1|1
 PIN|4|GND|eElectricPower|eRotate270|500|-400|1|200|1|1
 GRAPHIC|rectangle|1|1|0|0|0|900|-400
 DESIGNATOR|U?
+COMMENT|=Value|1
+SYMPARAM|Value|?|0
+SYMBOL|B5819W_SOD123|JSCJ B5819W SL 40 V 1 A Schottky diode, SOD-123 (pin 1 cathode, pin 2 anode)|1
+PIN|2|A|eElectricPassive|eRotate180|0|-100|1|200|1|1
+PIN|1|K|eElectricPassive|eRotate0|600|-100|1|200|1|1
+GRAPHIC|rectangle|1|1|0|0|0|600|-200
+DESIGNATOR|D?
 COMMENT|=Value|1
 SYMPARAM|Value|?|0
 SYMBOL|THS4541Q1_RGT|TI THS4541-Q1 850 MHz negative rail input fully differential amplifier, VQFN-16 RGT|1
@@ -837,6 +844,15 @@ GRAPHIC|rectangle|1|1|0|0|0|1300|-400
 DESIGNATOR|Y?
 COMMENT|=Value|1
 SYMPARAM|Value|?|0
+SYMBOL|XTAL25_L327S250L11L|Lucki L327S250L11L 25 MHz 12 pF 3225 crystal (Y701), pins 1 and 3 crystal, 2 and 4 ground|1
+PIN|1|XTAL_IN|eElectricPassive|eRotate180|0|-100|1|200|1|1
+PIN|3|XTAL_OUT|eElectricPassive|eRotate0|1600|-100|1|200|1|1
+PIN|2|GND|eElectricPower|eRotate270|700|-400|1|200|1|1
+PIN|4|GND|eElectricPower|eRotate270|800|-400|1|200|1|1
+GRAPHIC|rectangle|1|1|0|0|0|1600|-400
+DESIGNATOR|Y?
+COMMENT|=Value|1
+SYMPARAM|Value|?|0
 SYMBOL|SMA_EDGE|XUNPU SMA-KE-347 edge launch SMA jack for a 1.6 mm board, 50 ohm|1
 PIN|1|SIG|eElectricPassive|eRotate180|0|-100|1|200|1|1
 PIN|2|GND|eElectricPower|eRotate270|500|-400|1|200|1|1
@@ -899,5 +915,13 @@ PIN|C|C|eElectricPassive|eRotate0|600|-100|1|200|1|1
 PIN|D|D|eElectricPassive|eRotate0|600|-200|1|200|1|1
 GRAPHIC|rectangle|1|1|0|0|0|600|-300
 DESIGNATOR|SW?
+COMMENT|=Value|1
+SYMPARAM|Value|?|0
+SYMBOL|BAV99_SOT23|Nexperia BAV99 high speed switching diode, two diodes in series, SOT-23 (1 = A1 anode of diode 1, 2 = K2 cathode of diode 2, 3 = common node K1 and A2)|1
+PIN|2|K2|eElectricPassive|eRotate180|0|-100|1|200|1|1
+PIN|1|A1|eElectricPassive|eRotate180|0|-300|1|200|1|1
+PIN|3|K1, A2|eElectricPassive|eRotate0|900|-200|1|200|1|1
+GRAPHIC|rectangle|1|1|0|0|0|900|-400
+DESIGNATOR|D?
 COMMENT|=Value|1
 SYMPARAM|Value|?|0

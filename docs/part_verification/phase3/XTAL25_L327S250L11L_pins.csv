@@ -1,0 +1,5 @@
+pin,name,type,active_low,strap,description,source
+1,Xtal Terminal (Input),passive (crystal terminal),-,-,"Crystal terminal; the resonator is between #1 and #3 (diagonal). Lucki labels it the input: to RTL8211F XTAL_IN (pin 36) with its load capacitor to GND. 25.000 MHz, fundamental, CL 12 pF (p.1 'Specififications' table).","Lucki L327S250L11L specification sheet (1 page, no rev/date printed) p.1 'Pin / Function' table and 'Dimensions' top view"
+2,GND,ground,-,-,Labelled GND. Connect to GND.,"Lucki L327S250L11L specification sheet (1 page, no rev/date printed) p.1 'Pin / Function' table and 'Dimensions' top view"
+3,Xtal Terminal (Output),passive (crystal terminal),-,-,Crystal terminal (other end of the resonator). Lucki labels it the output: to RTL8211F XTAL_OUT/EXT_CLK (pin 37) with its load capacitor to GND.,"Lucki L327S250L11L specification sheet (1 page, no rev/date printed) p.1 'Pin / Function' table and 'Dimensions' top view"
+4,GND,ground,-,-,Labelled GND. Connect to GND.,"Lucki L327S250L11L specification sheet (1 page, no rev/date printed) p.1 'Pin / Function' table and 'Dimensions' top view"

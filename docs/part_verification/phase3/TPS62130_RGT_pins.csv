@@ -1,7 +1,7 @@
 pin,name,type,active_low,strap,description,source
-1,SW,output,no,no,Switch node connected to the internal MOSFET switches. Connect the inductor between SW and the output capacitor,"SLVSAG7F Rev F (Nov 2021) Table 6-1 and Figure 6-1, PDF p.3"
-2,SW,output,no,no,"Switch node, same net as pins 1 and 3","SLVSAG7F Rev F (Nov 2021) Table 6-1 and Figure 6-1, PDF p.3"
-3,SW,output,no,no,"Switch node, same net as pins 1 and 2","SLVSAG7F Rev F (Nov 2021) Table 6-1 and Figure 6-1, PDF p.3"
+1,SW,power output,no,no,Switch node connected to the internal MOSFET switches. Connect the inductor between SW and the output capacitor,"SLVSAG7F Rev F (Nov 2021) Table 6-1 and Figure 6-1, PDF p.3"
+2,SW,power output,no,no,"Switch node, same net as pins 1 and 3","SLVSAG7F Rev F (Nov 2021) Table 6-1 and Figure 6-1, PDF p.3"
+3,SW,power output,no,no,"Switch node, same net as pins 1 and 2","SLVSAG7F Rev F (Nov 2021) Table 6-1 and Figure 6-1, PDF p.3"
 4,PG,open-drain,no,no,"Power good output, high when VOUT is ready, needs a pullup. TPS62130A pulls PG low while EN is low (Device Comparison Table, p.3)","SLVSAG7F Rev F (Nov 2021) Table 6-1 and Figure 6-1, PDF p.3"
 5,FB,input,no,no,"Voltage feedback of the adjustable version, connect the resistive divider here","SLVSAG7F Rev F (Nov 2021) Table 6-1 and Figure 6-1, PDF p.3"
 6,AGND,ground,no,no,Analog ground. Connect directly to the exposed thermal pad and the common ground plane,"SLVSAG7F Rev F (Nov 2021) Table 6-1 and Figure 6-1, PDF p.3"

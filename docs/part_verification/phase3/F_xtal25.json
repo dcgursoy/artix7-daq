@@ -1,0 +1,95 @@
+[
+ {
+  "footprint": "LUCKI_L327S_SMD3225_4PAD",
+  "parts": [
+   "L327S250L11L"
+  ],
+  "refs": [
+   "Y701"
+  ],
+  "symbol": "XTAL25_L327S250L11L",
+  "source": {
+   "doc": "LUCKI CM ELECTRONICS Co.,Ltd specification sheet for LK P/N L327S250L11L (1 page, www.lucki.com.cn; sections 'Features', 'Specififications' [sic], 'Dimensions (unit: mm)', 'Land pattern (unit: mm)', 'Pin / Function' table). Part-specific: the table states 25.000 MHz, fundamental, +/-10 ppm at 25 C, -40 to +85 C / +/-20 ppm, ESR 20 ohm, C0 2 pF max, CL 12 pF, aging +/-2 ppm/year max",
+   "rev": "No revision or date printed; PDF created and modified 2022-11-15 (metadata); LCSC copy for C5261161 downloaded 2026-12-21",
+   "url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2212021030_Lucki-L327S250L11L_C5261161.pdf",
+   "land_pattern_page": "p.1 'Land pattern (unit: mm)' (x: 1.4 / 0.8 / 1.4; y: 1.2 / 0.5 / 1.2)",
+   "outline_page": "p.1 'Dimensions (unit: mm)': top view 3.2+/-0.1 x 2.5+/-0.1, side view 0.7 Max., bottom view (terminal gaps 1.2 in x and 0.7 in y; chamfered #1 terminal); 'Pin / Function' table (#1 Xtal Terminal (Input), #2 GND, #3 Xtal Terminal (Output), #4 GND)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.1,
+    "y": -0.85,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 1.1,
+    "y": -0.85,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": 1.1,
+    "y": 0.85,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -1.1,
+    "y": 0.85,
+    "w": 1.4,
+    "h": 1.2,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified by Lucki. Default 1:1 / NSMD per board rules. No stencil recommendation (paste 1:1 by default).",
+  "thermal_vias": null,
+  "body": {
+   "x": 3.3,
+   "y": 2.6,
+   "h_max": 0.7
+  },
+  "pin1": "Pad 1 bottom-left (-1.10, -0.85) in the top view: the p.1 top-view outline puts #1 bottom-left, #2 bottom-right, #3 top-right, #4 top-left (counter-clockwise). The p.1 bottom view is the mirror image (#1 bottom-right, #2 bottom-left, #3 top-left, #4 top-right) and draws the #1 terminal with a chamfered corner. The top view shows no lid marking or pin-1 mark, so add a silkscreen dot. Crystal between #1 and #3.",
+  "min_pad_gap_mm": 0.5,
+  "flags": [
+   "JLCPCB C5261161, EXTENDED (not Basic; preferredComponentFlag false), 2,640 in stock (JLCPCB parts API, 2026-12-21 00:31 local). JLCPCB part name '25MHz +/-10ppm 12pF', package SMD3225-4P, description '-40~+85C 12pF 25MHz Crystal Oscillator +/-10ppm SMD3225-4P'. C9006 was the only Basic crystal among the 848 in-stock crystals the API returned for '25MHz', so no Basic part beats it on ESR.",
+   "Checked against RTL8211F Rev 1.7 Table 56 (printed p.55, PDF p.62, page as cited in the YXC_YSX321SL entry). (1) Fundamental mode is ticked on p.1; parallel resonance is implied by the stated 12 pF load capacitance. AT cut is not stated on this sheet (see unverified). (2) Tolerance: +/-10 ppm at 25 C plus +/-20 ppm over -40 to +85 C (wider than 0 to 70 C) plus +/-2 ppm/year max aging gives +/-32 ppm worst case. That leaves 18 ppm of the +/-50 ppm budget for load-capacitor tolerance and PCB layout, which Table 56 includes. The YXC C9006 budget was +/-33 ppm, so this pick gains 1 ppm. (3) ESR 20 ohm against the 50 ohm limit: 30 ohm margin (C9006: 50 ohm, no margin). (4) Drive level: the sheet offers '10, 100, 300 uW or specify' under 'Drive level (Max.)'. Every option is below 0.5 mW. (5) Shunt capacitance C0 is 2 pF max (C9006: 3 pF).",
+   "Derived, not from either datasheet: the Pierce critical transconductance gm_crit = 4 * ESR * (2*pi*f)^2 * (C0 + CL)^2 (ST AN2867 form) at 25 MHz is 0.39 mA/V for this part (ESR 20, C0 2, CL 12) against 1.11 mA/V for C9006 (ESR 50, C0 3, CL 12). That is about 2.9x more start-up margin for the same RTL8211F oscillator. Realtek does not state the oscillator gm.",
+   "Pad geometry from p.1 'Land pattern (unit: mm)': x = 1.4 | 0.8 | 1.4 and y = 1.2 | 0.5 | 1.2. Pads 1.4 x 1.2 at x +/-(0.8/2 + 1.4/2) = +/-1.10 and y +/-(0.5/2 + 1.2/2) = +/-0.85; pattern extent 3.60 x 2.90. The smallest gap is 0.50 mm (pad 1 to 4 and 2 to 3), above the 0.20 mm mask-bridge limit; pad 1 to 2 is 0.80 mm.",
+   "The land pattern is IDENTICAL to YXC_YSX321SL_SMD3225_4PAD in E_connectors.json: same pad size (1.4 x 1.2), same centres (+/-1.10, +/-0.85), same numbering (1 bottom-left, counter-clockwise) and the same crystal/GND assignment. It differs from HOSONIC_HCX-3SB_3225_4PAD in D_discretes.json, whose row gap is 0.40 (centres +/-0.80). Body height here is 0.7 max against 0.8 for the YXC entry.",
+   "Terminals (p.1 bottom view): only the gaps are dimensioned (1.2 between terminals in x, 0.7 in y); terminal widths are not given. Pad inner edges (x 0.40, y 0.25) sit 0.20 and 0.10 inside the terminal inner edges (x 0.60, y 0.35). Pad outer edges (x 1.80, y 1.45) extend 0.20 beyond the nominal body edges (x 1.60, y 1.25).",
+   "Pin function from the p.1 'Pin / Function' table: #1 Xtal Terminal (Input), #2 GND, #3 Xtal Terminal (Output), #4 GND. The crystal sits between #1 and #3, diagonally across the package. Following Lucki's labels, #1 goes to RTL8211F XTAL_IN (pin 36) and #3 to XTAL_OUT/EXT_CLK (pin 37), each with its load capacitor to GND."
+  ],
+  "unverified": [
+   "ESR is printed as '20 ohm' without the word 'Max' (the 'Drive level' row does say 'Max.'). The same family's approval sheet for L327S250V11L (LCSC C5917265, Lucki 2023-04-12, p.3) lists 'Effective Resistance RR' as 20 ohm in the Max column, so 20 ohm is read as the maximum. Ask Lucki to confirm for L327S250L11L.",
+   "AT cut is not stated on the L327S250L11L sheet; it says only 'Fundamental'. The L327S250V11L approval sheet (same L327S 3225 seam-seal family) states 'Blank Cutting Mode: AT FUND.'. A 25 MHz fundamental crystal in this package is almost certainly AT cut, but the sheet for this P/N does not say so.",
+   "Drive level: the sheet lists '10, 100, 300 uW or specify' and does not say which applies to L327S250L11L. Realtek does not state the RTL8211F's actual crystal drive. Confirm the rating with Lucki or measure the drive on the first board.",
+   "No revision, date, reflow profile, stencil or mask recommendation is printed (PDF metadata 2022-11-15). The lid marking and any pin-1 mark on the lid are not shown."
+  ]
+ }
+]
