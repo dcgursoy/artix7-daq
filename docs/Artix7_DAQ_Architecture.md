@@ -115,7 +115,7 @@ DS181 for Artix-7 electrical limits and power sequencing. UG475 for packaging an
 
 ## Open items to verify
 
-1. Run the MIG wizard for `xc7a35tftg256-1` with DDR3L x16 at 650 Mb/s, data byte 1 in bank 34 and the rest in bank 35, and check the planned pinout, the external VREF and the system clock placement against it.
+1. Closed on Dec 21, 2026. MIG 4.2 accepts the planned pinout for `xc7a35tftg256-1` with DDR3L x16 at 650 Mb/s, data byte 1 in bank 34, external VREF and the system clock on bank 35, and its example design places on those pins.
 2. Answered on Dec 20, 2026. VCM is 0.95 V (SBAS533E Table 7.7), AVDD draws 130 mA and DRVDD 120 mA at most in LVDS mode, and the SPI inputs accept 1.8 V and 3.3 V logic with VIH of 1.3 V (Table 7.8). The datasheet's spec tables govern where its text disagrees.
 3. Closed on Dec 20, 2026. UG908 2025.2 lists the FT2232H for program_ftdi, and FT2232H Section 7 requires a 16 bit 93LC46, 56 or 66.
 4. Closed on Dec 20, 2026 with the W25Q128JVSIQ.

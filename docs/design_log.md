@@ -101,6 +101,19 @@ The last row matters. ADC_SDOUT is read as HSTL_I_18 and needs a 0.9 V reference
 
 Bank 34 has one bonded reference ball, while UG471 speaks of using both. Vivado accepts the bank as planned. It also accepts an internal reference of 0.675 V in banks 34 and 35, which stays the fallback and needs no board change.
 
+### Phase 5 DDR3L pinout in MIG
+
+MIG 4.2 took the planned pinout for the MT41K256M16TW-107 with a 16 bit bus, data mask, chip select and external reference. From the 100 MHz oscillator it set the PLL multiplier to 13 and the memory period to 3077 ps, which is the planned 650 Mb/s. It raised the CAS latency I had entered from 5 to 6. The first open question is answered, because MIG accepts data byte 1 in byte group T0 of bank 34.
+
+Generating the core proves little by itself. MIG in batch mode also generated files for a pinout that broke its rules on purpose. So tools/pinout/mig_2_place.tcl builds MIG's example design and places it, which ties every memory pin to the fixed DDR3L hardware beside it.
+
+- The planned pinout places, and all 51 memory and clock pins sit on their planned balls.
+- The faulty pinout traded DDR_DQ8 with an address pin of bank 35 and moved the DQS1 pair to ordinary pins. The placer refused it with errors 30-370 and 30-99.
+
+The rule check of the placed example design lists four warnings. Two concern its four test ports, which have no pins on this board, one asks for the configuration voltage that our own constraint file sets, and one concerns clock buffering inside the MIG core. None names a memory pin.
+
+Three things are not covered. The Validate button of the MIG wizard exists only in its window and was not pressed. The design was not routed, so no timing result exists yet. MIG also needs a 200 MHz reference clock, which the FPGA design has to make from the 100 MHz input.
+
 ## December 20, 2026. Phase 1 part selection and Phase 2 power tree
 
 ### Review outcome for Phase 1
