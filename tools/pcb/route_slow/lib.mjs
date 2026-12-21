@@ -30,7 +30,7 @@ export const mkVia=(net,x,y,t=VS,src='')=>({kind:'via',net,lay:7,v:[x,y],r:t.r,x
 const pts=s=>s.split(';').filter(p=>p.includes(',')).map(p=>p.split(',').slice(0,2).map(Number));
 const rowsOf=f=>fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')).map(l=>{const r=l.split('|');while(r.length<15)r.push('');return r});
 const arcV=(x,y,r,a,b)=>{if(b<=a)b+=360;const n=Math.max(2,Math.ceil((b-a)/6)),o=[];for(let i=0;i<=n;i++){const t=(a+(b-a)*i/n)*Math.PI/180;o.push(x+r*Math.cos(t),y+r*Math.sin(t))}return o};
-export function load({dump=DUMP,files,skip=[],dir=COPPER}={}){
+export function load({dump=DUMP,files,skip=[],dir=COPPER,move=''}={}){
   const B={shapes:[],pads:[],polys:[],cutouts:[],nets:new Set(),comps:{},cls:{},files:[],rooms:[],clkRooms:[],l4:{},outline:[]};
   for(const l of fs.readFileSync(path.join(RULES,'classes.txt'),'utf8').split(/\r?\n/)){const f=l.split('|');if(f[0]=='N')for(const n of f[2].split(/\s+/).filter(Boolean))(B.cls[n]??=new Set).add(f[1])}
   for(const l of fs.readFileSync(path.join(RULES,'rooms.txt'),'utf8').split(/\r?\n/)){const f=l.split('|');if(/U301|U401/.test(f[1]??''))B.rooms.push(f.slice(2,6).map(Number));else if(f.length>5)B.clkRooms.push(f.slice(2,6).map(Number))}
@@ -41,6 +41,8 @@ export function load({dump=DUMP,files,skip=[],dir=COPPER}={}){
   files??=fs.readdirSync(dir).filter(f=>f.endsWith('.psv')).map(f=>path.join(dir,f)); files=files.filter(f=>!skip.includes(path.basename(f,'.psv'))); B.files=files.map(f=>path.basename(f,'.psv'));
   const C=files.flatMap(f=>rowsOf(f).map(r=>[path.basename(f,'.psv'),r])), mv={};
   for(const r of D)if(r[0]=='comp')B.comps[r[3]]={x:+r[5],y:+r[6],rot:+r[11],lay:r[1],fp:r[4]};
+  // move=R301@x,y[,rot];... from the command line, as if a copper file had these move rows (new centre, rotation kept unless given)
+  for(const s of move.split(';').filter(Boolean)){const [r,p]=s.split('@'),[x,y,a]=p.split(',').map(Number),c=B.comps[r];if(!c)throw Error('no part '+r);C.push(['cmd',['move',c.lay=='L6'?'bottom':'top','',r,'',String(x),String(y),'','','','',String(a??c.rot),'','','']])}
   for(const [,r] of C)if(r[0]=='move'&&B.comps[r[3]]){const c=B.comps[r[3]];mv[r[3]]={ox:c.x,oy:c.y,x:+r[5],y:+r[6],d:(+r[11]||0)-c.rot};Object.assign(c,{x:+r[5],y:+r[6],rot:+r[11]||0})}
   const add=s=>{s.id=B.shapes.length;s.b=bbox(s);B.shapes.push(s);return s}; const keep={};
   for(const r of D){
@@ -76,6 +78,13 @@ export function load({dump=DUMP,files,skip=[],dir=COPPER}={}){
 // how far a via centre lies inside the L4 shape of its own rail. Ground is on L2 and L5 everywhere
 export function inPlane(B,net,x,y){if(net=='GND')return 9;let best=-9;for(const v of B.l4[net]??[])if(inside(v,x,y))best=Math.max(best,distPt({v:[...v,v[0],v[1]],r:0},x,y));return best}
 export const hasPlane=(B,net)=>net=='GND'||!!B.l4[net];
+// the L4 shape of a rail as it pours: the outline less the clearance round every via and hole of another net (0.10 mm in the rooms of
+// U301 and U401, 0.20 elsewhere). Returns the piece number of each cell (0 = no copper) and the number of the largest piece
+export function l4Pieces(B,M,net){const lab=new Int32Array(N),out=new Uint8Array(N);let cells=[];for(const v of B.l4[net]??[])scan(v,c=>{lab[c]=-1;cells.push(c)});
+  for(const s of B.shapes){if(s.net==net||!(s.kind=='via'||s.plated))continue;const x=s.x??s.v[0],y=s.y??s.v[1],r=(s.kind=='via'?s.r:Math.max(s.w,s.h)/2)+(M.room[cell(x,y)]==1?.1:.2),m=Math.ceil(r/G);
+    for(let j=-m;j<=m;j++)for(let i=-m;i<=m;i++)if(Math.hypot(i,j)*G<r){const c=cell(x,y)+j*NX+i;if(c>=0&&c<N&&lab[c]==-1)lab[c]=0}}
+  let n=0,best=0,bn=0;for(const c0 of cells){if(lab[c0]!=-1)continue;n++;let k=0;const st=[c0];lab[c0]=n;while(st.length){const e=st.pop();k++;for(const d of [1,-1,NX,-NX])if(lab[e+d]==-1){lab[e+d]=n;st.push(e+d)}}if(k>bn){bn=k;best=n}}
+  return{lab,main:best}}
 
 // ---------------------------------------------------------------- distance maps
 const scan=(v,f)=>{let y0=1e9,y1=-1e9;for(let i=1;i<v.length;i+=2){y0=Math.min(y0,v[i]);y1=Math.max(y1,v[i])}
@@ -83,7 +92,7 @@ const scan=(v,f)=>{let y0=1e9,y1=-1e9;for(let i=1;i<v.length;i+=2){y0=Math.min(y
     for(let q=0;q+1<X.length;q+=2)for(let a=Math.max(0,Math.ceil(X[q]/G-1e-6)),e=Math.min(NX-1,Math.floor(X[q+1]/G+1e-6));a<=e;a++)f(j*NX+a)}};
 export {scan};
 export class Maps{
-  constructor(B,{noisy=false,quiet=false,strict=false,vref=false,fine=['U701']}={}){this.B=B;this.noisy=noisy;this.quiet=quiet;this.strict=strict;this.vref=vref;this.room=new Uint8Array(N);
+  constructor(B,{noisy=false,quiet=false,strict=false,vref=false,qx=.35,fine=['U701']}={}){this.B=B;this.noisy=noisy;this.quiet=quiet;this.strict=strict;this.vref=vref;this.qx=qx;this.room=new Uint8Array(N);
     for(const [a,b,c,d] of B.rooms)for(let j=Math.ceil((b+.25)/G);j<=(d-.25)/G;j++)for(let i=Math.ceil((a+.25)/G);i<=(c-.25)/G;i++)this.room[j*NX+i]=1;
     for(const r of fine)for(const p of B.pads)if(p.ref==r&&Math.min(p.w,p.h)<.3){const b=p.b;for(let j=Math.ceil((b[1]-.8)/G);j<=(b[3]+.8)/G;j++)for(let i=Math.ceil((b[0]-.8)/G);i<=(b[2]+.8)/G;i++)if(!this.room[j*NX+i])this.room[j*NX+i]=2}
     this.d1=SL.map(()=>new Uint8Array(N).fill(FAR));this.d2=SL.map(()=>new Uint8Array(N).fill(FAR));this.n1=SL.map(()=>new Int16Array(N));
@@ -93,7 +102,7 @@ export class Maps{
   // clearance beyond the 0.15 mm of the open area that the rules ask of this object, for a plain net
   extra(s){const B=this.B,n=s.net,cu=s.kind!='pad';if(s.kind=='edge'||s.kind=='keepout')return 0;
     if(B.is(n,'GRP_ADC_CLK'))return .85;if(n=='VREF_DDR')/* pins of U402 are 0.5 mm apart, and ADQ_Clr_VREF_U402 */return this.vref||s.ref=='U402'&&!this.strict?.05:.35;
-    if(cu&&this.quiet&&B.is(n,'NOISY'))return .35;
+    if(cu&&this.quiet&&B.is(n,'NOISY'))return this.qx;
     if(cu&&this.noisy&&B.is(n,'ANALOG'))return .85;if(cu&&this.noisy&&B.is(n,'QUIET'))return .35;
     return cu&&(B.is(n,'PWR_HIGH')||B.is(n,'SW_NODE'))?.05:0}
   stamp(s){const id=this.B.netId[s.net]??-1,x=this.extra(s),ex=Math.round(x/Q),R=FAR*Q,b=s.b??bbox(s),{room}=this;s.b=b;
@@ -121,7 +130,7 @@ export class Maps{
     for(const o of this.near(b,1.1)){
       if(s.hole&&o.hole){const d=distSS({v:[s.x,s.y],r:s.hole/2},o.slot?{v:o.slot,r:o.hole/2}:{v:[o.x,o.y],r:o.hole/2});if(d<H2H-1e-6)return o}
       if(s.kind=='via'&&o.smd&&distSS({v:[s.x,s.y],r:s.hole/2},o)<MASK-1e-6&&!s.thermal)return o;
-      if(o.kind=='via'&&s.smd)return o;
+      if(o.kind=='via'&&s.smd&&distSS({v:[o.x,o.y],r:o.hole/2},s)<MASK-1e-6)return o;
       if(o.net==s.net&&s.net||!(o.lay&s.lay))continue;
       const rm=wh||this.B.rooms.some(r=>o.b[0]>=r[0]&&o.b[1]>=r[1]&&o.b[2]<=r[2]&&o.b[3]<=r[3]);
       const g=/^(GND|\+1V8_AVDD|ADC_VCM|\+3V3_ANA)$/.test(s.net)&&this.B.is(o.net,'GRP_ADC_CLK')&&this.B.clkRooms.some(r=>o.b[0]>=r[0]&&o.b[1]>=r[1]&&o.b[2]<=r[2]&&o.b[3]<=r[3])?.25:o.kind=='keepout'?.1:o.kind=='edge'?GP[0]:rm?GP[1]:Math.max(GP[0]+(o.ref=='U402'&&o.net=='VREF_DDR'&&!/^(PG_1V35|VTT_SNS)$/.test(s.net)?.35:this.extra(o)),o.kind=='pad'?0:GP[0]+me);if(distSS(s,o)<g-1e-6)return o}
@@ -140,10 +149,10 @@ export function pourPieces(B,M,net){const id=B.netId[net],out=[];
       if(cells.length>60)out.push({l,cells,set:new Set(cells)})}}
   return out}
 // islands of a net: [{shapes, pours, plane}]. A via or a plated hole that lands in the plane of the net joins the plane
-export function islands(B,M,net,list){const S=list??B.shapes.filter(s=>s.net==net),P=pourPieces(B,M,net),n=S.length+P.length+1,u=new UF(n),pl=n-1;
+export function islands(B,M,net,list){const S=list??B.shapes.filter(s=>s.net==net),P=pourPieces(B,M,net),n=S.length+P.length+1,u=new UF(n),pl=n-1,L4=net!='GND'&&B.l4[net]?l4Pieces(B,M,net):null;
   S.sort((a,b)=>a.b[0]-b.b[0]);
   for(let i=0;i<S.length;i++){const a=S[i];for(let j=i+1;j<S.length&&S[j].b[0]<=a.b[2]+.001;j++){const b=S[j];if(b.b[1]>a.b[3]+.001||a.b[1]>b.b[3]+.001||!(a.lay&b.lay))continue;if(distSS(a,b)<=1e-4)u.u(i,j)}
-    if((a.kind=='via'||a.plated)&&hasPlane(B,net)&&inPlane(B,net,a.x,a.y)>=Math.min(.15,a.r??.15))u.u(i,pl);
+    if((a.kind=='via'||a.plated)&&hasPlane(B,net)&&inPlane(B,net,a.x,a.y)>=Math.min(.149,a.r??.15)&&(!L4||L4.lab[cell(a.x,a.y)]==L4.main))u.u(i,pl);    /* only the main piece of an L4 shape counts */
     P.forEach((p,k)=>{if(!(a.lay>>p.l&1))return;const v=a.v,t=[[a.x??v[0],a.y??v[1]]];for(let q=0;q<v.length;q+=2)t.push([v[q],v[q+1]]);if(a.kind=='pad')for(let y=Math.ceil(a.b[1]/G)*G;y<=a.b[3];y+=G)for(let x=Math.ceil(a.b[0]/G)*G;x<=a.b[2];x+=G)if(distPt(a,x,y)<=0)t.push([x,y]);/* any part of a pad joins a pour */if(t.some(([x,y])=>p.set.has(cell(x,y))))u.u(i,S.length+k)})}
   const m=new Map;const g=i=>{const r=u.f(i);if(!m.has(r))m.set(r,{shapes:[],pours:[],plane:false});return m.get(r)};
   S.forEach((s,i)=>g(i).shapes.push(s));P.forEach((p,k)=>g(S.length+k).pours.push(p));if(m.has(u.f(pl)))g(pl).plane=true;
@@ -178,7 +187,7 @@ export class Maze{
     this.occ=SL.map(()=>new Uint8Array(N));this.occV=new Uint8Array(N);this.hist=SL.map(()=>new Float32Array(N));this.histV=new Float32Array(N);
     this.hk=new Float64Array(8e6);this.hn=new Int32Array(8e6)}
   // src and dst: arrays of nodes (layer*N+cell). viaOK: cell is a goal when a via fits there. win: [x0,y0,x1,y1] in mm
-  search({net,src,dst=[],bb,viaGoal=null,layers=[0,1,2],win=null,hard=false,pres=0,hw=HW,gap=GP,via=VS,ban=null,max=3e7}){
+  search({net,src,dst=[],bb,viaGoal=null,layers=[0,1,2],win=null,hard=false,pres=0,hw=HW,gap=GP,via=VS,ban=null,xc=null,max=3e7}){
     const {M,K,dist,seen,done,from,goal,occ,occV,hist,histV,hk,hn}=this,id=M.B.netId[net],sid=++this.sid,{room}=M,rl=K.rl,bend=this.bend;let n=0,pops=0;
     const eTL=[0,1,2].map(l=>hwOf(hw,l).map((h,z)=>Math.round((h+gap[z])/Q))),eV=gap.map(g=>Math.round((via.r+g)/Q)),eH=Math.round((via.h+H2H)/Q),eS=Math.round((via.r+MASK)/Q);
     const push=(k,v)=>{if(n>=hk.length)throw Error('heap');let i=n++;while(i>0){const p=(i-1)>>1;if(hk[p]<=k)break;hk[i]=hk[p];hn[i]=hn[p];i=p}hk[i]=k;hn[i]=v};
@@ -192,11 +201,11 @@ export class Maze{
     for(const s of src){if(!useL[(s/N)|0])continue;dist[s]=0;seen[s]=sid;from[s]=255;const c=s%N;push(h(c%NX,(c/NX)|0),s)}
     const srcSet=sid;let end=-1,endVia=false;
     while(n){const u=pop();if(done[u]==sid)continue;done[u]=sid;const f=from[u],d=dist[u];if(f==254){end=u;endVia=true;break}if(goal[u]==sid){end=u;break}if(++pops>max)break;
-      const l=(u/N)|0,c=u-l*N,i=c%NX,j=(c/NX)|0,cm=K.cm[l],pn=K.pn[l],n1=M.n1[l],d1=M.d1[l],d2=M.d2[l],oc=occ[l],hi=hist[l],base=l*N,kb=K.ban?.[l],eT=eTL[l],dc=n1[c]==id?d2[c]:d1[c];
+      const l=(u/N)|0,c=u-l*N,i=c%NX,j=(c/NX)|0,cm=K.cm[l],pn=K.pn[l],n1=M.n1[l],d1=M.d1[l],d2=M.d2[l],oc=occ[l],hi=hist[l],base=l*N,xl=xc?.[l],kb=K.ban?.[l],eT=eTL[l],dc=n1[c]==id?d2[c]:d1[c];
       for(let q=0;q<8;q++){let tc=0;if(f<8){let t=q>f?q-f:f-q;if(t>4)t=8-t;if(t>2)continue;tc=t==0?0:t==1?bend:1.5}
         const x=i+DX[q],y=j+DY[q];if(x<W[0]||y<W[1]||x>W[2]||y>W[3])continue;const e=c+DO[q],m=base+e;if(done[m]==sid||kb&&kb[e])continue;
         const de=n1[e]==id?d2[e]:d1[e],te=eT[room[e]];if(de<te)continue;if(q&1&&de+dc<te+Math.min(te,eT[room[c]])+1)continue;const o=oc[e];if(hard&&o)continue;
-        let w=1+cm[e]*.1+hi[e]+pres*o;const p=pn[e];if(p&&p!=id)w+=p==this.gnd?.3:PC*.1;
+        let w=1+cm[e]*.1+hi[e]+pres*o;if(xl)w+=xl[e]*.1;const p=pn[e];if(p&&p!=id)w+=p==this.gnd?.3:PC*.1;
         if(l==1){const a=rl[c],b=rl[e];if(a!=b)tc+=GC;if(b==255)w+=2}
         const nd=d+DL[q]*w+tc;if(seen[m]!=sid||nd<dist[m]-1e-6){seen[m]=sid;dist[m]=nd;from[m]=q;push(nd+h(x,y),m)}}
       if(f<8||f==255)if(viaFits(c)){const cv=VC*(1+K.vc[c]*.1+histV[c]+pres*.2*occV[c]);

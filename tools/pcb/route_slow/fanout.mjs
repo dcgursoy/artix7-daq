@@ -7,6 +7,7 @@
 //   all=1   also the pads of parts whose block file is not there yet. Without it those pads are only counted
 //   two=0   leaves the second vias of the capacitors out and notes them in the file, more=file.psv adds them later (both.mjs does that,
 //           so that they take only what the slow nets leave)
+//   move=R301@x,y;...   applies moves of slow parts (slow.mjs writes their move rows)
 //   gnd=x,y;x,y   ground vias at these places, placed first
 //   keep=4  how hard a link keeps off the via places of open signal balls, boost=NET,... six times as hard for these nets
 //   dump    board dump, default artix7\board.psv.  dir=folder reads the copper files from another folder
@@ -16,9 +17,9 @@
 // place, or lies outside the L4 shape of its rail, gets a link on L1 or L6 (L3 when nothing else fits) to the nearest via or shape of its net.
 // A pad that a block file has joined to its plane already is left alone. Whether a via lands in its shape is tested with a 0.15 mm margin.
 import path from 'path'; import fs from 'fs';
-import {inside,args,load,toRow,Maps,islands,costMaps,Maze,toShapes,write,mkTrack,mkVia,distPt,distSS,inPlane,hasPlane,VS,VP,COPPER,ROOT,G,N,NX,NY,cx,cy,cell,r5} from './lib.mjs';
+import {l4Pieces,inside,args,load,toRow,Maps,islands,costMaps,Maze,toShapes,write,mkTrack,mkVia,distPt,distSS,inPlane,hasPlane,VS,VP,COPPER,ROOT,G,N,NX,NY,cx,cy,cell,r5} from './lib.mjs';
 const cap=p=>/^C\d/.test(p.ref), A=args(), T0=Date.now(), num=(k,d)=>+(A[k]??d), OUT=A.out??path.join(COPPER,'fanout.psv'), ALL=A.all=='1';
-const B=load({dump:A.dump,dir:A.dir,skip:A.more?[...(A.skip??'').split(',')]:['slow','fanout',...(A.skip??'').split(',')].filter(Boolean),files:A.files?.split(',')});
+const B=load({dump:A.dump,dir:A.dir,move:A.move,skip:A.more?[...(A.skip??'').split(',')]:['slow','fanout',...(A.skip??'').split(',')].filter(Boolean),files:A.files?.split(',')});
 if(A.add){const X=load({dump:A.dump,files:A.add.split(',')});for(const s of X.shapes)if(s.src){s.id=B.shapes.length;B.shapes.push(s)}B.polys.push(...X.polys);B.files.push(...X.files)}
 // which block looks after a part, copper/README.md
 const owner=r=>/^(U203|U107|D102|FB10[23]|C155|C158|R161|C161|C21[789]|R21[567]|[A-Z]+7\d\d)$/.test(r)?'ethernet':/^(U10[568]|C15[123467]|TP10[789]|J50\d|[A-Z]+5\d\d)$/.test(r)?'analog':/^[A-Z]+4\d\d$/.test(r)&&r!='U401'?'ddr':
@@ -54,6 +55,7 @@ if(A.more){const old=fs.readFileSync(A.more,'utf8').split('\n'),W=old.filter(l=>
   for(const v of need()){if(!far(v))continue;const N2=need();let b=null;const c=cell(v.x,v.y);for(const [i,j] of ring){const e=c+j*NX+i,x=r5(cx(c)+i*G),y=r5(cy(c)+j*G);if(e<0||e>=N||ko(x,y))continue;
       let k=-K.vc[e]*.1;for(let l=0;l<3;l++)if(K.pn[l][e]&&K.pn[l][e]!=B.netId.GND)k-=.8;for(const o of N2)if(Math.hypot(o.x-x,o.y-y)<=1.25)k+=1;if(b&&k<=b.k)continue;const g=mkVia('GND',x,y,M.room[e]==1?VS:VP);if(!M.clash(g))b={k,g}}
     if(b)put(b.g)}
+  const rc=relinkCut();if(rc)console.log(`${rc} pads linked again to the main piece of their L4 shape: `+long.join(", "));if(open.length)console.log("STILL OPEN "+open.join(", "));
   const left=need();console.log(`ground vias beside signal vias: ${st} added, ${left.length} signal vias still without one${left.length?': '+left.map(v=>v.net+' '+v.x+','+v.y+' ['+v.src+']').join(', '):''}`);
   fs.writeFileSync(OUT,old.filter(l=>l&&!l.startsWith('# second ')).join('\n')+'\n'+res.map(s=>toRow(s,'fanout')).join('\n')+'\n');
   console.log(`second vias: ${n} of ${W.length}${no.length?', no room at '+no.join(' '):''}`);process.exit(0)}
@@ -126,14 +128,22 @@ let lines=[];const off=p=>{let d=0;while(d<60){for(let a=0;a<16;a++)if(inPlane(B
 const mark=res.length,mg=new Set(good),fail0=[...open];let order=late.sort((a,b)=>off(a)-off(b));
 for(let k=0;k<3;k++){const failed=[];
 for(const p of order){if(/^L/.test(p.ref)){open.push(`${p.pn} ${p.net} (needs a pour, not a link)`);continue}const big=Math.min(p.w,p.h)>=.3&&!/^U[34]01$/.test(p.ref),id=B.netId[p.net],T=[...good].filter(v=>v.net==p.net);let q=null;
-  for(const own1 of cap(p)?[true,false]:[false])for(const [m,ls] of [[20,[0,2]],[60,[0,2]],[20,[0,1,2]]])for(const [hw,type,room] of q?[]:[[big?.15:.1,VP,0],[.1,VP,0],[.1,VS,1],...(hi(p.net)?[]:[[.075,VP,0],[.075,VS,1]])]){
+  // a link first keeps off the via places of open signal balls entirely, and only then may cross them at a cost
+  for(const hk of [true,false])for(const own1 of cap(p)?[true,false]:[false])for(const [m,ls] of [[20,[0,2]],[60,[0,2]],[20,[0,1,2]]])for(const [hw,type,room] of q?[]:[[big?.15:.1,VP,0],[.1,VP,0],[.1,VS,1],...(hi(p.net)?[]:[[.075,VP,0],[.075,VS,1]])]){
     const goal=c=>(!room||M.room[c]==1)&&inPlane(B,p.net,cx(c),cy(c))>=IN?1:0;
-    q=R.search({net:p.net,src:[p.l*N+cell(p.x,p.y)],dst:own1?[]:T.flatMap(v=>[0,2].map(l=>l*N+cell(v.x,v.y))).concat(own1?[]:lines.filter(x=>x.net==p.net).flatMap(x=>x.cells)),viaGoal:goal,layers:ls,via:type,hw:[hw,hw,hw],gap:hi(p.net)?[.2,.1,.2]:undefined,win:[p.x-m,p.y-m,p.x+m,p.y+m],pres:num('keep',4)});if(q){q.hw=hw;q.type=type;break}}
+    q=R.search({net:p.net,src:[p.l*N+cell(p.x,p.y)],dst:own1?[]:T.flatMap(v=>[0,2].map(l=>l*N+cell(v.x,v.y))).concat(own1?[]:lines.filter(x=>x.net==p.net).flatMap(x=>x.cells)),viaGoal:goal,layers:ls,via:type,hw:[hw,hw,hw],gap:hi(p.net)?[.2,.1,.2]:undefined,win:[p.x-m,p.y-m,p.x+m,p.y+m],pres:num('keep',4),hard:hk});if(q){q.hw=hw;q.type=type;break}}
   if(!q){failed.push(p);continue}
   lines.push({net:p.net,cells:q.tr.flatMap(t=>t.cells.map(c=>t.l*N+c))});let L=0;for(const s of toShapes(M,p.net,q,{hw:[q.hw,q.hw,q.hw],via:q.type})){if(s.kind=='via'){if(inPlane(B,p.net,s.x,s.y)>=IN)good.add(s)}else L+=Math.hypot(s.v[2]-s.v[0],s.v[3]-s.v[1]);add(s)}
   long.push(`${p.pn} ${p.net} ${L.toFixed(1)} mm`)}
 if(!failed.length||k==2||failed.every(p=>/^L/.test(p.ref))){open.push(...failed.map(p=>`${p.pn} ${p.net}`));break}
 const out=new Set(res.splice(mark));B.shapes=B.shapes.filter(s=>!out.has(s));M=new Maps(B);R.M=M;good=new Set(mg);lines=[];long.length=0;open.length=0;open.push(...fail0);order=[...failed,...order.filter(p=>!failed.includes(p))]}
+// ---------------------------------------------------------------- pads whose vias landed in a piece of their L4 shape that other vias cut off
+// from the rest. They are linked again, to a via in the main piece
+function relinkCut(){let k=0;for(const n of nets){if(n=='GND')continue;const I=islands(B,M,n);if(I.length<2)continue;const P=l4Pieces(B,M,n);
+  for(const I1 of I.filter(i=>!i.plane)){const p=I1.shapes.find(s=>s.kind=='pad'&&s.smd&&(todo.includes(s)||A.more));if(!p)continue;let q=null;
+    for(const [hw,type,room] of [[.1,VS,1],[.1,VP,0],[.075,VS,1]]){q=R.search({net:n,src:[p.l*N+cell(p.x,p.y)],viaGoal:c=>(!room||M.room[c]==1)&&P.lab[c]==P.main&&inPlane(B,n,cx(c),cy(c))>=IN?1:0,layers:[0,2],via:type,hw:[hw,hw,hw],gap:hi(n)?[.2,.1,.2]:undefined,win:[p.x-8,p.y-8,p.x+8,p.y+8]});if(q){q.hw=hw;q.type=type;break}}
+    if(!q){open.push(`${p.pn} ${n} (its via is cut off on L4)`);continue}let L=0;for(const s of toShapes(M,n,q,{hw:[q.hw,q.hw,q.hw],via:q.type})){if(s.kind!='via')L+=Math.hypot(s.v[2]-s.v[0],s.v[3]-s.v[1]);add(s)}k++;long.push(`${p.pn} ${n} ${L.toFixed(1)} mm to the main piece of its L4 shape`)}}return k}
+relinkCut();
 // ---------------------------------------------------------------- result
 write(OUT,res,'fanout',['written by tools/pcb/route_slow/fanout.mjs, do not edit by hand','obstacles: '+B.files.join(' '),...wants]);
 let bad=0;for(const n of nets){const I=islands(B,M,n).filter(i=>!i.plane&&i.shapes.some(s=>todo.includes(s)));bad+=I.length}
