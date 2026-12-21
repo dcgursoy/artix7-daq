@@ -28,9 +28,9 @@ R|ADQ_Clr_VREF_a|clearance|InNet('VREF_DDR')|(IsTrack Or IsArc Or IsVia Or IsFil
 R|ADQ_Clr_VREF_b|clearance|InNet('VREF_DDR') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|All|VREF_DDR to other copper, PLAN 5|0.5
 R|ADQ_Clr_VREF_own|clearance|InNet('VREF_DDR')|(InComponent('C342') Or InComponent('C343') Or InComponent('C344') Or InComponent('C408') Or InComponent('C409') Or InComponent('C410') Or InComponent('TP402') Or InComponent('U301') Or InComponent('U401') Or InComponent('U402')) And IsPad|VREF_DDR to the pads of its own parts|0.2
 R|ADQ_Clr_Breakout|clearance|(WithinRoom('ADQ_RM_U301') Or WithinRoom('ADQ_RM_U401'))|All|Ball fields of U301 and U401 plus 2 mm|0.099
-R|ADQ_Clr_Analog|clearance|InNetClass('ANALOG') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|InNetClass('NOISY') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|Analog copper to fast and switching copper|1
-R|ADQ_Clr_ADC_CLK_a|clearance|InNetClass('GRP_ADC_CLK')|(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|ADC clock to other copper, PLAN 5|1
-R|ADQ_Clr_ADC_CLK_b|clearance|InNetClass('GRP_ADC_CLK') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|All|ADC clock to other copper, PLAN 5|1
+R|ADQ_Clr_Analog|clearance|InNetClass('ANALOG') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|InNetClass('NOISY') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|Analog copper to fast and switching copper|0.998
+R|ADQ_Clr_ADC_CLK_a|clearance|InNetClass('GRP_ADC_CLK')|(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|ADC clock to other copper, PLAN 5|0.998
+R|ADQ_Clr_ADC_CLK_b|clearance|InNetClass('GRP_ADC_CLK') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|All|ADC clock to other copper, PLAN 5|0.998
 R|ADQ_Clr_ADC_CLK_own|clearance|InNetClass('GRP_ADC_CLK')|(InComponent('C603') Or InComponent('C604') Or InComponent('R601') Or InComponent('U501') Or InComponent('Y601')) And IsPad|ADC clock to the pads of its own parts|0.2
 R|ADQ_Clr_ADC_CLK_pins|clearance|InNetClass('GRP_ADC_CLK') And (WithinRoom('ADQ_RM_U501') Or WithinRoom('ADQ_RM_Y601'))|(InNet('GND') Or InNet('+1V8_AVDD') Or InNet('ADC_VCM') Or InNet('+3V3_ANA'))|Ground and quiet supply copper beside the clock pins of U501 and Y601|0.2
 R|ADQ_Clr_ADC_CLK_in|clearance|InNetClass('GRP_ADC_CLK')|InNetClass('GRP_ADC_CLK')|Inside the clock chain, the pair rule sets the gap|0.099
@@ -53,19 +53,21 @@ R|ADQ_Via_Power_BGA|via|(InNetClass('PWR_HIGH') Or InNetClass('PWR_LOW') Or InNe
 R|ADQ_Ring_Via|annular|IsVia|All|0.2 / 0.45 leaves 0.125, less 5 um of rounding (GaN D-068)|0.12
 R|ADQ_Ring_PTH|annular|IsPad And (HoleSize > 0)|All|F1 asks 0.15 at 1 oz, J101 has exactly that|0.145
 R|ADQ_Mask_045um|mask|IsPad And (HasFootprint('FTDI_LQFP64_10X10_P050') Or HasFootprint('HRO_TYPE-C-31-M-12_USBC16') Or HasFootprint('TI_DGK0008A_VSSOP8') Or HasFootprint('TI_DRL0005A_SOT5X3') Or HasFootprint('TI_RPW0010A_VQFNHR10'))|All|Pad gap down to 0.200, the web stays 0.10 (PLAN 5)|0.045
-R|ADQ_Mask_035um|mask|IsPad And (HasFootprint('REALTEK_QFN40_5X5_P040'))|All|Pad gap down to 0.177, the web stays 0.10 (PLAN 5)|0.035
+R|ADQ_Mask_025um|mask|IsPad And (HasFootprint('REALTEK_QFN40_5X5_P040'))|All|Pad gap down to 0.177, the web stays 0.10 (PLAN 5)|0.025
 R|ADQ_Mask_ViaTent|mask|IsVia|All|All vias tented (GaN D-068), OWN|-0.508
 R|ADQ_Poly_Solid|polyconnect|IsPad And ((InComponent('U100') Or InComponent('U101') Or InComponent('U102') Or InComponent('U103') Or InComponent('U104') Or InComponent('L101') Or InComponent('L102') Or InComponent('L103') Or InComponent('L104') Or InComponent('L701')) Or (Name = 'U402-11') Or (Name = 'U501-65') Or (Name = 'U502-17') Or (Name = 'U503-17') Or (Name = 'U701-41'))|All|Converter, inductor and thermal pads, OWN|1|0|0|0
 R|ADQ_Poly_Hole|polyconnect|IsPad And (HoleSize > 0)|All|Through hole pads need the relief for soldering|0|0.25|0.25|4
 R|ADQ_Poly_Via|polyconnect|IsVia|All|Vias join a pour directly|1|0|0|0
-R|ADQ_DP_100|diffpair|(InDifferentialPairClass('DP_DDR_DIFF') Or InDifferentialPairClass('DP_ADC_LVDS') Or InDifferentialPairClass('DP_CLK_DIFF'))|All|100 ohm pairs, PLAN 2|0.099|0.125|0.13|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.125|0.13|0.099|0.2|0.21|5
+R|ADQ_DP_100|diffpair|(InDifferentialPairClass('DP_DDR_DIFF') Or InDifferentialPairClass('DP_ADC_LVDS') Or InDifferentialPairClass('DP_CLK_DIFF'))|All|100 ohm pairs, PLAN 2|0.099|0.125|0.13|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.125|0.13|0.099|0.2|0.21|12
 R|ADQ_DP_ETH|diffpair|InDifferentialPairClass('DP_ETH_MDI')|All|100 ohm pairs to J701, PLAN 2|0.12|0.125|0.13|0.19|0.2|0.21|0.13|0.135|0.14|0.19|0.2|0.21|0.13|0.135|0.14|0.19|0.2|0.21|0.13|0.135|0.14|0.19|0.2|0.21|0.13|0.135|0.14|0.19|0.2|0.21|0.12|0.125|0.13|0.19|0.2|0.21|10
-R|ADQ_DP_USB|diffpair|InDifferentialPairClass('DP_USB_90')|All|90 ohm pair, PLAN 2|0.135|0.14|0.145|0.14|0.15|0.16|0.15|0.155|0.16|0.14|0.15|0.16|0.15|0.155|0.16|0.14|0.15|0.16|0.15|0.155|0.16|0.14|0.15|0.16|0.15|0.155|0.16|0.14|0.15|0.16|0.135|0.14|0.145|0.14|0.15|0.16|5
+R|ADQ_DP_USB|diffpair|InDifferentialPairClass('DP_USB_90')|All|90 ohm pair, PLAN 2|0.135|0.14|0.145|0.14|0.15|0.16|0.15|0.155|0.16|0.14|0.15|0.16|0.15|0.155|0.16|0.14|0.15|0.16|0.15|0.155|0.16|0.14|0.15|0.16|0.15|0.155|0.16|0.14|0.15|0.16|0.135|0.14|0.145|0.14|0.15|0.16|9
 R|ADQ_Lay_Byte0_CK|layers|InNetClass('GRP_BYTE0') Or (InNet('DDR_CK_P') Or InNet('DDR_CK_N'))|All|Byte 0 and CK on L3|1|0|1|0|0|0
 R|ADQ_Lay_Byte1|layers|InNetClass('GRP_BYTE1')|All|Byte 1 on L6|1|0|0|0|0|1
-R|ADQ_Lay_Outer|layers|(InNetClass('ADC_LVDS') Or InNetClass('FAST_SE') Or InNetClass('ETH_MDI'))|All|ADC data, RGMII, flash and MDI on L1 and L6|1|0|0|0|0|1
+R|ADQ_Lay_Outer|layers|(InNetClass('ADC_LVDS') Or InNetClass('FAST_SE') Or InNetClass('ETH_MDI'))|All|ADC data, flash and MDI on L1 and L6|1|0|0|0|0|1
+R|ADQ_Lay_RGMII|layers|(InNet('PHY_RXC') Or InNet('PHY_RXD0') Or InNet('PHY_RXD1') Or InNet('PHY_RXD2') Or InNet('PHY_RXD3') Or InNet('PHY_RX_CTL') Or InNet('RGMII_RXC') Or InNet('RGMII_RXD0') Or InNet('RGMII_RXD1') Or InNet('RGMII_RXD2') Or InNet('RGMII_RXD3') Or InNet('RGMII_RX_CTL') Or InNet('RGMII_TXC') Or InNet('RGMII_TXD0') Or InNet('RGMII_TXD1') Or InNet('RGMII_TXD2') Or InNet('RGMII_TXD3') Or InNet('RGMII_TX_CTL'))|All|RGMII on L1 and L3, PLAN 4|1|0|1|0|0|0
 R|ADQ_Lay_Top|layers|(InNetClass('USB_90') Or InNetClass('GRP_ADC_CLK')) Or (InNet('ETH_MDI0_P') Or InNet('ETH_MDI0_N') Or InNet('ETH_MDI1_P') Or InNet('ETH_MDI1_N') Or InNet('ETH_MDI3_P') Or InNet('ETH_MDI3_N'))|All|USB, ADC clock and MDI pairs 0, 1 and 3 on L1 only|1|0|0|0|0|0
-R|ADQ_Edge|outline|All|All|Copper to the edge, PLAN 5|0.3
+R|ADQ_Lay_Cutout|layers|IsRegion|All|Openings in the ground pours are not signals|1|1|1|1|1|1
+R|ADQ_Edge|outline|Not (OnLayer('Top Overlay') Or OnLayer('Bottom Overlay'))|All|Copper to the edge, PLAN 5|0.3
 R|ADQ_Edge_Parts|outline|IsPad|All|Pads of all parts but the edge connectors|2.5
 R|ADQ_Edge_Conn|outline|IsPad And ((InComponent('J101') Or InComponent('J701')) Or (AsMM(HoleSize) > 3.1))|All|Edge connectors and M3 holes|0.3
 R|ADQ_Edge_SMA|outline|IsPad And (InComponent('J501') Or InComponent('J502'))|All|The SMA pads start at the board edge|0

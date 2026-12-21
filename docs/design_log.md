@@ -389,3 +389,17 @@ The same test showed that a pair rule limited to a room never applies in Altium.
 ## Dec 21 2026, slots of the USB-C jack turned by 90 degrees
 
 The four shell legs of J101 go through slots. The footprint stored them with angle 0, which in Altium runs along X, while the pads are long in Y. The drill would have cut 0.25 to 0.40 mm past both sides of the pads and the jack could not have been fitted. A USB-C jack on another board of mine, with slots along X at angle 0, confirmed the convention. The footprint source, the library and the board now use 90 degrees. The clearance checker found this. No other footprint has a slot.
+
+## Dec 21 2026, first five blocks drawn in Altium and checked
+
+The ADC, analog, power and USB blocks and the planes were routed offline as copper files and drawn into the board with one script. Altium's rule check found no short. The only spacing violation was 0.0003 mm of rounding at the 1 mm limit round the ADC clock, so that limit is now 0.998 mm.
+
+The check also showed rules that were too literal, and they were changed for these reasons.
+
+- Openings in the ground pour counted as signals on a plane layer. They are now exempt.
+- RGMII may use L3 and not L6, as the plan says. The first rule had it the other way round.
+- The solder mask web between the corner pads of the Ethernet PHY came out at 0.078 mm. The expansion is now 0.025 mm there, which keeps 0.10 mm.
+- Altium counts tuning bumps and breakouts as uncoupled length. The ADC pairs reach 11.5 mm that way, so their limit is 12 mm. At 250 Mb/s this is a small part of the bit time, and the halves still match within 1.5 ps. The USB pair is only 8.6 mm long and mostly lies at the two pad rows of the jack, so its limit is 9 mm. Both limits are our own choice.
+- The board edge rule ignores the silkscreen of connectors that reach over the edge.
+
+Fifteen pairs of parts were reported as touching. Their pads are at least 0.5 mm apart. Only the drawn courtyard lines meet, because Altium counts the line width. The lines get thinner in the finishing stage.

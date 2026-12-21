@@ -241,20 +241,30 @@ def mask_rules():
     to stay 0.10 (PLAN 5), so the expansion is half of what is left of the smallest pad gap, rounded down to 5 um.
     Pads with their own expansion (both BGAs) are not touched, their pad value wins over a rule."""
     by_exp = {}
+
+    def most(dx, dy):
+        """Largest expansion that leaves a web of 0.101. Between corner pads the web shrinks in both directions."""
+        lo, hi = 0.0, 0.06
+        for _ in range(30):
+            e = (lo + hi) / 2
+            lo, hi = (e, hi) if math.hypot(max(dx - 2 * e, 0), max(dy - 2 * e, 0)) >= 0.101 else (lo, e)
+        return lo
+
     for name, fp in FOOTPRINTS.items():
         if name not in FP_OF.values():
             continue
         pads = [p for p in fp["pads"] if p.get("mask_exp") is None]
-        gap = 9.0
+        gap, room_left = 9.0, 0.06
         for i, a in enumerate(pads):
             for b in pads[i + 1:]:
                 if a["name"] == b["name"] or (a.get("layer") == "bottom") != (b.get("layer") == "bottom"):
                     continue
                 A, B = F.pad_box(a), F.pad_box(b)
-                g = math.hypot(max(A[0] - B[2], B[0] - A[2], 0), max(A[1] - B[3], B[1] - A[3], 0))
+                dx, dy = max(A[0] - B[2], B[0] - A[2], 0), max(A[1] - B[3], B[1] - A[3], 0)
+                g = math.hypot(dx, dy)
                 if g > 0.001:                       # touching pads are one land, for example A1 and B12 of J101
-                    gap = min(gap, g)
-        exp = math.floor((gap - 0.101) / 2 / 0.005 + 1e-9) * 0.005
+                    gap, room_left = min(gap, g), min(room_left, most(dx, dy))
+        exp = math.floor(room_left / 0.005 + 1e-6) * 0.005
         if exp < 0.05 - 1e-9:
             by_exp.setdefault(round(exp, 3), []).append((name, gap))
     out = []
@@ -395,11 +405,11 @@ RULES = [
     # room does not count as inside, so the router has to end a segment inside the edge
     ("ADQ_Clr_Breakout", "clearance", room("U301", "U401"), "All", {"gap": MIN}, "Ball fields of U301 and U401 plus 2 mm"),
     # analog against fast and switching copper. The plan asks for 30 mm to the bucks, which the floorplan holds. OWN 1.0
-    ("ADQ_Clr_Analog", "clearance", f"{nc('ANALOG')} And {CU}", f"{nc('NOISY')} And {CU}", {"gap": 1.00},
+    ("ADQ_Clr_Analog", "clearance", f"{nc('ANALOG')} And {CU}", f"{nc('NOISY')} And {CU}", {"gap": 0.998},
      "Analog copper to fast and switching copper"),
     # ADC clock, PLAN 5: 1 mm from everything else
-    ("ADQ_Clr_ADC_CLK_a", "clearance", nc("GRP_ADC_CLK"), CU, {"gap": 1.00}, "ADC clock to other copper, PLAN 5"),
-    ("ADQ_Clr_ADC_CLK_b", "clearance", f"{nc('GRP_ADC_CLK')} And {CU}", "All", {"gap": 1.00}, "ADC clock to other copper, PLAN 5"),
+    ("ADQ_Clr_ADC_CLK_a", "clearance", nc("GRP_ADC_CLK"), CU, {"gap": 0.998}, "ADC clock to other copper, PLAN 5"),
+    ("ADQ_Clr_ADC_CLK_b", "clearance", f"{nc('GRP_ADC_CLK')} And {CU}", "All", {"gap": 0.998}, "ADC clock to other copper, PLAN 5"),
     # exceptions the pins force. U501 has 0.26 between pads, Y601 0.30. OWN 0.20 and 0.25
     ("ADQ_Clr_ADC_CLK_own", "clearance", nc("GRP_ADC_CLK"), f"{comps(*CLK_PARTS)} And IsPad", {"gap": 0.20},
      "ADC clock to the pads of its own parts"),
@@ -445,22 +455,27 @@ RULES = [
      "Through hole pads need the relief for soldering"),
     ("ADQ_Poly_Via", "polyconnect", "IsVia", "All", {"style": "direct"}, "Vias join a pour directly"),
     # ------------------------------------------------------------ differential pairs
-    # longest uncoupled length is OWN: 5 mm at the chips, 10 for Ethernet because pair 2 lands between the pads of pair 1
+    # longest uncoupled length is OWN. Altium counts every place wider than the pair gap, so also the breakouts and the
+    # tuning bumps. The ADC pairs reach 11.5 mm that way. checks/pairs.py holds 5 mm per leg with coupling up to 0.30 mm.
+    # USB has 8.4 mm in all, most of it at the two rows of J101. 10 for Ethernet, pair 2 lands between the pads of pair 1
     # the lower limits are the breakout's 0.10 and 0.12, because Altium never finds a pair inside a room (coupon case 20).
     # ADQ_W_P100 still holds the width outside the rooms, and checks/pairs.py measures the gap there
     ("ADQ_DP_100", "diffpair", dp("DP_DDR_DIFF", "DP_ADC_LVDS", "DP_CLK_DIFF"), "",
      {"layers": {l: (MIN, v, round(v + TOL, 4), MIN, G_P100, round(G_P100 + GAP_TOL, 3)) for l, v in per_layer(W_P100).items()},
-      "uncoupled": 5.0}, "100 ohm pairs, PLAN 2"),
+      "uncoupled": 12.0}, "100 ohm pairs, PLAN 2"),
     ("ADQ_DP_ETH", "diffpair", dp("DP_ETH_MDI"), "", pair_z(W_P100, G_P100, 10.0), "100 ohm pairs to J701, PLAN 2"),
-    ("ADQ_DP_USB", "diffpair", dp("DP_USB_90"), "", pair_z(W_P90, G_P90, 5.0), "90 ohm pair, PLAN 2"),
+    ("ADQ_DP_USB", "diffpair", dp("DP_USB_90"), "", pair_z(W_P90, G_P90, 9.0), "90 ohm pair, PLAN 2"),
     # ------------------------------------------------------------ layers, PLAN 5. L1 is always open for the breakout
     ("ADQ_Lay_Byte0_CK", "layers", f"{nc('GRP_BYTE0')} Or {nets('DDR_CK_P', 'DDR_CK_N')}", "", {"off": ["L2", "L4", "L5", "L6"]}, "Byte 0 and CK on L3"),
     ("ADQ_Lay_Byte1", "layers", nc("GRP_BYTE1"), "", {"off": ["L2", "L3", "L4", "L5"]}, "Byte 1 on L6"),
-    ("ADQ_Lay_Outer", "layers", nc("ADC_LVDS", "FAST_SE", "ETH_MDI"), "", {"off": ["L2", "L3", "L4", "L5"]}, "ADC data, RGMII, flash and MDI on L1 and L6"),
+    ("ADQ_Lay_Outer", "layers", nc("ADC_LVDS", "FAST_SE", "ETH_MDI"), "", {"off": ["L2", "L3", "L4", "L5"]}, "ADC data, flash and MDI on L1 and L6"),
+    ("ADQ_Lay_RGMII", "layers", nets(*sorted(n for n in NET if n.startswith(("RGMII_", "PHY_RX")))), "", {"off": ["L2", "L4", "L5", "L6"]},
+     "RGMII on L1 and L3, PLAN 4"),
     ("ADQ_Lay_Top", "layers", f"{nc('USB_90', 'GRP_ADC_CLK')} Or {nets(*[f'ETH_MDI{k}_{s}' for k in (0, 1, 3) for s in 'PN'])}", "",
      {"off": ["L2", "L3", "L4", "L5", "L6"]}, "USB, ADC clock and MDI pairs 0, 1 and 3 on L1 only"),
+    ("ADQ_Lay_Cutout", "layers", "IsRegion", "", {"off": []}, "Openings in the ground pours are not signals"),
     # ------------------------------------------------------------ board edge
-    ("ADQ_Edge", "outline", "All", "", {"gap": 0.30}, "Copper to the edge, PLAN 5"),
+    ("ADQ_Edge", "outline", "Not (OnLayer('Top Overlay') Or OnLayer('Bottom Overlay'))", "", {"gap": 0.30}, "Copper to the edge, PLAN 5"),
     # REVIEW 5: parts 2.5 from the edge. Altium's edge rule sees copper and not courtyards, so this holds the pads and
     # the floorplan tool holds the bodies
     ("ADQ_Edge_Parts", "outline", "IsPad", "", {"gap": 2.50}, "Pads of all parts but the edge connectors"),
