@@ -272,7 +272,8 @@ def straps(d, r):
     d.line(n, "L3", 0.2, (68.5, 35.5), (71.6, 35.5), (72.15, 34.95), (73.9, 34.95), (74.15, 35.2), (74.15, 38.63), (73.95, 38.83)); d.via(n, 73.95, 38.83); d.line(n, "L1", 0.16, (73.95, 38.83), "R702.1")
     n = "PHY_RXD2"
     d.via(n, 69.0, 34.9); d.line(n, "L1", 0.16, (69.0, 34.9), (68.86, 35.05))
-    d.line(n, "L3", 0.2, (69.0, 34.9), (69.08, 34.82), (70.2, 34.82), (70.52, 34.5), (74.2, 34.5), (74.5, 34.8), (74.5, 38.1), (75.15, 38.75)); d.via(n, 75.15, 38.75); d.line(n, "L1", 0.16, (75.15, 38.75), (75.4, 39.0), "R710.2")
+    d.line(n, "L3", 0.2, (69.0, 34.9), (69.08, 34.82), (70.2, 34.82), (70.52, 34.5), (74.2, 34.5), (74.5, 34.8), (74.5, 37.55), (75.1, 38.15)); d.via(n, 75.1, 38.15)       # 1.20 mm from the ground via of C705
+    d.line(n, "L1", 0.16, (75.1, 38.15), (75.1, 38.45), (75.45, 38.8), "R710.2")
 
 
 def management_vias(d):
@@ -427,7 +428,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("-o", default=str(OUT)); ap.add_argument("--critical", action="store_true")
     a = ap.parse_args()
-    d = Design([p for p in sorted(COPPER.glob("*.psv")) if p.stem not in ("ethernet", "planes")])
+    # fanout.psv and slow.psv were made around this file, so they are no obstacles here
+    d = Design([p for p in sorted(COPPER.glob("*.psv")) if p.stem not in ("ethernet", "planes", "fanout", "slow")])
     moves(d)
     d.place()
     tx = rgmii_tx(d, TX_TUNE)

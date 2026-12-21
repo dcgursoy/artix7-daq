@@ -412,3 +412,5 @@ The DDR3L, ADC, analog, power, USB and Ethernet blocks are routed and accepted. 
 - For the same reason a slow or quiet track on L3 may cross a gap between two shapes of L4. Every 50, 90 and 100 ohm line still keeps unbroken L4 under it.
 - VREF_DDR keeps 0.5 mm from other nets, except VTT_SNS and PG_1V35, which leave U402 at pins 5 and 7, only 0.5 mm from VREF_DDR at pin 6. They keep 0.2 mm.
 - Slow tracks stay out of the +1V0 and +1V8 areas on L6, because a track through them cut the +1V0 path to the FPGA below the planned width.
+
+Two layer changes of the PHY receive lines, PHY_RXD3 at (68.85, 33.50) and PHY_RXD2 at (69.00, 34.90), keep no ground via within 1.27 mm. U701's pins, its +1V0_PHY via and R719 to R721 leave no room, and making room would move resistors more than 2 mm. Both go from L1 to L3, and both layers use L2 as their reference, so the return current passes from one side of L2 to the other through the opening around the via and needs no stitching via. The +1V8 neck on L4 east of U301 was widened from 0.95 to 1.05 mm, which is as far as the 0.15 mm gap to +3V3 below allows.

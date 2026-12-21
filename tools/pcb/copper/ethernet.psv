@@ -779,10 +779,11 @@ track|L3|PHY_RXD2||ethernet|69.08|34.82|70.2|34.82|0.2|||||
 track|L3|PHY_RXD2||ethernet|70.2|34.82|70.52|34.5|0.2|||||
 track|L3|PHY_RXD2||ethernet|70.52|34.5|74.2|34.5|0.2|||||
 track|L3|PHY_RXD2||ethernet|74.2|34.5|74.5|34.8|0.2|||||
-track|L3|PHY_RXD2||ethernet|74.5|34.8|74.5|38.1|0.2|||||
-track|L3|PHY_RXD2||ethernet|74.5|38.1|75.15|38.75|0.2|||||
-track|L1|PHY_RXD2||ethernet|75.15|38.75|75.4|39|0.16|||||
-track|L1|PHY_RXD2||ethernet|75.4|39|75.7|39|0.16|||||
+track|L3|PHY_RXD2||ethernet|74.5|34.8|74.5|37.55|0.2|||||
+track|L3|PHY_RXD2||ethernet|74.5|37.55|75.1|38.15|0.2|||||
+track|L1|PHY_RXD2||ethernet|75.1|38.15|75.1|38.45|0.16|||||
+track|L1|PHY_RXD2||ethernet|75.1|38.45|75.45|38.8|0.16|||||
+track|L1|PHY_RXD2||ethernet|75.45|38.8|75.7|39|0.16|||||
 track|L1|PHY_LED0||ethernet|63.7|27.65|67.2|27.65|0.15|||||
 track|L3|PHY_LED0||ethernet|67.2|27.65|68.85|27.65|0.15|||||
 track|L3|PHY_LED0||ethernet|68.85|27.65|70.05|28.85|0.15|||||
@@ -1001,7 +1002,7 @@ via|L1-L6|PHY_RXD1||ethernet|64.1|30.3|||0.45|||0.2||
 via|L1-L6|GND||ethernet|66.85|34.15|||0.6|||0.3||
 via|L1-L6|PHY_RXD3||ethernet|73.95|38.83|||0.45|||0.2||
 via|L1-L6|PHY_RXD2||ethernet|69|34.9|||0.45|||0.2||
-via|L1-L6|PHY_RXD2||ethernet|75.15|38.75|||0.45|||0.2||
+via|L1-L6|PHY_RXD2||ethernet|75.1|38.15|||0.45|||0.2||
 via|L1-L6|PHY_LED0||ethernet|67.2|27.65|||0.45|||0.2||
 via|L1-L6|PHY_INT_N||ethernet|70.55|22.65|||0.45|||0.2||
 via|L1-L6|PHY_INT_N||ethernet|60.9|31.2|||0.45|||0.2||
