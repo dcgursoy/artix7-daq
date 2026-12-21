@@ -271,7 +271,7 @@ Notes for the other sheets.
 - Done. MIG took the DDR3L balls as a fixed pinout, with DDR3L, x16, data mask on, a 100 MHz differential system clock and external VREF. The Validate button (UG586 p.30) was not pressed, and placing MIG's example design took its place (design_log.md, Phase 5 DDR3L pinout in MIG). The placement is repeated for the swap of DDR_DQ4 and DDR_DQ5, and design_log.md holds the result.
 - Done. INTERNAL_VREF is 0.90 for bank 15 only, in docs/pinout/artix7_daq_io.xdc.
 - Left to the FPGA design. UG586 p.49 wants sys_rst outside the memory banks. BTN_RST_N in bank 14 or an internal connection meets that.
-- Not done. The noise report for bank 14, with all six RGMII outputs and the header outputs switching, has not been run.
+- Done on December 21, 2026. Vivado's noise report passes for all 88 outputs of the all pins test design. The smallest remaining margin is 42.8 percent in bank 14 (RGMII_TXD2 at P16, fast slew and 12 mA) and 42.5 percent in bank 35 (DDR_DQ5 at H1).
 
 ## Layout notes for later
 
