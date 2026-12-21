@@ -107,13 +107,14 @@ def pad_record(p):
         raise SystemExit(f"unknown pad layer {p.get('layer')!r} on pad {p.get('name')!r}")
     plated = 1 if (hole is None or hole.get("plated", True)) else 0
     hsize = mils(hole["d"]) if hole else "0"
-    htype, hwidth = "0", "0"          # an empty hole-width field makes the pad fail (tested)
+    htype, hwidth, hrot = "0", "0", "0"          # an empty hole-width field makes the pad fail (tested)
     if hole and hole.get("slot_len"):
         htype, hwidth = "2", mils(hole["slot_len"])
+        hrot = "90" if p["h"] > p["w"] else "0"      # at 0 Altium runs a slot along X. J101 was wrong until Dec 21
     shape = SHAPE[p.get("shape", "rect")]
     corner = str(int(round(p.get("corner_pct") or 0))) if shape == 9 else ""
     fields = [p["name"], mils(p["x"]), mils(p["y"]), str(p.get("rot") or 0), layer, str(plated),
-              hsize, htype, hwidth, "0", mils(p["w"]), mils(p["h"]), str(shape), corner]
+              hsize, htype, hwidth, hrot, mils(p["w"]), mils(p["h"]), str(shape), corner]
     paste_kill = p.get("_paste_kill") or p.get("no_paste")
     mask = None
     if p.get("no_mask"):

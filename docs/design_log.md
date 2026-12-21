@@ -385,3 +385,7 @@ The 70 project rules, 30 classes, 35 pairs and 4 rooms are on the board. The sav
 A throwaway copy of the board without parts got copper with 15 planted faults and 5 legal cases. The first run missed 3 faults. A new board leaves the checks for routing layers, via style, component clearance and pair routing switched off, and Altium offers no script access to that setting. `tools/pcb/rules/drc_options.py` switches them on in the saved file and raises the limit of 500 violations to 5000. The second run caught all 15.
 
 The same test showed that a pair rule limited to a room never applies in Altium. The three rules that allowed 0.10 mm tracks with 0.12 mm gap at the chips therefore did nothing. The main pair rule now accepts that narrow geometry everywhere, the width rule still catches narrow pair tracks outside the rooms, and `tools/pcb/checks/pairs.py` measures the gap there.
+
+## Dec 21 2026, slots of the USB-C jack turned by 90 degrees
+
+The four shell legs of J101 go through slots. The footprint stored them with angle 0, which in Altium runs along X, while the pads are long in Y. The drill would have cut 0.25 to 0.40 mm past both sides of the pads and the jack could not have been fitted. A USB-C jack on another board of mine, with slots along X at angle 0, confirmed the convention. The footprint source, the library and the board now use 90 degrees. The clearance checker found this. No other footprint has a slot.

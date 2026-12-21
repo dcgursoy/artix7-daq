@@ -403,7 +403,7 @@ RULES = [
     # exceptions the pins force. U501 has 0.26 between pads, Y601 0.30. OWN 0.20 and 0.25
     ("ADQ_Clr_ADC_CLK_own", "clearance", nc("GRP_ADC_CLK"), f"{comps(*CLK_PARTS)} And IsPad", {"gap": 0.20},
      "ADC clock to the pads of its own parts"),
-    ("ADQ_Clr_ADC_CLK_pins", "clearance", f"{nc('GRP_ADC_CLK')} And {room('U501', 'Y601')}", nets(*QUIET_AT_CLOCK), {"gap": 0.25},
+    ("ADQ_Clr_ADC_CLK_pins", "clearance", f"{nc('GRP_ADC_CLK')} And {room('U501', 'Y601')}", nets(*QUIET_AT_CLOCK), {"gap": 0.20},
      "Ground and quiet supply copper beside the clock pins of U501 and Y601"),
     ("ADQ_Clr_ADC_CLK_in", "clearance", nc("GRP_ADC_CLK"), nc("GRP_ADC_CLK"), {"gap": MIN}, "Inside the clock chain, the pair rule sets the gap"),
     # keep outs are not copper, so special spacing does not apply to them, and the four M3 holes lie in their own

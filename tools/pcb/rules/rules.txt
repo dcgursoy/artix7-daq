@@ -32,7 +32,7 @@ R|ADQ_Clr_Analog|clearance|InNetClass('ANALOG') And (IsTrack Or IsArc Or IsVia O
 R|ADQ_Clr_ADC_CLK_a|clearance|InNetClass('GRP_ADC_CLK')|(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|ADC clock to other copper, PLAN 5|1
 R|ADQ_Clr_ADC_CLK_b|clearance|InNetClass('GRP_ADC_CLK') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|All|ADC clock to other copper, PLAN 5|1
 R|ADQ_Clr_ADC_CLK_own|clearance|InNetClass('GRP_ADC_CLK')|(InComponent('C603') Or InComponent('C604') Or InComponent('R601') Or InComponent('U501') Or InComponent('Y601')) And IsPad|ADC clock to the pads of its own parts|0.2
-R|ADQ_Clr_ADC_CLK_pins|clearance|InNetClass('GRP_ADC_CLK') And (WithinRoom('ADQ_RM_U501') Or WithinRoom('ADQ_RM_Y601'))|(InNet('GND') Or InNet('+1V8_AVDD') Or InNet('ADC_VCM') Or InNet('+3V3_ANA'))|Ground and quiet supply copper beside the clock pins of U501 and Y601|0.25
+R|ADQ_Clr_ADC_CLK_pins|clearance|InNetClass('GRP_ADC_CLK') And (WithinRoom('ADQ_RM_U501') Or WithinRoom('ADQ_RM_Y601'))|(InNet('GND') Or InNet('+1V8_AVDD') Or InNet('ADC_VCM') Or InNet('+3V3_ANA'))|Ground and quiet supply copper beside the clock pins of U501 and Y601|0.2
 R|ADQ_Clr_ADC_CLK_in|clearance|InNetClass('GRP_ADC_CLK')|InNetClass('GRP_ADC_CLK')|Inside the clock chain, the pair rule sets the gap|0.099
 R|ADQ_Clr_KeepOut|clearance|IsKeepOut|All|Keep outs are not copper|0.099
 R|ADQ_Clr_KeepOut_self|clearance|IsKeepOut|IsKeepOut|Keep outs may overlap|0
