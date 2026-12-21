@@ -27,6 +27,7 @@ R|ADQ_Clr_Quiet|clearance|InNetClass('QUIET') And (IsTrack Or IsArc Or IsVia Or 
 R|ADQ_Clr_VREF_a|clearance|InNet('VREF_DDR')|(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|VREF_DDR to other copper, PLAN 5|0.5
 R|ADQ_Clr_VREF_b|clearance|InNet('VREF_DDR') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|All|VREF_DDR to other copper, PLAN 5|0.5
 R|ADQ_Clr_VREF_own|clearance|InNet('VREF_DDR')|(InComponent('C342') Or InComponent('C343') Or InComponent('C344') Or InComponent('C408') Or InComponent('C409') Or InComponent('C410') Or InComponent('TP402') Or InComponent('U301') Or InComponent('U401') Or InComponent('U402')) And IsPad|VREF_DDR to the pads of its own parts|0.2
+R|ADQ_Clr_VREF_U402|clearance|InNet('VREF_DDR')|(InNet('VTT_SNS') Or InNet('PG_1V35'))|Pins 5 and 7 of U402 sit 0.5 mm from VREF_DDR at pin 6, so their tracks cannot keep 0.5|0.2
 R|ADQ_Clr_Breakout|clearance|(WithinRoom('ADQ_RM_U301') Or WithinRoom('ADQ_RM_U401'))|All|Ball fields of U301 and U401 plus 2 mm|0.099
 R|ADQ_Clr_Analog|clearance|InNetClass('ANALOG') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|InNetClass('NOISY') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|Analog copper to fast and switching copper|0.998
 R|ADQ_Clr_ADC_CLK_a|clearance|InNetClass('GRP_ADC_CLK')|(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)|ADC clock to other copper, PLAN 5|0.998

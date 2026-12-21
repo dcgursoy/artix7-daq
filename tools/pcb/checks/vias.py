@@ -6,6 +6,7 @@ Rules: a ground via or plated ground hole within 1.27 mm of every via where a si
 the vias at the source of each rail, the vias in each thermal pad, and a via of its own for every capacitor pad on a supply or ground.
 Exit code 1 when a rule fails."""
 import sys
+from pathlib import Path
 import boardlib as B
 from boardlib import collections, math, np, Point, unary_union
 
@@ -17,12 +18,26 @@ POWER_HOLE = 0.3                  # section 1: 0.3 mm holes for power
 THERMAL = {"U101.17": 5, "U102.17": 5, "U103.17": 5, "U104.17": 5, "U402.11": 4, "U501.65": 45, "U502.17": 4, "U503.17": 4, "D101.7": 2, "U701.41": 9}
 
 
+
+def controlled():
+    """Nets of a 50, 90 or 100 ohm class (rules/classes.txt). Only these need the ground via beside a layer change and
+    an unbroken L4 under an L3 track, copper/README.md. Slow and quiet nets have L2, 0.15 mm away, as their reference."""
+    out = set()
+    for line in (Path(__file__).resolve().parents[1] / "rules" / "classes.txt").read_text(encoding="utf-8").splitlines():
+        t = line.split("|")
+        if len(t) > 2 and t[1] in ("IMP_SE50", "IMP_P100", "USB_90"):
+            out |= set(t[2].split())
+    return out
+
+
+CONTROLLED = controlled()
+
 def signal_vias(bd, rep, cls):
     """a via counts when copper of its net meets it on two layers"""
     g = [(v.x, v.y) for v in bd.vias if v.net == "GND"] + [(p.x, p.y) for p in bd.pads if p.net == "GND" and p.plated]
     g = np.array(g) if g else np.empty((0, 2))
     for v in bd.vias:
-        if not v.net or cls.get(v.net) in B.SUPPLY | {"NC"}:
+        if not v.net or cls.get(v.net) in B.SUPPLY | {"NC"} or v.net not in CONTROLLED:
             continue
         c, tr, pads, _, ar = (Point(v.x, v.y), *bd.bynet[v.net])
         on = {t.layer for t in tr if t.line.distance(c) <= v.d / 2 + t.w / 2} | {a.layer for a in ar if a.geom.distance(c) <= v.d / 2}

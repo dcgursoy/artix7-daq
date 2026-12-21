@@ -403,3 +403,12 @@ The check also showed rules that were too literal, and they were changed for the
 - The board edge rule ignores the silkscreen of connectors that reach over the edge.
 
 Fifteen pairs of parts were reported as touching. Their pads are at least 0.5 mm apart. Only the drawn courtyard lines meet, because Altium counts the line width. The lines get thinner in the finishing stage.
+
+## Dec 21 2026, all blocks routed, four rule decisions while merging them
+
+The DDR3L, ADC, analog, power, USB and Ethernet blocks are routed and accepted. Fanout joined 184 of 185 supply and ground pads, and the slow router closed 56 of 59 nets, the 16 header nets among them. Merging them raised four questions, settled as follows.
+
+- A ground via within 1.27 mm of a layer change is asked for the 50, 90 and 100 ohm lines, as the copper rules of tools/pcb/copper/README.md say. Slow and quiet nets do not need it, because L2 lies 0.15 mm from every L1 and L3 track and carries their return. Four receive lines of the PHY still lack such a via and get one.
+- For the same reason a slow or quiet track on L3 may cross a gap between two shapes of L4. Every 50, 90 and 100 ohm line still keeps unbroken L4 under it.
+- VREF_DDR keeps 0.5 mm from other nets, except VTT_SNS and PG_1V35, which leave U402 at pins 5 and 7, only 0.5 mm from VREF_DDR at pin 6. They keep 0.2 mm.
+- Slow tracks stay out of the +1V0 and +1V8 areas on L6, because a track through them cut the +1V0 path to the FPGA below the planned width.

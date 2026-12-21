@@ -6,7 +6,8 @@ Rules: no signal track over a gap of a plane it needs (L3 needs L2 and L4, L1 ne
 more), DDR3L and LVDS tracks 0.76 mm from the edges of their reference plane outside breakouts, L2 and L5 in one piece, every rail in
 one piece on L4, the narrowest neck of each rail, and no poured piece without a connection. Exit code 1 when a rule fails."""
 import sys
-import boardlib as B, gaps
+import boardlib as B
+import vias as V, gaps
 from boardlib import math, np, shapely, box, LineString, Point, Polygon, STRtree, unary_union
 
 NEEDS = {"L3": ["L2", "L4"], "L1": ["L2"], "L6": ["L5"]}
@@ -86,7 +87,7 @@ def gap_rules(bd, rep, planes, layers):
     amp = {p.net for p in bd.pads if p.ref in OPEN_L2}
     by = {}
     for t in bd.tracks:
-        if not t.pour and t.net and t.layer in layers and cls.get(t.net) not in ("PWR_LOW", "PWR_HIGH", "GND"):   # a supply has no return current to guide
+        if not t.pour and t.net and t.layer in layers and t.net in V.CONTROLLED:   # 50, 90 and 100 ohm lines only, see vias.controlled
             by.setdefault((t.net, t.layer), []).append(t.line)
     for l in layers:
         for pl in NEEDS[l]:

@@ -401,6 +401,8 @@ RULES = [
     # the pads next to the pin where VREF lands are closer than 0.5 in every one of its parts. 0.20 OWN
     ("ADQ_Clr_VREF_own", "clearance", nets("VREF_DDR"), f"{comps(*VREF_PARTS)} And IsPad", {"gap": 0.20},
      "VREF_DDR to the pads of its own parts"),
+    ("ADQ_Clr_VREF_U402", "clearance", nets("VREF_DDR"), nets("VTT_SNS", "PG_1V35"), {"gap": 0.20},
+     "Pins 5 and 7 of U402 sit 0.5 mm from VREF_DDR at pin 6, so their tracks cannot keep 0.5"),
     # breakout, REVIEW 1. Anything that lies wholly in a room may come down to 0.10. A line that crosses the edge of the
     # room does not count as inside, so the router has to end a segment inside the edge
     ("ADQ_Clr_Breakout", "clearance", room("U301", "U401"), "All", {"gap": MIN}, "Ball fields of U301 and U401 plus 2 mm"),
