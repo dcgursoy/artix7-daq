@@ -82,15 +82,24 @@ The ERC still gives 152 warnings, all in classes with a known cause.
 - After a sheet with parts on it is redrawn, Altium's compiled model keeps the old parts and reports duplicates that are not in the file. Closing and reopening the project clears it.
 - A copied symbol sometimes arrives without its pins, and the ERC does not report it as an error. tools/schgen/check_pins.py now compares every placed part with its symbol, and check_ids.py checks the IDs.
 
-### Phase 5 preparation
+### Phase 5 pin check in Vivado
 
-docs/pinout/fpga_pin_plan.csv holds the ball, net, bank, I/O standard and rule for every used FPGA pin. tools/pinout/make_xdc.py writes two constraint files from it, one for the Vivado I/O planner and one with the DDR3L pins under MIG's port names. Neither has been through Vivado, which is not installed on this machine.
+Vivado 2025.2.1 is now installed and knows the part xc7a35tftg256-1. docs/pinout/fpga_pin_plan.csv holds the ball, net, bank, I/O standard and rule for every used FPGA pin. tools/pinout/make_xdc.py writes two constraint files from it, one with every pin for the I/O check and one with the DDR3L pins under MIG's port names.
 
-These points need Vivado or the first board.
+All 132 user pins load at their planned balls and Vivado's design rule check reports no violations. That check misses some faults, so tools/pinout/vivado_io_check.py also writes a small test design that uses every pin and runs it through synthesis and placement. The planned pinout places with no violations.
 
-- MIG has to accept a data byte in bank 34, which is only partly bonded out in this package. If it refuses, the bank plan changes, so this is the first check.
-- Bank 34 has one bonded VREF ball, while UG471 speaks of using both. The fallback is an internal VREF of 0.675 V and needs no board change.
-- The SSTL135 names for DDR3L and the HSTL_I_18 input for ADC_SDOUT in a 2.5 V bank need Vivado's design rule check.
+Each check was also given pinouts with a deliberate fault, to show that a pass means something.
+
+| Deliberate fault | Result |
+|---|---|
+| ADC_RESET set to 3.3 V logic in the 2.5 V bank 15 | Refused by rule BIVC-1 |
+| Bank 15 internal reference set to 0.675 V in place of 0.9 V | Flagged by a warning, rule BIIVRC-1 |
+| RGMII_RXC moved to a pin that is not clock capable | Refused by the placer, Place 30-574 |
+| Bank 15 internal reference left out | Not caught |
+
+The last row matters. ADC_SDOUT is read as HSTL_I_18 and needs a 0.9 V reference. Both reference balls of bank 15 are free, so Vivado assumes the board supplies the voltage there, and it does not. The constraint file now sets the internal reference itself, along with the termination of the ADC pairs, the pull down on ADC_SDOUT and the 3.3 V configuration voltage. Any FPGA design for this board has to start from that file.
+
+Bank 34 has one bonded reference ball, while UG471 speaks of using both. Vivado accepts the bank as planned. It also accepts an internal reference of 0.675 V in banks 34 and 35, which stays the fallback and needs no board change.
 
 ## December 20, 2026. Phase 1 part selection and Phase 2 power tree
 

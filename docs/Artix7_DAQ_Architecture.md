@@ -120,7 +120,7 @@ DS181 for Artix-7 electrical limits and power sequencing. UG475 for packaging an
 3. Closed on Dec 20, 2026. UG908 2025.2 lists the FT2232H for program_ftdi, and FT2232H Section 7 requires a 16 bit 93LC46, 56 or 66.
 4. Closed on Dec 20, 2026 with the W25Q128JVSIQ.
 5. Closed on Dec 20, 2026.
-6. Check every pin assignment in the Vivado I/O planner. Vivado 2025.2.1 is not installed on the laptop yet.
+6. Closed on Dec 21, 2026. All 132 user pins pass the design rule check and placement in Vivado 2025.2.1. The design log lists the faults used to test the checks.
 7. Found on Dec 20, 2026. The MIG system clock cannot come from the 100 MHz oscillator on bank 14. UG475 Figure 1-6 puts banks 34 and 35 in their own column, UG586 requires the MIG clock on a clock capable pin in that column, and bank 34 has no clock capable pins in FTG256. The clock must enter one of bank 35's four clock pairs. UG586 also limits the PLL multiplier to 16, so 100 MHz gives 650 Mb/s rather than 667 Mb/s. Decided on Dec 20, 2026 to use one 100 MHz LVDS oscillator on a bank 35 clock pair and run DDR3L at 650 Mb/s.
 
 8. Decided on Dec 21, 2026. A x16 DDR3L with data mask and chip select, plus the 100 MHz clock pair, needs more than bank 35's 50 pins under UG586's pin rules. One data byte moves to bank 34 byte group T0, so bank 34 runs at 1.35 V and the header and LEDs move to bank 14. Byte 1 takes bank 34, because that order leaves the two byte lanes uncrossed on the way to the memory.
