@@ -414,7 +414,8 @@ RAILS = {
     "+1V8_DRVDD": dict(neck=1.0, vias=2, loads=["U501"]),
     "+3V3_ANA": dict(neck=1.0, vias=2, loads=["U502", "U503"]),
     "+5V0": dict(neck=3.0, vias=12, loads=["U101", "U102", "U103", "U104"], also="L1",
-                 per={"U102": 1.5}),      # 3 mm for 3 A is plan section 5. U102 makes +1V8 and draws only 0.13 A
+                 per={"U102": 1.5, "U104": 1.5}),   # 3 mm for 3 A is plan section 5. U102 draws only 0.13 A. The neck is one channel
+                 # through the via field at U101, beside it U104 has two more channels on L4 and 1.4 mm on L1
     "VBUS": dict(neck=8.0, vias=12, loads=["U100"], also="L1"),
 }
 
