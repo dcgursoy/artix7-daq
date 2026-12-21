@@ -1,0 +1,17 @@
+class,nets,waits_for,studies
+GND,1,"via and thermal relief style, plane clearance",D and A
+PWR_HIGH,6,"least copper width, via count, pour or plane per rail",D
+PWR_LOW,13,"least copper width and pour shape, analog rails too",D and C
+SW_NODE,11,"copper area and width, spacing to QUIET and ANALOG, LM7705 nets",D and C
+QUIET,27,"spacing to SW_NODE and FAST_SE, spacing of VREF_DDR and VTT_SNS",D and B
+DDR_DQ,18,"50 ohm width per layer (A). Spacing, tolerance to DQS, longest length (B)",A and B
+DDR_CA,26,"50 ohm width per layer (A). Spacing, tolerance to CK, tail length to the resistor (B)",A and B
+DDR_DIFF,6,"100 ohm width and gap per layer (A). Tolerance in the pair, CK to DQS window (B)",A and B
+ADC_LVDS,30,100 ohm width and gap per layer (A). Tolerance to ADC_CLKOUT and in the pair (H). Spacing to ANALOG (C),"A, H and C"
+CLK_DIFF,8,100 ohm width and gap per layer (A). Spacing and tolerance in the pair for the ADC clock (C) and for SYSCLK (H),"A, C and H"
+ETH_MDI,8,"100 ohm width and gap per layer (A). Tolerance in and between pairs, spacing, keep out at J701 (E)",A and E
+USB_90,2,"90 ohm width and gap per layer (A). Tolerance in the pair, longest length (E)",A and E
+FAST_SE,24,"50 ohm width per layer (A). Tolerance of RGMII_TX and RGMII_RX, longest QSPI length (H)",A and H
+ANALOG,35,"50 ohm width for CH1_IN and CH2_IN (A). Width of the other nets, spacing, plane openings under the amplifiers (C)",A and C
+LOWSPEED,94,default width and clearance (A),A
+NC,85,nothing,nobody

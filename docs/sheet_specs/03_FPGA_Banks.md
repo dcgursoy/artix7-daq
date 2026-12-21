@@ -52,9 +52,9 @@ The used counts include the three VREF balls and PUDC_B. The CSV also lists the 
 | Bank 15 T0 and T1 | ADC channel A pairs, ADC_CLKOUT on L12 (D13, C13), ADC_DB0, ADC_DB2 and ADC_DB4 |
 | Bank 15 T2 and T3 | ADC_DB6 to ADC_DB12, ADC_SDOUT and the ADC serial lines |
 | Bank 14 T0 | QSPI, PUDC_B, PHY reset and interrupt, three LEDs |
-| Bank 14 T1 | RGMII transmit, MDC, MDIO, UART, buttons |
-| Bank 14 T2 | RGMII receive with RXC on L13 P (N11), expansion pairs 6 and 7 |
-| Bank 14 T3 | Expansion pairs 0 to 5 |
+| Bank 14 T1 | RGMII transmit, MDC, MDIO, buttons, expansion pair 7 |
+| Bank 14 T2 | RGMII receive with RXC on L13 P (N11), expansion pairs 5 and 6 |
+| Bank 14 T3 | Expansion pairs 0 to 4, UART on L23 (R5, T5) |
 | Bank 14 single pins | LED0 on IO_0 (K12), VTT_PG on IO_25 (P6) |
 
 A script separate from the generator checked the CSV against the package file and the rules below. It found no error.
@@ -116,7 +116,7 @@ With external VREF each data group keeps exactly the 11 pins a byte with mask an
 
 **Where the bytes sit.** Bank 34 has one usable data group, T0. The other byte could sit in T0 or T3 of bank 35. T3 is next to bank 34 in the ball array, so both bytes leave the package side by side in rows H to P, and the address lines leave above them in rows A to H. The memory's data balls are in rows A to H and its address balls in rows J to T. With U401 turned by 180 degrees on the left of U301, data faces data and address faces address. U401's upper byte is then the lower of the two, in line with bank 34. So byte 1 is in bank 34 T0 and byte 0 in bank 35 T3, as decided on December 21, 2026. On average a data ball is within about 0.5 mm of the height of its partner on U401, against 3 to 4 mm with the bytes the other way round, and the bytes do not cross. UG586 p.172 allows byte groups to be swapped freely.
 
-**Balls inside each group.** Each net got the ball that keeps the vertical order of the matching balls on U401, assuming that placement. UG586 allows free swaps inside a byte and between the address groups, so layout may change them. A swap edits only the CSV.
+**Balls inside each group.** Each net got the ball that keeps the vertical order of the matching balls on U401, assuming that placement. UG586 allows free swaps inside a byte and between the address groups, so layout may change them. A swap edits only the CSV. One swap was made before layout, on December 21, 2026. DDR_DQ4 moved to J5 and DDR_DQ5 to H1 inside T3, because a test routing showed that the longest line of byte 0 gets 21 ps shorter.
 
 **SYSCLK.** All four clock pairs of bank 35 are in T1 and T2. L12 and L13 touch the VREF ball D5, and L14 sits among the control lines. L11 avoids both and has the ground ball D2 beside it. An SRCC pair reaches the PLL of its own clock region and the global buffers just as an MRCC pair does (UG472 p.31). The termination and the bias parts are on sheet 06, so this sheet adds nothing.
 
@@ -158,7 +158,7 @@ The ADC leaves SDOUT in high impedance while its READOUT bit is 0 (SBAS533E p.61
 
 The receive pins must have no PULLUP or PULLDOWN in the XDC, because the PHY reads its straps on those lines. PHY_RST_N needs a drive of at least 4 mA against its 1 kΩ pulldown. None of these nets uses RS0 or RS1, which are in bank 15.
 
-**Other signals.** VTT_PG has a 3.3 V level, so it is on P6 in bank 14. The UART, the buttons and the LEDs take the inner balls that the fast interfaces leave.
+**Other signals.** VTT_PG has a 3.3 V level, so it is on P6 in bank 14. The buttons and the LEDs take the inner balls that the fast interfaces leave. The UART was on N13 and P13 until December 21, 2026. It moved to R5 (FTDI_TXD, an FPGA input) and T5 (FTDI_RXD, an FPGA output), and the expansion signals shifted by one pair to make room. The line crossings at J301 and U201 fall from 22 to 12 that way. The HDR_IO numbers on the J301 pins did not change.
 
 ### Core supplies and decoupling
 
@@ -195,7 +195,7 @@ There is no debounce capacitor. A capacitor would turn the release into a slow e
 
 **Signal count.** The header carries 16 I/O, six grounds and two +3V3 pins. Bank 14 has three more balls, so 18 I/O would fit, but only by giving up two of the grounds.
 
-**Order.** A ribbon cable puts pins 1 to 24 side by side. In this order every I/O pair has a ground or a decoupled +3V3 wire next to it, which limits crosstalk between pairs. The pairs are true L pairs on U301. HDR_IO14 comes from P10, a clock capable P pin, and pin 22 beside it is ground, so it can take an external clock.
+**Order.** A ribbon cable puts pins 1 to 24 side by side. In this order every I/O pair has a ground or a decoupled +3V3 wire next to it, which limits crosstalk between pairs. The pairs are true L pairs on U301. HDR_IO14 comes from N13, a clock capable P pin (L11P SRCC), and pin 22 beside it is ground, so it can take an external clock. HDR_IO12 comes from P10, which is clock capable too (L14P SRCC).
 
 **Protection.** Each I/O has 330 Ω in series (Calculation 3). It survives a short to GND or +3V3 and a 3.3 V accessory that drives the board while it is off. It also survives a 5 V signal while the board runs, but only as long as the ball is an input or high impedance. Two cases are not covered. A ball that drives low into 5.5 V sinks 16.8 mA, and the resistor then dissipates 93 mW, more than its 62.5 mW rating. A 5 V signal while the board is off exceeds the clamp limit. The cost is speed, and outputs into a cable are good to about 10 MHz. A faster accessory needs lower values in the same 0402 positions.
 
@@ -268,7 +268,7 @@ Notes for the other sheets.
 
 ### Phase 5 tasks
 
-- Done. MIG took the DDR3L balls as a fixed pinout, with DDR3L, x16, data mask on, a 100 MHz differential system clock and external VREF. The Validate button (UG586 p.30) was not pressed, and placing MIG's example design took its place (design_log.md, Phase 5 DDR3L pinout in MIG).
+- Done. MIG took the DDR3L balls as a fixed pinout, with DDR3L, x16, data mask on, a 100 MHz differential system clock and external VREF. The Validate button (UG586 p.30) was not pressed, and placing MIG's example design took its place (design_log.md, Phase 5 DDR3L pinout in MIG). The placement is repeated for the swap of DDR_DQ4 and DDR_DQ5, and design_log.md holds the result.
 - Done. INTERNAL_VREF is 0.90 for bank 15 only, in docs/pinout/artix7_daq_io.xdc.
 - Left to the FPGA design. UG586 p.49 wants sys_rst outside the memory banks. BTN_RST_N in bank 14 or an internal connection meets that.
 - Not done. The noise report for bank 14, with all six RGMII outputs and the header outputs switching, has not been run.
@@ -293,7 +293,7 @@ Notes for the other sheets.
 
 ## Phase 5 checks, answered on December 21, 2026
 
-1. **MIG support for the partly bonded bank 34.** UG475 p.35 says bank 34 is partially bonded out in FTG256. UG586 does not say whether the MIG tool offers its T0 group in this package. MIG 4.2 accepted data byte 1 there, and its example design places with all 51 memory and clock pins on their planned balls (design_log.md, Phase 5 DDR3L pinout in MIG). The Validate button of the wizard was not pressed and the design was not routed.
+1. **MIG support for the partly bonded bank 34.** UG475 p.35 says bank 34 is partially bonded out in FTG256. UG586 does not say whether the MIG tool offers its T0 group in this package. MIG 4.2 accepted data byte 1 there, and its example design places with all 51 memory and clock pins on their planned balls (design_log.md, Phase 5 DDR3L pinout in MIG). That run had DDR_DQ4 on H1 and DDR_DQ5 on J5, so it is repeated with the two swapped. The Validate button of the wizard was not pressed and the design was not routed.
 
 2. **One VREF ball in bank 34.** UG471 p.18 says the two VREF pins of a bank must be used as VREF inputs. FTG256 bonds out only N4 in bank 34, and L19N_T3_VREF_34 has no ball. Vivado accepts N4 as the only one. That is weak evidence, because it also stayed silent when bank 15 had no reference at all. The better support is UG471 p.50, "Each bank has a single VREF plane", which suggests that one ball is enough. No AMD text covers a bank with one bonded VREF ball. The fallback is INTERNAL_VREF 0.675, which UG586 p.173 allows up to 800 Mb/s, and DS181 Table 16 note 2 agrees. The board stays the same either way.
 

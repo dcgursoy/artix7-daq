@@ -42,13 +42,14 @@ def hcap(ref, x, y, value, desc, left, right, stub=200):
     return Part(ref, CAP, x, y, 0, value, {"Description": desc}, {"1": left, "2": right}, stub=stub)
 
 
-def osc_block(s, ref, y0, rail, value, mpn, lcsc, desc, line, caps):
+def osc_block(s, ref, y0, rail, value, mpn, lcsc, desc, line, caps, swap=False):
     """Oscillator at (4000, y0) with its supply rail, decoupling and OE tie.
-    Returns the pin ends of OUT+ and OUT-."""
+    Returns the pin ends of the P and N line. swap: OUT+ drives the N line (inverts the clock)."""
+    p, n = ("5", "4") if swap else ("4", "5")
     x0 = 4000
     s.add(Part(ref, OSC, x0, y0, 0, value,
                {"Manufacturer": "YXC", "Manufacturer Part Number": mpn, "LCSC": lcsc, "Description": desc},
-               {"1": "~" + rail, "2": None, "3": "GND", "4": f"~{line}_P", "5": f"~{line}_N", "6": "~" + rail}))
+               {"1": "~" + rail, "2": None, "3": "GND", p: f"~{line}_P", n: f"~{line}_N", "6": "~" + rail}))
     yr = y0 + 800  # supply rail
     s.wire((1800, yr + 200), (1800, yr), (4400, yr), s.end(ref, "6"))
     s.label(rail, 1800, yr + 200, "U")
@@ -61,7 +62,7 @@ def osc_block(s, ref, y0, rail, value, mpn, lcsc, desc, line, caps):
     oe = s.end(ref, "1")
     s.wire(oe, (3600, oe[1]), (3600, yr))
     s.junction(3600, yr)
-    return s.end(ref, "4"), s.end(ref, "5")
+    return s.end(ref, p), s.end(ref, n)
 
 
 def build():
@@ -73,7 +74,8 @@ def build():
         s, "Y601", 14300, "+3V3_ANA", "125MHz", "OB3225125MLDB6SI-00", "C5173622",
         "Oscillator 125 MHz LVDS, 2.5 to 3.3 V, 0.1 ps rms jitter typ (12 kHz to 20 MHz), 3225 6 pad, ADC sample clock",
         "ADC_CLK_OSC",
-        [("C601", "100nF", f"{C100N} (Y601 VDD pin 6)"), ("C602", "10uF", f"{C10U} (Y601 VDD bulk)")])
+        [("C601", "100nF", f"{C100N} (Y601 VDD pin 6)"), ("C602", "10uF", f"{C10U} (Y601 VDD bulk)")],
+        swap=True)  # the pair then reaches CLKP and CLKM without crossing. An inverted sample clock changes nothing
     yp, yn = 14700, 13700
     s.wire(p, (5400, p[1]), (5400, yp), (12800, yp))
     s.wire(n, (5600, n[1]), (5600, yn), (12800, yn))
@@ -140,6 +142,7 @@ def build():
         "1. Y601 and Y602 are YXC YSO230LR LVDS oscillators (2.5 to 3.3 V, 40 mA max). Each has 0.1 uF at VDD pin 6 and the",
         "   10 uF of the datasheet LVDS test circuit. OE pin 1 is tied to VDD, since OE high enables and OE = GND disables. NC pin 2 is open.",
         "2. ADC clock per SBAS533E Figure 8-11. The 100 ohm R601 ends the line and is the 100 ohm LVDS load the oscillator is specified into.",
+        "   Y601 OUT+ drives the N line on purpose, so the pair reaches U501 without crossing. The ADC then samples on the other edge.",
         "   C603 and C604 block its DC level (VOL 0.9 V min to VOH 1.6 V max). U501 biases CLKP and CLKM to VCM (0.95 V) through 5 kOhm.",
         "3. SYSCLK per UG586 v4.2 Figure 65. VIN in a 1.35 V bank stops at VCCO + 0.2 V (DS181 Table 2), below the oscillator VOH of",
         "   1.6 V max, so C607 and C608 block the DC and R603 to R606 (10k, low end of the 10k to 100k range) bias each pin to VCCO/2.",

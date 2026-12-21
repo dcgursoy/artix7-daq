@@ -40,8 +40,8 @@ Channel 2 uses the channel 1 resistor and capacitor numbers plus 20. Generic res
 | R501, R521 | RES | 59 Ω 1% 1/2 W 1210 | Input termination Rt | | SLOS930C Figure 9-4 R4, Eq. 7 |
 | R502, R522 | RES | 205 Ω 1% 1/10 W 0603 | Rg1, signal side gain resistor, 83 mW at minus 5 V in | | SLOS930C Figure 9-4 R7, Eq. 9 |
 | R503, R523 | RES | 232 Ω 1% 0402 | Rg2, nonsignal side, Rt ∥ Rs + Rg1 | | SLOS930C Eq. 10 |
-| R504, R524 | RES | 499 Ω 1% 0402 | Rf1, FB− to IN+ | | SLOS930C Figure 9-4 R9 |
-| R505, R525 | RES | 499 Ω 1% 0402 | Rf2, FB+ to IN− | | SLOS930C Figure 9-4 R8 |
+| R504, R524 | RES | 499 Ω 1% 0402 | Rf1, FB+ to IN− | | SLOS930C Figure 9-4 R9 |
+| R505, R525 | RES | 499 Ω 1% 0402 | Rf2, FB− to IN+ | | SLOS930C Figure 9-4 R8 |
 | R506, R507, R526, R527 | RES | 35.7 Ω 1% 0402 | Filter source resistors | | SLOS930C Figure 9-4 R12, R13 |
 | C501, C521 | CAP | 12 pF 5% 50 V C0G 0402 | Filter shunt 1, across the pair | | Figure 9-4 C5 scaled, calculation 4 |
 | L501, L502, L503, L504 | IND | 100 nH 5% 0603 wirewound | Filter series inductors, 0.68 Ω and 220 mA, resonant above 1.8 GHz | LQW18ANR10J00D, C98089 (17,384, Extended) | Figure 9-4 L2, L3 scaled, calculation 4, JELF243A P.2/11 |
@@ -104,7 +104,7 @@ The resistors are the ones in SLOS930C Figure 9-4 (PDF page 47), a DC coupled ga
 
 The architecture doc fixes the ADC full scale at 2 Vpp. I decided on December 21, 2026 that 1 Vpp at the SMA, plus 4 dBm into 50 Ω, is full scale. That is the gain of the datasheet circuit, 2.0 V/V from the SMA node to the ADC pins.
 
-The signal enters the IN+ side, with Rf1 from FB− (pin 1) to IN+ (pin 2) and Rf2 from FB+ (pin 4) to IN− (pin 3). A positive input then raises OUT+ and INP, so a positive voltage gives a positive ADC code. Rf connects at the FB pins, which duplicate the outputs next to the inputs for exactly this purpose (SLOS930C 9.4.1).
+U502 and U503 are used mirrored. The signal enters the IN− side, with Rf1 from FB+ (pin 4) to IN− (pin 3) and Rf2 from FB− (pin 1) to IN+ (pin 2). A positive input then raises OUT− (pin 11), which drives INP, so a positive voltage gives a positive ADC code. The two halves of the amplifier are the same, so the gain is that of the unmirrored circuit. The change was made on December 21, 2026, before layout. OUT+ and OUT− run the same way round the package as INP and INM of U501, so the pairs crossed in every placement. The net names keep their meaning for the ADC side. CHx_OUTP comes from OUT− and CHx_OUTN from OUT+ (pin 10), and in the same way CHx_FBP is on FB− and CHx_FBN on FB+. Rf connects at the FB pins, which duplicate the outputs next to the inputs for exactly this purpose (SLOS930C 9.4.1).
 
 PD (pin 12) follows +1V8_AVDD through 10 kΩ (R514, R534). This departs from SLOS930C 8.1.1 and 8.3.2.1, which tie PD to the positive supply when only enabled operation is wanted. The reason is the power down. U105 and U106 are disabled together, but AVDD carries 105 mA on about 1.4 µF and falls in tens of microseconds, while +3V3_ANA has about 34 µF and keeps the amplifiers running for about 0.35 ms. They would drive their output common mode into an ADC whose inputs may not exceed AVDD plus 0.3 V. With PD on AVDD they stop as AVDD falls. PD needs 1.7 V above Vs− to be on, 1.49 V at most, and AVDD is at least 1.77 V, which leaves 0.28 V (calculation 10). SLOS930C 8.3.2.1 itself says the threshold suits 1.8 V logic, and Figure 6-56 shows no useful difference in supply current. The 10 kΩ limits the current into PD to about 0.13 mA while AVDD is up and Vs+ is not.
 
@@ -202,7 +202,7 @@ The filter passes (R15 / 2) / (Ro + R15 / 2) = 221 / 256.7 = 0.861 at DC, and 0.
 
 ### 3. Operating point and headroom (Vocm = 0.95 V, Vs+ = 3.3 V, Vs− = minus 0.232 V)
 
-| Condition | SMA node | Amplifier input Vic | OUT+ | OUT− | ADC INP / INM |
+| Condition | SMA node | Amplifier input Vic | CHx_OUTP (OUT−) | CHx_OUTN (OUT+) | ADC INP / INM |
 |---|---|---|---|---|---|
 | Source at minus full scale | minus 0.463 V | 0.117 V | 0.369 V | 1.531 V | 0.450 / 1.450 V |
 | Source at 0 V (50 Ω) | plus 0.035 V | 0.302 V | 0.950 V | 0.950 V | 0.950 / 0.950 V |
@@ -285,14 +285,14 @@ The total meets the 0.1 A budget of power_tree.md for +3V3_ANA with nothing to s
 
 The script is not in this repository. It forces a voltage at the SMA node, puts the saturated outputs at minus 0.16 and 2.06 V (calculation 6) and gives the amplifier's internal back to back input diodes an assumed 0.7 V. The BAV99 has its maximum forward voltage, 855 mV at 10 mA and 1 V at 50 mA (data sheet Table 7, PDF page 4). The amplifier inputs may range from minus 0.73 to plus 3.8 V and carry 20 mA (SLOS930C Table 6.1, PDF page 4). Section 8.3.3 allows 15 mA through the internal diodes.
 
-| SMA node | IN+ without D501 | IN+ with D501 | Internal diodes with D501 | D501 | Rg1 | Rt |
+| SMA node | IN− without D501 | IN− with D501 | Internal diodes with D501 | D501 | Rg1 | Rt |
 |---|---|---|---|---|---|---|
 | plus 5 V | plus 2.47 V | plus 2.47 V | 7.1 mA | 0 mA | 31 mW | 0.42 W |
 | minus 5 V | minus 1.89 V | minus 0.88 V | 0.8 mA | 13.4 mA | 83 mW | 0.42 W |
 
 Rg1 reaches the 62.5 mW of an 0402 at minus 4.4 V, so it is an 0603 rated 0.1 W, which it reaches at 5.4 V. Rt reaches 0.5 W at 5.4 V as well.
 
-IN+ leaves its absolute maximum at about minus 2.0 V at the SMA (minus 0.709 V with the LM7705 at minus 0.209 V) or minus 2.15 V (minus 0.732 V, typical rail). The ADC pins reach their limit long before that (calculation 6), so they set the input range.
+IN− leaves its absolute maximum at about minus 2.0 V at the SMA (minus 0.709 V with the LM7705 at minus 0.209 V) or minus 2.15 V (minus 0.732 V, typical rail). The ADC pins reach their limit long before that (calculation 6), so they set the input range.
 
 The upper diode starts to conduct only above about 8 V at the SMA. The two diodes add at most 3 pF at the summing junction (1.5 pF each, Table 7). With Rg2 and Rf in parallel at 158 Ω that is a pole at 335 MHz, well above the 50 MHz signal band.
 

@@ -156,6 +156,23 @@ AMD's download of XTP610 is an empty archive, also after signing in and trying a
 - Check pin 1 of J301 against a real header and cable before the layout is frozen.
 - Run Vivado's noise report for bank 14 and settle the RGMII drive strength once trace lengths are known.
 
+### Layout plan and the schematic changes it needed
+
+docs/layout_plan.md is the plan for Phase 7. Eleven studies went into it. The main choices are a 100 x 100 mm board, the JLC06161H-3313F stack in place of JLCPCB's default, all large parts on top, 13 capacitors under U301, and the memory 12 mm to the left of the FPGA. The plan gives the reasons.
+
+Four changes to the finished schematic remove crossings that no placement could avoid.
+
+- U502 and U503 are used mirrored. The signal enters the inverting input and the P output is OUT-. The amplifier is symmetric, so gain and polarity stay the same. OUT+ and OUT- run the same way round their package as INP and INM do round the ADC, which made every pair cross once.
+- Y601 drives the N line from OUT+. This inverts the sample clock and changes only the sampling edge.
+- DDR_DQ4 moved to ball J5 and DDR_DQ5 to H1. A test routing showed the slowest line of byte 0 gets 21 ps faster and needs 27 mm of length matching in place of 61 mm.
+- The UART moved to R5 and T5 and the header signals shifted by one pair. Crossings between header, UART and FPGA fall from 22 to 12, and EXP_IO14 is still clock capable on N13.
+
+Exactly 34 pins changed their net and nothing else did. The ERC still gives 0 errors and 152 explained warnings, and the netlist matches the design with 0 differences. Vivado places all 132 pins of the new plan with 0 rule violations. The MIG example design places with all 51 memory and clock pins on their planned balls.
+
+Two project options changed as well. The comparison of net and component classes is off, because the netlist import would otherwise propose to delete the classes the layout needs. Automatic cross references are off, because they spoiled the schematic print of the GaN project (its log entry D-072).
+
+The FPGA power estimate replaces the rough budget for the heat calculation. Vivado gives 0.68 W dynamic for the memory interface and 0.84 W for a test design that fills 76 percent of the lookup tables, 80 of 90 multipliers and 30 of 50 memory blocks at 125 MHz, plus 0.18 W of static loss at 50 °C. Vivado rates its own confidence as low, because no simulated activity was given.
+
 ## December 20, 2026. Phase 1 part selection and Phase 2 power tree
 
 ### Review outcome for Phase 1

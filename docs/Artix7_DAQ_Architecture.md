@@ -1,6 +1,6 @@
 # Artix7_DAQ Architecture
 
-Rev 3, December 21, 2026. Part selection (Phase 1) is approved and recorded in docs/parts.csv and docs/design_log.md. Everything else here is a starting point to check against datasheets before schematic capture.
+Rev 4, December 21, 2026. Part selection (Phase 1) is approved and recorded in docs/parts.csv and docs/design_log.md. The schematic is finished and reviewed (Phase 6), and the board follows docs/layout_plan.md.
 
 ## Goal
 
@@ -107,7 +107,7 @@ The bucks deliver about 9.8 W with the 0.5 A for accessories, inside a 5 V 3 A U
 
 ## Stackup
 
-JLCPCB 6 layer with L1 signal, L2 ground, L3 inner high speed signal, L4 power, L5 ground and L6 signal. Impedance targets are 100 Ω differential for LVDS and the Ethernet MDI pairs and 50 Ω single ended for RGMII and the analog inputs. DDR3L impedance, length matching within each byte lane and fly by address routing follow the PCB guidelines in UG586. Trace widths come from JLCPCB's impedance calculator for the stackup chosen at ordering.
+JLCPCB 6 layer JLC06161H-3313F, 1.55 mm thick, with L1 signal, L2 ground, L3 inner high speed signal, L4 power, L5 ground and L6 signal (chosen Dec 21, 2026). In this stack L3 lies 0.15 mm from the ground on L2. JLCPCB's default stack would put it 0.11 mm from the split power layer instead. Impedance targets are 100 Ω differential for LVDS, the clocks and the Ethernet MDI pairs, 90 Ω differential for USB, and 50 Ω single ended for RGMII, the flash and the analog inputs. DDR3L impedance, length matching within each byte lane and fly by address routing follow the PCB guidelines in UG586. The trace widths are in docs/layout_plan.md and come from JLCPCB's impedance calculator.
 
 ## Reference documents
 

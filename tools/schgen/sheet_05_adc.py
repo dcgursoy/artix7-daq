@@ -5,7 +5,9 @@ ADS4245 dual 125 MSPS ADC, plus the ADC's supplies, clock entry, SPI and LVDS ou
 Design record: docs/sheet_specs/05_ADC_AFE.md (every value and its source).
   * Gain network: SLOS930C Figure 9-4 (Rf 499, Rg1 205, Rt 59, Rg2 = Rt||Rs + Rg1 = 232, Eq. 10).
     Net gain from the SMA node to the ADC pins 2.0 V/V, so 1 Vpp at the SMA is ADC full scale.
-  * Input clamp: D501/D502 BAV99 at the IN+ summing junction, K2 to +3V3_ANA and A1 to GND
+  * U502 and U503 are used mirrored: the signal enters IN- and the P output is OUT-. Gain and polarity stay the same
+    and the output pairs reach U501 without crossing (docs/layout_plan.md).
+  * Input clamp: D501/D502 BAV99 at the signal summing junction, K2 to +3V3_ANA and A1 to GND
     (SLOS930C Figure 9-4 D1). It protects the amplifier, not the ADC inputs.
   * Filter: the SLOS930C Figure 9-4 Bessel ladder (35.7 / C / L / C, 442 ohm load) frequency
     scaled from 20 MHz to 50 MHz (L and C times 20/50), last shunt capacitor split into two
@@ -100,8 +102,8 @@ def channel(s, k, ux, y0):
     s.wire(s.end(f"J50{ch}", "1"), (xn, P), s.end(r(2), "1"))
     s.wire((xn, P), s.end(r(1), "2"))
     s.junction(xn, P)
-    # IN+ summing junction: Rg1, Rf1 (up to the FB- label) and the IN+ pin
-    s.add(vres(r(4), ux - 400, P + 400, "499", "RES 499R 1% 1/16W 0402 (Rf1, FB- to IN+)",
+    # signal summing junction: Rg1, Rf1 (up to the FBN label, pin FB+) and the IN- pin
+    s.add(vres(r(4), ux - 400, P + 400, "499", "RES 499R 1% 1/16W 0402 (Rf1, FB+ to IN-)",
                pre + "FBN", "~" + pre + "SJP"))
     s.wire(s.end(r(2), "2"), (ux - 600, P), (ux - 400, P))
     s.wire(s.end(r(4), "1"), (ux - 400, P), (ux - 400, y0), (ux - 200, y0))
@@ -119,11 +121,11 @@ def channel(s, k, ux, y0):
     s.label("+3V3_ANA", ux - 2100, P + 1100, "U")
     s.wire(s.end(d, "1"), (ux - 2100, P + 700), (ux - 2100, P + 500))
     s.label("GND", ux - 2100, P + 500, "D")
-    # IN- summing junction: IN- pin, Rg2 to GND, Rf2 (left to the FB+ label)
+    # other summing junction: IN+ pin, Rg2 to GND, Rf2 (left to the FBP label, pin FB-)
     xj = ux - 1500
     s.add(vres(r(3), xj, N - 400, "232", "RES 232R 1% 1/16W 0402 (Rg2 = Rt||Rs + Rg1, nonsignal side)",
                "~" + pre + "SJN", "GND"))
-    s.add(res(r(5), xj - 500, N, 0, "499", "RES 499R 1% 1/16W 0402 (Rf2, FB+ to IN-)", pre + "FBP", "~" + pre + "SJN"))
+    s.add(res(r(5), xj - 500, N, 0, "499", "RES 499R 1% 1/16W 0402 (Rf2, FB- to IN+)", pre + "FBP", "~" + pre + "SJN"))
     s.wire((ux - 200, y0 - 100), (xj, y0 - 100), (xj, N), s.end(r(3), "2"))
     s.wire(s.end(r(5), "2"), (xj, N))
     s.junction(xj, N)
@@ -131,8 +133,10 @@ def channel(s, k, ux, y0):
     # ---- the amplifier ----
     s.add(Part(f"U50{2 + k}", FDA, ux, y0 + 100, 0, "THS4541QRGTRQ1",
                {**MPN_FDA, "Description": MPN_FDA["Description"] + f", CH{ch} ADC driver"},
-               {"2": "~" + pre + "SJP", "3": "~" + pre + "SJN", "9": pre + "VOCM", "12": pre + "PD",
-                "10": "~" + pre + "OUTP", "11": "~" + pre + "OUTN", "4": pre + "FBP", "1": pre + "FBN",
+               # The amplifier is used mirrored: the signal enters IN- and the P output is OUT-. Both halves are the same, so gain
+               # and polarity do not change, and OUT+/OUT- then meet INP/INM of U501 without crossing on the board.
+               {"3": "~" + pre + "SJP", "2": "~" + pre + "SJN", "9": pre + "VOCM", "12": pre + "PD",
+                "11": "~" + pre + "OUTP", "10": "~" + pre + "OUTN", "1": pre + "FBP", "4": pre + "FBN",
                 "Vs+": "+3V3_ANA", "Vs-": vneg, "17": "~GND"}))
     pad = s.end(f"U50{2 + k}", "17")                 # thermal pad: GND, kept clear of the Vs- port
     s.wire(pad, (pad[0] + 400, pad[1]), (pad[0] + 400, pad[1] - 300))
@@ -140,10 +144,10 @@ def channel(s, k, ux, y0):
 
     # ---- output network: P row and N row ----
     x_ro, x_ca, x_l, x_cb, x_r15, x_rs, x_k, x_end = (ux + d for d in (3200, 3800, 4400, 5000, 5500, 6100, 6700, 7200))
-    s.wire((ux + 1700, y0), (ux + 1900, y0), (ux + 1900, P))                       # OUT+ up to row P
-    s.wire((ux + 1700, y0 - 100), (ux + 2700, y0 - 100), (ux + 2700, N))          # OUT- down to row N
-    s.add(res(r(6), x_ro, P, 0, "35.7", "RES 35.7R 1% 1/16W 0402 (filter source R, OUT+)", "~" + pre + "OUTP", "~" + pre + "F1P"))
-    s.add(res(r(7), x_ro, N, 0, "35.7", "RES 35.7R 1% 1/16W 0402 (filter source R, OUT-)", "~" + pre + "OUTN", "~" + pre + "F1N"))
+    s.wire((ux + 1700, y0), (ux + 1900, y0), (ux + 1900, P))                       # OUT- up to row P
+    s.wire((ux + 1700, y0 - 100), (ux + 2700, y0 - 100), (ux + 2700, N))          # OUT+ down to row N
+    s.add(res(r(6), x_ro, P, 0, "35.7", "RES 35.7R 1% 1/16W 0402 (filter source R, P path from OUT-)", "~" + pre + "OUTP", "~" + pre + "F1P"))
+    s.add(res(r(7), x_ro, N, 0, "35.7", "RES 35.7R 1% 1/16W 0402 (filter source R, N path from OUT+)", "~" + pre + "OUTN", "~" + pre + "F1N"))
     s.wire((ux + 1900, P), s.end(r(6), "1"))
     s.wire((ux + 2700, N), s.end(r(7), "1"))
     s.add(vcap(c(1), x_ca, y0 - 300, "12pF", "CAP 12pF 5% 50V C0G 0402 (filter shunt 1, differential)",
@@ -336,6 +340,7 @@ def build():
         "6. SDOUT is CMOS from DRVDD (VOH >= DRVDD - 0.1 V): read as HSTL_I_18, INTERNAL_VREF_BANK15 = 0.90 (VIH 1.0 V). LVCMOS25 (VIH 1.7 V) fails.",
         "7. ADS4225 fitted: pins 40/41 (DA0) and 60/61 (DB0) are NC and must float, so DIFF_TERM stays off on ADC_DA0 and ADC_DB0 in that build.",
         "8. SMA input: +/-0.5 V full scale. +/-0.85 V keeps every pin inside its absolute maximum. +/-5 V is only the resistor power limit. NO SIGNAL WITH THE BOARD UNPOWERED.",
+        "   U502 and U503 are used mirrored (signal into IN-, P output from OUT-) so that their pairs reach U501 without crossing.",
         "9. Layout: pads of U501..U503 to GND. R541..R544 at the FPGA, R545 at U501. 0.1 uF within 0.1 inch of its pin. Inputs perpendicular to the clock.",
     ]
     for i, line in enumerate(notes):

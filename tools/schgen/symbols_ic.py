@@ -69,8 +69,8 @@ add(from_table("B5819W_SOD123", "JSCJ B5819W SL 40 V 1 A Schottky diode, SOD-123
 # Group B, analog and digital ICs (B_ics.json / B_ics.md)
 add(from_table("THS4541Q1_RGT", "TI THS4541-Q1 850 MHz negative rail input fully differential amplifier, VQFN-16 RGT",
                "U?",
-               left=["2", "3", None, "9", "12"],
-               right=["10", "11", None, "4", "1"],
+               left=["3", "2", None, "9", "12"],     # IN- on top: the board uses the amplifier mirrored, see sheet_05_adc
+               right=["11", "10", None, "1", "4"],
                top=["5", "6", "7", "8"],
                bottom=["13", "14", "15", "16", None, "17"], width=1200))
 

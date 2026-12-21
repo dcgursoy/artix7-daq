@@ -298,8 +298,8 @@ Ports come from `interface.ports("sheet_02_config")` unchanged. No interface cha
 | QSPI_DQ1 | bidirectional | U203.2 | FPGA sheet, D01_DIN J14 |
 | QSPI_DQ2 | bidirectional | U203.3, R216 | FPGA sheet, D02 K15 |
 | QSPI_DQ3 | bidirectional | U203.7, R217 | FPGA sheet, D03 K16 |
-| FTDI_TXD | output | U201.38 BDBUS0 | FPGA sheet, a bank 14 input |
-| FTDI_RXD | input | U201.39 BDBUS1, R218 | FPGA sheet, a bank 14 output |
+| FTDI_TXD | output | U201.38 BDBUS0 | FPGA sheet, R5, a bank 14 input |
+| FTDI_RXD | input | U201.39 BDBUS1, R218 | FPGA sheet, T5, a bank 14 output |
 
 Power nets used are +3V3, GND, +1V8_VCCADC and GNDADC. FT_VCORE is a power port net that exists only on this sheet. FT_VPHY and FT_VPLL are local wired nets. CCLK, the JTAG nets and the PROGRAM_B, INIT_B and DONE nets stay on this sheet because U301 part 1 is drawn here.
 

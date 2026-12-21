@@ -64,6 +64,8 @@ Pin numbers come from `YSO230LR_3225_pins.csv` (1 OE, 2 NC, 3 GND, 4 OUT+, 5 OUT
 
 **Topology.** SBAS533E Figure 8-11 (p.55) shows the LVDS clock driving circuit. The pair runs from the source, a 100 Ω resistor sits across it at the end of the line, and a 0.1 µF capacitor in each leg feeds CLKP and CLKM. Section 8.3.2 (p.55) explains that the clock inputs are biased to VCM through internal 5 kΩ resistors (Figure 8-13, p.56), so no external bias is needed. R601 is that 100 Ω and C603 and C604 are the 0.1 µF capacitors.
 
+**Swapped outputs.** Y601 drives ADC_CLK_OSC_P from OUT- (pin 5) and ADC_CLK_OSC_N from OUT+ (pin 4) since December 21, 2026. OUT+ and OUT- run the same way round the package as CLKP and CLKM of U501, so the pair crossed in every placement. The swap inverts the sample clock, which only moves the sampling to the other edge of the oscillator. Y602 is unchanged, with OUT+ on SYSCLK_OSC_P.
+
 **The oscillator load is met.** The YSO230LR output load condition is 100 Ω connected between OUT+ and OUT- (p.1), and the 3.3 V LVDS test circuit draws it as a DC resistor across the outputs (p.3). Figure 8-11 places the 100 Ω on the oscillator side of the capacitors, so the oscillator sees exactly the load of its test circuit. The two documents agree here. SNAA377 section 3.3.2 (p.14) gives the same rule for receivers with internal bias, which is to terminate the LVDS driver before the coupling capacitors.
 
 **Why AC coupling.** The oscillator outputs sit between VOL of 0.9 V minimum and VOH of 1.6 V maximum (p.1), while the ADC holds its clock pins at VCM, 0.95 V (Table 7.7, p.17). The capacitors let each side keep its own common mode.

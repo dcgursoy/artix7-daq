@@ -1,0 +1,82 @@
+floorplan: board 100 x 100 mm, 429 of 429 parts placed, 4 mounting holes
+courtyards on the top side 3516 mm2 = 35.2 % of the board, on the bottom side 91 mm2
+
+CHECKS
+courtyard overlaps: 6  R511 / R512 by 0.05 mm; R511 / C604 by 0.04 mm; R532 / R531 by 0.05 mm; R532 / C542 by 0.03 mm; C603 / C604 by 0.04 mm; C603 / C542 by 0.04 mm
+parts outside the outline: 0  
+pads closer than 0.2 mm to the edge: 0  
+no room for: none
+edge connectors, distance of the part's board edge line beyond the real edge
+  J501  faces top    +0.000 mm, allowed -0.10 to +0.10, ok     body reaches 9.60 mm past the edge  (XUNPU drawing: the pads start at the board edge (E_connectors.md))
+  J502  faces top    +0.000 mm, allowed -0.10 to +0.10, ok     body reaches 9.60 mm past the edge  (XUNPU drawing: the pads start at the board edge (E_connectors.md))
+  J701  faces right  -0.300 mm, allowed +0.00 to +1.00, WRONG  body reaches -0.18 mm past the edge  (front face 10.80 mm from the peg line (HanRun Rev B). HanRun gives no board edge, the 0 to 1 mm range is a choice)
+  J101  faces bottom -0.000 mm, allowed -0.10 to +0.10, ok     body reaches 0.57 mm past the edge  (HRO drawing: PCB edge 5.79 mm in front of the hole line (D_discretes.md))
+
+NET GROUPS, pin to pin between the key parts, mm. Tree is the whole signal with its small parts.
+group          lines  straight min..max    sum  Manhattan min..max    sum  spread  cross  tree st tree man  longest by Manhattan
+DDR byte 0        11       14.6..21.4      200        14.6..21.4      205     6.8      2      200      205  DDR_DQ3 (U301 to U401)
+DDR byte 1        11       14.6..23.4      208        14.6..23.8      211     9.2      3      208      211  DDR_DQ10 (U301 to U401)
+DDR addr/cmd      25       14.6..25.4      480        14.8..26.8      499    12.0     33      732      814  DDR_BA1 (U301 to U401)
+DDR CK             2       18.6..19.6       38        18.8..20.2       39     1.4      0       50       53  DDR_CK_P (U301 to U401)
+ADC LVDS          30       11.1..23.9      454        11.3..26.6      509    15.3     43      454      509  ADC_DB12_P (U501 to U301)
+ADC SPI            5       17.3..26.7      121        22.4..32.7      144    10.3      4      130      147  ADC_SEN (U301 to U501)
+ADC clock          2        5.4..5.4        11         5.7..5.8        12     0.2      0       12       16  ADC_CLK_N (Y601 to U501)
+System clock       2       11.0..11.2       22        13.0..13.2       26     0.2      0       37       44  SYSCLK_N (Y602 to U301)
+RGMII TX           6       10.8..13.2       70        14.2..17.8       94     3.6      2       70       94  RGMII_TXD3 (U301 to U701)
+RGMII RX           6       12.2..16.5       86        16.2..23.2      118     7.0     10      121      154  PHY_RXC (U301 to U701)
+PHY control        4       13.2..16.8       61        18.2..23.6       84     5.5      1       73       94  PHY_INT_N (U301 to U701)
+MDI pairs          8        5.6..8.5        57         6.4..10.8       68     4.4      2       57       68  ETH_MDI0_P (U701 to J701)
+USB pair           2        8.6..8.6        17        11.1..11.1       22     0.0      0       21       26  USB_DN (J101 to U201)
+QSPI               6        9.3..20.3       95        11.8..22.7      110    10.9      4      101      116  QSPI_CS_N (U301 to U203)
+JTAG               8       23.0..35.3      226        23.5..49.3      291    25.8     10      164      191  FT_TCK (U201 to U301)
+UART               2       25.0..25.1       50        34.2..34.7       69     0.5      1       50       69  FTDI_TXD (U201 to U301)
+Header            16       30.0..37.6      539        31.8..47.9      628    16.2      6      552      656  EXP_IO14 (U301 to J301)
+Analog CH1         3       12.5..13.2       39        12.8..18.7       50     6.0      0       68       84  CH1_OUTN (U502.10 to U501.30)
+Analog CH2         3       12.5..13.2       39        12.8..18.7       50     6.0      0       67       80  CH2_OUTP (U503.11 to U501.19)
+crossings inside groups 121, between groups 109, all 230
+between groups: ADC LVDS x ADC SPI 29, DDR addr/cmd x System clock 19, JTAG x Header 14, RGMII RX x Header 12, ADC SPI x QSPI 9, RGMII RX x PHY control 6, RGMII TX x PHY control 5, JTAG x UART 5, ADC LVDS x QSPI 4, RGMII TX x RGMII RX 4, DDR addr/cmd x DDR CK 1, RGMII TX x Header 1
+
+SUPPLY RAILS, mm
+rail             source  pins  farthest part  straight  Manhattan  tree st  tree man
+VBUS            J101.A4    13           U100      10.2       13.5       28        29
++5V0             U100.6    34           U106      89.9      127.0      161       201
++1V0             L101.2    22           U301      24.1       28.7       63        74
++1V8             L102.2    16           U301      24.9       30.5       47        57
++1V35            L103.2    66           U301      39.5       46.2      124       149
++3V3             L104.2    93           U108      74.6      104.7      351       422
++2V5             U107.5    17           U301      27.3       37.3       47        57
++1V8_AVDD        U105.5    13           U501      14.7       14.9       41        50
++1V8_DRVDD       U108.5     7           U501      15.1       19.5       22        26
++3V3_ANA         U106.5    28           U502      33.4       44.2       80        95
+VTT_DDR          U402.3    37           R409      22.7       24.6       51        58
+VREF_DDR         U402.6    13           U301      33.3       45.6       52        60
++1V0_PHY         L701.2    11           U701      11.7       16.3       26        33
+-0V23_CH1        U504.6     9           U502       4.9        6.5       11        13
+-0V23_CH2        U505.6     9           U503       4.9        6.5       11        13
++1V8_VCCADC     FB102.2     5           U301      11.1       14.7       15        19
+
+CAPACITORS, pad to the pin they serve, seen from the top, mm  (a bottom part also needs the via through the board)
+  U301  49 caps, median   0.2, longest  11.7   farthest: C220 47uF 11.7 to U301.L6, C307 47uF 11.6 to U301.E10, C301 100uF 10.0 to U301.L8, C309 47uF 9.7 to U301.L10
+  U401  16 caps, median   0.0, longest   2.8   farthest: C430 10uF 2.8 to U401.R1, C429 10uF 2.2 to U401.A1, C434 100nF 1.3 to U401.F1, C433 100nF 0.5 to U401.H2
+  U402   9 caps, median   2.2, longest   3.1   farthest: C403 10uF 3.1 to U402.2, C406 10uF 2.3 to U402.3, C405 10uF 2.3 to U402.3, C402 10uF 2.2 to U402.2
+  U501   9 caps, median   1.5, longest   2.9   farthest: C547 100nF 2.9 to U501.23, C546 100nF 1.9 to U501.48, C545 100nF 1.9 to U501.1, C543 100nF 1.6 to U501.34
+  U502   3 caps, median   1.9, longest  31.6   farthest: C548 2.2uF 31.6 to U502.6, C507 100nF 1.9 to U502.13, C506 100nF 1.1 to U502.8
+  U503   2 caps, median   1.5, longest   1.9   farthest: C527 100nF 1.9 to U503.13, C526 100nF 1.1 to U503.8
+  U504   6 caps, median   2.1, longest   5.0   farthest: C512 100nF 5.0 to U504.6, C513 10uF 3.3 to U504.4, C509 4.7uF 2.2 to U504.1, C511 22uF 2.0 to U504.6
+  U505   6 caps, median   2.1, longest   5.0   farthest: C532 100nF 5.0 to U505.6, C533 10uF 3.3 to U505.4, C529 4.7uF 2.2 to U505.1, C531 22uF 2.0 to U505.6
+  Y601   2 caps, median   2.0, longest   2.4   farthest: C602 10uF 2.4 to Y601.6, C601 100nF 1.6 to Y601.6
+  Y602   2 caps, median   1.6, longest   1.8   farthest: C606 10uF 1.8 to Y602.6, C605 100nF 1.5 to Y602.6
+  U701  10 caps, median   3.0, longest   5.6   farthest: C715 4.7uF 5.6 to U701.28, C711 100nF 4.1 to U701.21, C710 100nF 3.7 to U701.38, C709 100nF 3.4 to U701.8
+  L701   2 caps, median   2.2, longest   2.5   farthest: C706 4.7uF 2.5 to L701.2, C707 100nF 1.9 to L701.2
+  J701   1 caps, median   4.1, longest   4.1   farthest: C714 100nF 4.1 to J701.1
+  U201  13 caps, median   1.7, longest   4.4   farthest: C210 4.7uF 4.4 to U201.4, C212 4.7uF 4.2 to U201.9, C211 100nF 2.1 to U201.4, C205 100nF 2.1 to U201.12
+  U202   1 caps, median   1.5, longest   1.5   farthest: C214 100nF 1.5 to U202.6
+  U203   1 caps, median   1.7, longest   1.7   farthest: C217 100nF 1.7 to U203.8
+  J301   3 caps, median   4.2, longest   4.6   farthest: C345 4.7uF 4.6 to J301.1, C346 100nF 4.2 to J301.1, C347 100nF 4.2 to J301.19
+  U100   4 caps, median   2.2, longest   2.6   farthest: C106 22uF 2.6 to U100.6, C102 100nF 2.2 to U100.5, C101 1uF 2.1 to U100.5, C105 22uF 1.8 to U100.6
+  U105   2 caps, median   2.8, longest   2.9   farthest: C151 1uF 2.9 to U105.1, C152 1uF 2.7 to U105.5
+  U106   2 caps, median   3.1, longest   4.0   farthest: C154 1uF 4.0 to U106.5, C153 1uF 2.2 to U106.1
+  U107   2 caps, median   1.5, longest   1.5   farthest: C155 1uF 1.5 to U107.1, C158 1uF 1.5 to U107.5
+  U108   2 caps, median   2.0, longest   2.2   farthest: C156 1uF 2.2 to U108.1, C157 1uF 1.9 to U108.5
+  U109   2 caps, median   1.5, longest   1.5   farthest: C146 82nF 1.5 to U109.4, C145 100nF 1.4 to U109.6
+  R161   1 caps, median   1.2, longest   1.2   farthest: C161 10uF 1.2 to R161.1
