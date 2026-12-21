@@ -1,6 +1,6 @@
 """Shared part of the board checks: reads board.psv (format in dump_board.pas), finds the copper path between two pins, tells where a
 pair runs coupled, and prints the PASS or FAIL table. The numbers of docs/layout_plan.md that more than one tool needs stand here."""
-import argparse, collections, csv, heapq, math, re, sys
+import argparse, collections, contextlib, csv, heapq, math, re, sys
 from pathlib import Path
 import numpy as np
 import shapely
@@ -26,10 +26,11 @@ ZONE_REFS, ZONE_MM = ("U301", "U401", "U501"), 2.0      # a breakout is the pad 
 COUPLED_GAP = 0.30                # mm, own choice: 1.5 times the 0.20 mm gap of section 2. A wider pair counts as two single lines
 SUPPLY = {"GND", "PWR_HIGH", "PWR_LOW"}
 
-Pad = collections.namedtuple("Pad", "ref name net layers x y hole plated geom")
-Via = collections.namedtuple("Via", "net x y d hole lo hi")
-Track = collections.namedtuple("Track", "net layer line w pour")
-Area = collections.namedtuple("Area", "net layer geom kind name owner")        # kind: region, fill, pour
+# src is the copper file an object comes from. Only merge.py fills it, in fields a dump leaves empty
+Pad = collections.namedtuple("Pad", "ref name net layers x y hole plated geom w h rot shape slot slot_rot src")
+Via = collections.namedtuple("Via", "net x y d hole lo hi src")
+Track = collections.namedtuple("Track", "net layer line w pour src")
+Area = collections.namedtuple("Area", "net layer geom kind name owner src")    # kind: region, fill, pour
 
 
 # ---------------------------------------------------------------- reading
@@ -80,7 +81,8 @@ class Board:
         s.pads, s.vias, s.tracks, s.areas, s.polys, s.cutouts, s.comps, s.nets, s.stack = [], [], [], [], [], [], {}, set(), []
         s.outline, s.format, s.path = None, 1, str(path)
         contour, head, done, n = collections.defaultdict(lambda: ([], [])), {}, None, 0
-        with open(path, encoding="utf-8", errors="replace") as f:
+        s.keepouts = []
+        with contextlib.nullcontext(path) if isinstance(path, list) else open(path, encoding="utf-8", errors="replace") as f:      # a list holds the rows
             for line in f:
                 r = line.rstrip("\r\n").split("|")
                 if r[0] == "end":
@@ -109,43 +111,47 @@ class Board:
                     w, h = v(9), v(10)
                     if w > 0 and h > 0:
                         plated = v(12) > 0 and not (len(e) > 4 and e[4] == "0")
-                        s.pads.append(Pad(own, name, net, set(CU) if lay == "ALL" else {lay}, v(5), v(6), v(12), plated, pad_shape(v(5), v(6), w, h, v(11), int(v(13)))))
+                        slot = (float(e[6]), float(e[7])) if len(e) > 7 and e[5] == "2" else (0.0, 0.0)
+                        s.pads.append(Pad(own, name, net, set(CU) if lay == "ALL" else {lay}, v(5), v(6), v(12), plated,
+                                          pad_shape(v(5), v(6), w, h, v(11), int(v(13))), w, h, v(11), int(v(13)), *slot, r[7]))
                 elif k == "via":
                     lo, _, hi = lay.partition("-")
                     lo, hi = OLD.get(lo, lo), OLD.get(hi, hi)
-                    s.vias.append(Via(net, v(5), v(6), v(9), v(12), *sorted((lo, hi))))
+                    s.vias.append(Via(net, v(5), v(6), v(9), v(12), *sorted((lo, hi)), name))
                 elif k == "track" and lay in CU:
                     if math.dist((v(5), v(6)), (v(7), v(8))) > 1e-4:
-                        s.tracks.append(Track(net, lay, LineString([(v(5), v(6)), (v(7), v(8))]), v(9), name == "pour"))
+                        s.tracks.append(Track(net, lay, LineString([(v(5), v(6)), (v(7), v(8))]), v(9), name == "pour", name))
                 elif k == "arc" and lay in CU:
-                    s.tracks.append(Track(net, lay, LineString(arc_pts(v(5), v(6), v(10), v(7), v(8))), v(9), name == "pour"))
+                    s.tracks.append(Track(net, lay, LineString(arc_pts(v(5), v(6), v(10), v(7), v(8))), v(9), name == "pour", name))
                 elif k == "fill" and lay in CU:
                     x0, x1, y0, y1 = *sorted((v(5), v(7))), *sorted((v(6), v(8)))
-                    s.areas.append(Area(net, lay, rotate(box(x0, y0, x1, y1), v(11), origin="center"), "fill", "", own))
+                    s.areas.append(Area(net, lay, rotate(box(x0, y0, x1, y1), v(11), origin="center"), "fill", "", own, ""))
                 elif k == "poly":
                     s.polys.append((name, net, lay, r[13] == "1", outline_poly(r[14]) if s.format == 2 else Polygon(_pts(r[14])).buffer(0)))
                 elif k in ("region", "pour"):
                     if s.format == 2:
-                        head[name] = (k, lay, net, own, r[12] == "1", int(v(13)))
+                        head[name] = (k, lay, net, own, r[12] == "1", int(v(13)), r[14])
                     elif name != "1" and lay in CU and net:
-                        s.areas.append(Area(net, lay, Polygon(_pts(r[14])).buffer(0), "region", "", own))
+                        s.areas.append(Area(net, lay, Polygon(_pts(r[14])).buffer(0), "region", "", own, ""))
                 elif k == "contour":
                     p = _pts(r[14])
                     if len(p) > 2:
                         contour[name][r[13] == "h"].append(Polygon(p))
-        if s.format == 2 and done != n:
+        if s.format == 2 and done != n and not isinstance(path, list):
             sys.exit(f"{path} is not complete ({n} rows, end row says {done}). Run dump_board.pas again")
-        for i, (k, lay, net, own, keep, kind) in head.items():
+        for i, (k, lay, net, own, keep, kind, src) in head.items():
             solid, holes = contour[i]
             g = unary_union([p.buffer(0) for p in solid])
             if holes:
                 g = g.difference(unary_union([p.buffer(0) for p in holes]))
+            if keep and not g.is_empty:
+                s.keepouts.append((lay, g))
             if keep or g.is_empty:
                 continue
             if k == "region" and kind == 1:
                 s.cutouts.append((lay, g))
             elif lay in CU and (k == "pour" or kind == 0):
-                s.areas.append(Area(net, lay, g, k, i, own))
+                s.areas.append(Area(net, lay, g, k, i, own, src))
         s.nets |= {x.net for x in s.pads if x.net}
         s.bynet = collections.defaultdict(lambda: ([], [], [], []))           # net -> tracks, pads, vias, areas
         for i, col in enumerate((s.tracks, s.pads, s.vias, s.areas)):
