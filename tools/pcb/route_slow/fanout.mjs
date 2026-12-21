@@ -8,6 +8,8 @@
 //   two=0   leaves the second vias of the capacitors out and notes them in the file, more=file.psv adds them later (both.mjs does that,
 //           so that they take only what the slow nets leave)
 //   move=R301@x,y;...   applies moves of slow parts (slow.mjs writes their move rows)
+//   site=U301.N14@60,41;...   via place for a ball (the dog bone of a signal ball is only kept free for slow.mjs)
+//   share=U301.N15,...   these ground balls take no via of their own and join a ground dog bone within 1 mm
 //   gnd=x,y;x,y   ground vias at these places, placed first
 //   keep=4  how hard a link keeps off the via places of open signal balls, boost=NET,... six times as hard for these nets
 //   dump    board dump, default artix7\board.psv.  dir=folder reads the copper files from another folder
@@ -42,6 +44,8 @@ const wish=new Map,stitchWish=[];if(A.wish!='0'){const c=B.comps.U301,rd=f=>{try
   let T=null;for(const l of rd('tools/pcb/route_lvds/lvds_ground_vias.txt')){const f=l.trim().split(/\s+/);if(f[0]=='T'){T=f;continue}
     if(f[0]=='V'){const x=+f[2],y=+f[3],b=T&&Math.abs(+T[5]-x)<1e-3&&Math.abs(+T[6]-y)<1e-3&&B.pads.find(p=>p.ref=='U301'&&p.net==f[1]&&Math.abs(p.x-T[3])<.01&&Math.abs(p.y-T[4])<.01);
       if(b&&!wish.has(b.pn))wish.set(b.pn,[r5(x),r5(y),'lvds']);else if(!b&&f[1]=='GND')stitchWish.push([x,y]);T=null}}}
+for(const s of (A.site??'').split(';').filter(Boolean)){const [pn,p]=s.split('@'),[x,y]=p.split(',').map(Number);wish.set(pn,[r5(x),r5(y),'cmd'])}
+const SHARE=new Set((A.share??'').split(',').filter(Boolean));
 // ---------------------------------------------------------------- the second vias of the capacitors, after slow.mjs has routed
 if(A.more){const old=fs.readFileSync(A.more,'utf8').split('\n'),W=old.filter(l=>l.startsWith('# second ')).map(l=>l.split(' ').slice(2));let n=0;const no=[];
   for(const [pn,x,y,vx,vy] of W){const p=B.pads.find(p=>p.pn==pn&&Math.abs(p.x-x)<.01&&Math.abs(p.y-y)<.01);let q=p&&(roomed(p)?near(p,VS,1,{x:+vx,y:+vy})??near(p,VP,1,{x:+vx,y:+vy}):near(p,VP,1,{x:+vx,y:+vy}));if(q){add(q.v);add(q.t);n++}else no.push(pn)}
@@ -70,7 +74,7 @@ function hungarian(C){const n=C.length,m=C[0].length,u=new Float64Array(n+1),v=n
       for(let j=0;j<=m;j++)if(us[j]){u[p[j]]+=d;v[j]-=d}else mv[j]-=d;j0=j1}while(p[j0]);do{const j1=w[j0];p[j0]=p[j1];j0=j1}while(j0)}
   const r=new Int32Array(n).fill(-1);for(let j=1;j<=m;j++)if(p[j])r[p[j]-1]=j-1;return r}
 const late=[],boost=new Set((A.boost??'').split(',')),line=(a,b,c,d)=>{const n=Math.round(Math.max(Math.abs(c-a),Math.abs(d-b))/G),o=[];for(let i=0;i<=n;i++)o.push(cell(a+(c-a)*i/n,b+(d-b)*i/n));return o};for(const p of [...todo])if(THERMAL[p.pn]&&todo.some(q=>q!=p&&q.pn==p.pn&&q.w*q.h>p.w*p.h))todo.splice(todo.indexOf(p),1);
-for(const [ref,h] of [['U301',.5],['U401',.4]]){const P=todo.filter(p=>p.ref==ref);if(!P.length)continue;const c=B.comps[ref],sites=new Map,key=(x,y)=>x.toFixed(2)+','+y.toFixed(2);
+for(const [ref,h] of [['U301',.5],['U401',.4]]){const P=todo.filter(p=>p.ref==ref&&!SHARE.has(p.pn));late.push(...todo.filter(p=>p.ref==ref&&SHARE.has(p.pn)));if(!P.length)continue;const c=B.comps[ref],sites=new Map,key=(x,y)=>x.toFixed(2)+','+y.toFixed(2);
   const sg=v=>v>=0?1:-1,rim=p=>Math.min(c.hx-Math.abs(p.x-c.x),c.hy-Math.abs(p.y-c.y)),own=B.pads.filter(q=>q.ref==ref);c.hx=Math.max(...own.map(q=>Math.abs(q.x-c.x)));c.hy=Math.max(...own.map(q=>Math.abs(q.y-c.y)));
   // signal balls that are still open take part, so that each finds a place for its via later. Their places are kept free, not written
   const S=own.filter(q=>openSig.has(q.net)),Z=[...P,...S];
@@ -78,7 +82,7 @@ for(const [ref,h] of [['U301',.5],['U401',.4]]){const P=todo.filter(p=>p.ref==re
   const opt=Z.map((p,i)=>{const o=[],sup=i<P.length,w=wish.get(p.pn),pl=[[1,1],[1,-1],[-1,1],[-1,-1]].map(([a,b])=>[a,b,r5(p.x+a*h),r5(p.y+b*h)]);if(w)pl.unshift([0,0,w[0],w[1]]);for(const [a,b,x,y] of pl){const k=key(x,y);if(sup&&inPlane(B,p.net,x,y)<IN)continue;const v=mkVia(p.net,x,y,VS),t=mkTrack(p.net,0,p.x,p.y,x,y,sup?.2:.1);if(M.clash(v)||M.clash(t))continue;
       if(!sites.has(k))sites.set(k,sites.size);o.push({k,v,t,cost:(a==sg(p.x-c.x)?0:1)+(b==sg(p.y-c.y)?0:1)+(inPlane(B,p.net,x,y)==9||!sup?K.vc[cell(x,y)]*.12:0)+(w&&a==0?-5:0)+(taken.has(k)&&!(w&&a==0)?50:0)})}return o});
   const m=sites.size+Z.length,C=Z.map((p,i)=>{const r=new Float64Array(m).fill(1e4);for(const o of opt[i])r[sites.get(o.k)]=Math.min(r[sites.get(o.k)],o.cost);r[sites.size+i]=i<P.length?200:boost.has(p.net)?1000:rim(p)<1.5*2*h?2:60;return r}),got=hungarian(C);
-  Z.forEach((p,i)=>{const o=opt[i].find(o=>sites.get(o.k)==got[i]);if(i<P.length){if(o){good.add(add(o.v));add(o.t)}else late.push(p)}else if(o){kept.push(o.v);R.occupy({tr:[{l:0,cells:line(p.x,p.y,o.v.x,o.v.y)}],vias:[cell(o.v.x,o.v.y)]},boost.has(p.net)?6:1,[.05,.05,.05])}else if(rim(p)>=1.5*2*h)note.push(`${p.pn} ${p.net} has no place for a via`)});
+  Z.forEach((p,i)=>{const o=opt[i].find(o=>sites.get(o.k)==got[i]);if(i<P.length){if(o){good.add(add(o.v));add(o.t)}else late.push(p)}else if(o){kept.push(o.v);R.occupy({tr:[{l:0,cells:line(p.x,p.y,o.v.x,o.v.y)}],vias:[cell(o.v.x,o.v.y)]},boost.has(p.net)?6:1,[.1,.1,.1],.3)}else if(rim(p)>=1.5*2*h)note.push(`${p.pn} ${p.net} has no place for a via`)});
   if(ref=='U301'){const no=[];for(const [pn,w] of wish){const p=B.pads.find(q=>q.pn==pn);if(!p||!P.includes(p)&&!S.includes(p))continue;const k=key(w[0],w[1]);if(res.some(s=>s.kind=='via'&&key(s.x,s.y)==k)||kept.some(v=>key(v.x,v.y)==k))continue;
     const v=mkVia(p.net,w[0],w[1],VS),o=M.clash(v)??M.clash(mkTrack(p.net,0,p.x,p.y,w[0],w[1],.2));no.push(`${p.pin} (${w[0]},${w[1]}) ${o?(o.pn?'pad '+o.pn:o.kind+' '+o.net+' of '+o.src):inPlane(B,p.net,w[0],w[1])<IN?'outside its L4 shape':'other place cheaper'}`)}
     if(no.length)console.log(`U301 via places of route_ddr or route_lvds not used (${no.length}): ${no.join(', ')}`)}
@@ -86,7 +90,8 @@ for(const [ref,h] of [['U301',.5],['U401',.4]]){const P=todo.filter(p=>p.ref==re
 // ground vias asked for: gnd=x,y;x,y (a place another block needs, RGMII_RXD0 at 57,40 for example)
 for(const s of (A.gnd??'').split(';').filter(Boolean)){const [x,y]=s.split(',').map(Number),v=mkVia('GND',r5(x),r5(y),M.room[cell(x,y)]==1?VS:VP);if(M.clash(v))note.push(`no room for the ground via at ${x},${y}: ${M.clash(v).kind} ${M.clash(v).net}`);else good.add(add(v))}
 // two ground balls may share a via when there is no other place
-for(const p of [...late]){const h=p.ref=='U301'?.5:.4;for(const v of good)if(v.net==p.net&&v.src=='fanout'&&Math.abs(Math.abs(v.x-p.x)-h)<.01&&Math.abs(Math.abs(v.y-p.y)-h)<.01){const t=mkTrack(p.net,0,p.x,p.y,v.x,v.y,.2);if(!M.clash(t)){add(t);late.splice(late.indexOf(p),1);note.push(`${p.pn} ${p.net} shares the via at ${v.x},${v.y}`);break}}}
+for(const p of [...late]){if(p.net!='GND'||!/^U[34]01$/.test(p.ref))continue;const h=p.ref=='U301'?.5:.4,V=[...good].filter(v=>v.net==p.net&&v.kind=='via'&&Math.hypot(v.x-p.x,v.y-p.y)<=1.0+v.r).sort((a,b)=>(Math.abs(Math.abs(a.x-p.x)-h)+Math.abs(Math.abs(a.y-p.y)-h))-(Math.abs(Math.abs(b.x-p.x)-h)+Math.abs(Math.abs(b.y-p.y)-h))||Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));
+  for(const v of V){const t=mkTrack(p.net,0,p.x,p.y,v.x,v.y,.2);if(!M.clash(t)){add(t);late.splice(late.indexOf(p),1);note.push(`${p.pn} ${p.net} shares the via at ${v.x},${v.y}`);break}}}
 
 // ---------------------------------------------------------------- a straight link of a pad to a point, at 0, 45 or 90 degrees
 function link(p,x,y,w){const t=p.rot*Math.PI/180,co=Math.round(Math.cos(t)*1e6)/1e6,si=Math.round(Math.sin(t)*1e6)/1e6;let a=(x-p.x)*co+(y-p.y)*si,b=-(x-p.x)*si+(y-p.y)*co;
