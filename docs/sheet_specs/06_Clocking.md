@@ -156,7 +156,7 @@ Local nets are `ADC_CLK_OSC_P` and `ADC_CLK_OSC_N` (Y601 to R601 and the capacit
 
 ## Layout notes
 
-- Route ADC_CLK_OSC and SYSCLK_OSC as 100 Ω differential pairs, the LVDS impedance target of the stackup (architecture doc, Stackup), over unbroken GND on L2 or L5. Match the P and N lengths within each pair to a tolerance the layout plan sets.
+- Route ADC_CLK_OSC and SYSCLK_OSC as 100 Ω differential pairs, the LVDS impedance target of the stackup (architecture doc, Stackup), over unbroken GND on L2 or L5. Match the P and N lengths within each pair to 2 ps, and accept 5 ps (docs/layout_plan.md section 5).
 - Place R601 at the end of the ADC clock line and C603 and C604 between R601 and U501 pins 25 and 26, as close to the pins as placement allows, in the order of SBAS533E Figure 8-11.
 - Place Y601 near U501 to keep the 125 MHz line short, and keep it away from the ADC LVDS output pairs, the analog inputs and the buck converters.
 - Place C607, C608 and R602 to R606 at the bank 35 clock pair balls of U301, as UG586 p.189 asks. Put R602 nearest the balls, since the trace from R602 to the balls is the only stub on a discretely terminated input (UG471 p.49 names that stub as the reason internal termination is better).

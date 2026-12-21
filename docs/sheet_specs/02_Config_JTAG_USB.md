@@ -309,7 +309,7 @@ Note for the Power sheet. C218 and C219 sit here at the XADC balls, so FB102's o
 
 ## Layout notes
 
-* U204 next to J101 on the board, with short D+ and D− stubs and its ground pin straight to the plane. Route USB_DP and USB_DN as a 90 Ω differential pair, which the stackup table does not list yet.
+* U204 next to J101 on the board, with short D+ and D− stubs and its ground pin straight to the plane. Route USB_DP and USB_DN as a 90 Ω differential pair with the width and gap of docs/layout_plan.md section 2.
 * U201 decoupling capacitors at their pins, C202 at VREGOUT pin 49. FB201, FB202 and their capacitors at pins 4 and 9.
 * Y201 close to pins 2 and 3 with C215 and C216 at the crystal pads, no other signals under the crystal, and the ground pads into the plane. R201 at pin 6.
 * R207 to R210 at the U201 pins, so the shared JTAG nets run from the resistors to the FPGA with J202 on a short stub. Place J202 near the FPGA (DS593 p.28) and treat TCK as a clock (UG470 Table 2-4).

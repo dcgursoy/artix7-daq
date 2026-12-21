@@ -36,7 +36,7 @@ JLCPCB's default 6 layer stack, JLC06161H-3313, puts L3 0.55 mm from the ground 
 | 100 Ω pair at a BGA | 0.10 and 0.12 mm | 0.10 and 0.12 mm | Breakout only |
 | 90 Ω pair | 0.14 and 0.15 mm | 0.155 and 0.15 mm | USB |
 
-The widths come from JLCPCB's impedance calculator on December 21, 2026 and from a separate field solution, which agree within 0.3 Ω. Between the pads of U401 an L3 track narrows to 0.15 mm. Signals take 6.0 ps per mm on L1 and L6 and about 6.9 ps per mm on L3, so lengths are always compared as time.
+The widths come from JLCPCB's impedance calculator on December 21, 2026 and from a separate field solution, which agree within 0.3 Ω. Between the pads of U401 an L3 track narrows to 0.15 mm. A single line takes 6.01 ps per mm on L1 and L6 and 6.99 ps per mm on L3, and a coupled 100 Ω pair on L1 or L6 takes 5.76 ps per mm (JLCPCB's calculator). Lengths are therefore always compared as time.
 
 If 3313F cannot be ordered, the default 3313 is the fallback. L1 and L6 keep their widths. L3 changes to 0.14 mm for 50 Ω, and L4 must then be one unbroken copper area under every L3 track.
 
@@ -49,7 +49,7 @@ The origin is the lower left corner. The full list is docs/layout/floorplan.csv,
 | U301 FPGA | 54, 46 | 0 | Bank 15 faces up, banks 34 and 35 left, bank 14 down and right |
 | U401 DDR3L | 29.5, 46.5 | 180 | 28 crossings against 157 or more in other rotations. 12 mm between the bodies leaves room for length matching |
 | VTT resistors, U402 | Left of U401 | | End of the fly by line, as UG586 page 177 asks |
-| U501 ADC | 60, 69 | 180 | 7 crossings, which vanish when the pairs wrap the corner |
+| U501 ADC | 60, 69 | 180 | The fewest crossings of all rotations, 7 to 9 depending on the offset. They vanish when the pairs wrap the corner |
 | J501 and J502 | Top edge, 24 mm apart | | The input path runs straight down to the ADC |
 | U701 PHY and J701 | 72, 32 and right edge | 180, 270 | RGMII pins meet the balls in order |
 | J101 USB, U201 | Bottom left | | Short USB pair and 5 V input |
@@ -75,15 +75,15 @@ L2 and L5 are solid ground without splits. L4 is divided as below, and docs/layo
 | +5V0 and VBUS | L1 and L4 beside the bucks | 8 mm | 12 | Small |
 
 - Each buck is one repeated block of 12 x 9 mm. The input loop stays under 6 mm² with C1n1 within 0.6 mm of PVIN (SLVSAG7F Section 11.1 asks for the shortest loop and gives no number).
-- Both sense pins of each buck connect at its own output capacitor, as SLVSAG7F Section 11.1 draws it. That leaves 18 mV of margin for +1V0 at the FPGA.
+- Both sense pins of each buck connect at its own output capacitor, as SLVSAG7F Section 11.1 draws it. That would leave 18 mV for +1V0 at the FPGA, less than the 20 mV of ripple UG483 expects. So +1V0 gets a second area on L6 in parallel, which cuts the calculated drop to about 3.4 mV and leaves about 28 mV.
 - R429, R430 and C407 take +1V35 at U401 and not at the converter, because the drop along the rail would use up the VREF margin.
 - There is one ground plane for analog and digital (SBAS533E Section 9.4.1.1). The area above U501 is a dead end, so no supply current crosses it.
-- L2 is open under pins 1 to 4 and 10 to 11 of each amplifier and under their gain resistors (SLOS930C Section 9.4.1). L4 to L6 stay solid there.
+- L2 is open under pins 1 to 4 and 10 to 11 of each amplifier and under their gain resistors (SLOS930C Section 9.4.1). L4 to L6 stay solid there. TI asks to open the power plane too, and keeping L4 closed is our own choice because it lies more than 1 mm below.
 - Every signal that changes layers gets a ground via within 1.27 mm (UG586 page 642).
 
 ### Heat
 
-Vivado estimates 0.7 W for the memory interface and 0.8 W for a design that fills 76 percent of the FPGA at 125 MHz, so 2 W with static loss is a fair upper value. With 2 W the model gives about 82 °C at the FPGA in a 25 °C room, against the 85 °C limit of the commercial grade (DS181 Table 2). With 1 W it is 63 °C. The model is good to about 10 °C. The plan therefore keeps a 20 x 20 mm area above U301 free for a stick on heatsink and gives U301 a full field of ground vias. The board needs feet, because covering its underside adds about 17 °C.
+Vivado estimates 0.7 W for the memory interface and 0.8 W for a design that fills 76 percent of the FPGA at 125 MHz, so 2 W with static loss is a fair upper value. With 2 W the model gives about 82 °C at the FPGA in a 25 °C room, against the 85 °C limit of the commercial grade (DS181 Table 2). With 1 W it is 63 °C. The model is good to about 10 °C. At 2 W in a 40 °C room it would be 95 °C, which is too hot. The plan therefore keeps a 20 x 20 mm area above U301 free for a stick on heatsink, and any FPGA design whose power report shows more than 1.5 W has to fit one. U301 also gets a full field of ground vias. The board needs feet, because covering its underside adds about 17 °C.
 
 ## 5. Rules for each group of signals
 
@@ -93,26 +93,31 @@ docs/layout/net_constraints.csv gives the class of each of the 394 nets, and dif
 |---|---|---|---|---|
 | DDR3L byte 0, DQ and DM to DQS0 | L3 | 5 ps | 10 ps | UG586 page 178. The own budget leaves 77 ps |
 | DDR3L byte 1, DQ and DM to DQS1 | L6 | 5 ps | 10 ps | Same |
-| CK after DQS at U401 | L3 | 150 ps later | 50 to 1,600 ps later | UG586 pages 178 and 221. Any value above 0 works |
-| Address and control to CK | L3 and L6 | 25 ps | 100 ps early to 50 ps late | UG586 page 178, relaxed in Table 69 |
+| CK after DQS at U401, both bytes | L3 | 60 to 100 ps later | 50 to 1,600 ps later | UG586 pages 178 and 221. Any value above 0 works, 150 ps is AMD's wish |
+| Address and control to CK | L3, L6 and L1 | 25 ps | 100 ps early to 50 ps late | UG586 page 178, relaxed in Table 69 |
 | ADC data to ADC_CLKOUT | L1, six pairs on L6 | 30 ps | 100 ps, CLKOUT never the longest | SBAS533E Table 7-1 and DS181 Table 47 leave about 200 ps |
 | RGMII transmit and receive, each to its clock | L1 and L6 | 10 ps | 50 ps, TXC not longer than the shortest data line | RTL8211F Rev 1.7 Table 60 |
 | Halves of a DQS, CK or clock pair | One layer | 2 ps | 5 ps | Own choice |
 | Halves of an ADC or Ethernet pair | One layer | 3 ps | 10 ps | Own choice |
 | USB pair | L1 | 0.5 mm | 1.27 mm | TI SPRAAR7J |
-| Flash data to CCLK | L1 and L6 | 8.5 mm | CCLK under 40 mm | UG933 page 68, own limit |
+| Flash data to CCLK | L1 and L6 | 8.3 mm | CCLK under 40 mm | UG933 page 68, own limit |
+
+The accept limits of the DDR3L rows are our own choice. AMD's Tables 68 and 69 have no row for a 667 Mb/s part. Their nearest row allows about 150 ps, far more than these limits.
 
 Other rules that matter.
 
-- One DDR3L byte stays on one layer and uses two vias per line. Track and gap may be 0.10 mm within 31 mm of a BGA and grow to three widths outside.
+- One DDR3L byte stays on one layer and uses two vias per line. Tracks may be 0.10 mm wide only in the ball fields and about 2 mm around them, and have their full width elsewhere. The spacing is three widths where there is room and may fall to 0.10 mm for up to 31.75 mm of a line (TI SLUSC35B Table 7-69 note 8).
+- DDR3L and ADC data lines stay 0.76 mm away from the edges of their reference plane (UG586 page 644).
+- The legs of ADC_DA0, DA2, DA4, DA6, DA8 and DA12 cross once at the breakout, with their two vias on opposite sides of the ball row.
 - VREF_DDR keeps 0.5 mm from every other net.
 - Nothing runs under Y601, Y602, Y201 or Y701. The ADC clock stays on L1 over solid ground with no via and 1 mm from everything else.
 - The analog input nets hold their summing junction under 5 mm, and each amplifier capacitor sits within 2.5 mm of its pin (SLOS930C Section 8.1.1).
 - ETH_MDI pair 2 changes to L6 at the jack, because its pads sit between the pads of pair 1. Sheet 07 asked for one layer, and the jack does not allow it.
 - Under J701 L1 and L2 stay empty behind the pin rows.
-- PHY supply copper is at least 1.02 mm for DVDD33 and 1.52 mm for REG_OUT, with a short neck of 0.6 mm at the 0.4 mm pitch pins and no vias (RTL8211F Rev 1.1 Section 9.1.1).
+- PHY supply copper is at least 1.02 mm for DVDD33 and 1.52 mm for REG_OUT, without vias. Pins 28 and 29 share a neck of 0.6 mm and pin 30 has one of 0.4 mm, because the pins are only 0.4 mm apart. L701 sits within 5 mm of pin 30, and C701, C702, C706 and C707 within 5 mm as well, on the same layer (RTL8211F Rev 1.1 Section 9.1.1, which warns that breaking these rules can damage the chip).
 - VBUS and +5V0 up to the bucks carry 3 A in copper at least 3 mm wide.
 - Smallest track and gap 0.10 mm, copper to edge 0.3 mm, mask web 0.10 mm, legend 1.0 mm high and 0.15 mm wide (JLCPCB capabilities page, December 21, 2026).
+- Three fiducials of 1 mm copper with a 2 mm mask opening sit at least 3.35 mm from the edges, because JLCPCB requires them for Standard assembly. Parts other than the edge connectors stay 2.5 mm away from the edge.
 
 ## 6. Stages
 
@@ -137,7 +142,7 @@ DDR3L goes first after the ground planes because it has the least freedom. Power
 
 ### Who routes what
 
-Scripts place the parts, build the BGA fanout, route slow signals and measure everything. That worked on the GaN board. The GaN router never routed a coupled pair, and a trial on this board routed 46 of 49 memory lines but spread one byte over three layers. A new router written for this study did close the whole DDR3L plan at 12 mm without a clearance error, although without length matching. So the byte lanes and the pairs get one scripted attempt each. If an attempt does not meet section 5, those groups are left for Altium's interactive router, and the other stages carry on.
+Scripts place the parts, build the BGA fanout, route slow signals and measure everything. That worked on the GaN board. The GaN router never routed a coupled pair, and a trial on this board routed 46 of 49 memory lines but spread one byte over three layers. A new router written for this study did close the whole DDR3L plan at 12 mm without a clearance error, but with 0.10 mm tracks everywhere, without length matching and without all the ground vias. The attempt with real widths is running. So the byte lanes and the pairs get one scripted attempt each. If an attempt does not meet section 5, those groups are left for Altium's interactive router, and the other stages carry on.
 
 ## 7. Checks
 
@@ -160,8 +165,8 @@ The GaN log also gives four habits to keep. The board is reloaded before any DRC
 | Item for 2 assembled boards, with 35 percent duty | USD |
 |---|---|
 | Boards, two sided assembly and parts | about 1,294 |
-| 3313F stack, 0.2 mm vias and impedance control | about 113 to 159 |
-| Total before shipping and sales tax | about 1,400 to 1,450 |
+| 3313F stack in place of the default one | about 45 to 90 |
+| Total before shipping and sales tax | about 1,340 to 1,385 |
 
 These are sums from JLCPCB's public price pages on December 21, 2026 and not a quote. Two parts can stop the build. JLCPCB has 3 of the ADS4245IRGCR and none of the ADS4225. Of the FT2232HL it shows 239 but lets only 77 be bought. Nothing has been ordered, and whether to buy them early is still open.
 

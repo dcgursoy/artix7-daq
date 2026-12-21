@@ -264,11 +264,11 @@ The names and directions match interface.py exactly and every port reaches a U70
 
 ## Layout notes for later
 
-- DVDD33 trace wider than 40 mil, REG_OUT trace wider than 60 mil, no vias in either (Rev 1.1 Section 9.1.1).
+- DVDD33 trace wider than 40 mil, REG_OUT trace wider than 60 mil, no vias in either (Rev 1.1 Section 9.1.1). At the pins the copper has to narrow, to 0.6 mm at pins 28 and 29 together and to 0.4 mm at pin 30, because the pins are 0.4 mm apart.
 - L701 within 200 mil of pin 30 and on the U701 side. C706 and C707 within 200 mil of L701. C701 and C702 within 200 mil of pin 29, C701 on the U701 side (Rev 1.1 Section 9.1.1). C715 and C703 at pin 28. Rev 1.1 warns that breaking these rules can damage the IC.
 - Each 100 nF at its own pin with a short via to the GND plane. The exposed pad gets the 3 by 3 paste windowpane from Phase 3 and a via array to GND.
 - Y701, C712, C713 and R722 close to pins 36 and 37 with no other signals under them.
-- MDI pairs as 100 Ω differential pairs on one layer from U701 to J701. Keep the cable side area of J701 and pin 10 clear of other copper, since Phase 3 found only 1.04 mm from pin 10 to pad 8.
+- MDI pairs as 100 Ω differential pairs from U701 to J701 on L1, except pair 2. The pads of pair 2 sit between those of pair 1 at the jack, so pair 2 changes to L6 with one via per line. Keep the cable side area of J701 and pin 10 clear of other copper, since Phase 3 found only 1.04 mm from pin 10 to pad 8.
 - RGMII as 50 Ω lines kept short and length matched inside the TX group and inside the RX group. R716 to R721 right at the U701 pins, with the strap resistors between the pin and the 22 Ω part on the shortest possible stubs.
 - R714 and R715 may sit near J701 or near U701, wherever the LED traces are shortest.
 
