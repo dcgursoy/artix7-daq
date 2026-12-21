@@ -28,7 +28,7 @@ STUB_NOTE = 1.0                   # mm, branches longer than this are listed. Se
 GROUPS = {
     "DDR_BYTE0": dict(target=5, lo=-10, hi=10, layers={"L3"}, vias=2),
     "DDR_BYTE1": dict(target=5, lo=-10, hi=10, layers={"L6"}, vias=2),
-    "DDR_CA": dict(target=25, lo=-100, hi=50, layers={"L3", "L6"}),
+    "DDR_CA": dict(target=25, lo=-100, hi=50, layers={"L1", "L3", "L6"}),
     "DDR_CK_TO_DQS": dict(window=(50, 1600), target=150),
     "ADC_LVDS": dict(target=30, lo=-100, hi=100, layers={"L1", "L6"}, ref_not_longest=True),
     "RGMII_TX": dict(target=10, lo=-50, hi=50, layers={"L1", "L3"}, ref_not_above_shortest=True),
