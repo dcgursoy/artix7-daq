@@ -36,6 +36,8 @@ def moves(d):
     m("C703", 71.0, 27.55, 0); m("C710", 71.0, 26.2, 0); m("R701", 70.9, 24.95, 0); m("C712", 71.0, 23.4, 0); m("R707", 70.9, 22.0, 0)
     m("Y701", 73.55, 24.2, 270); m("R722", 75.75, 23.6, 90); m("C713", 76.2, 21.95, 180)
     m("C708", 73.5, 27.55, 90); m("C704", 74.9, 27.7, 90)
+    # series resistors of the transmit lines beside U301
+    m("R723", 63.75, 37.1, 0); m("R724", 63.75, 38.15, 0); m("R725", 63.75, 39.2, 0); m("R726", 63.75, 40.25, 0); m("R727", 66.15, 39.8, 0); m("R728", 66.15, 40.85, 0)
     # above U701
     m("C705", 74.5, 36.0, 270); m("C709", 75.75, 36.55, 270); m("C711", 72.75, 38.0, 270)
     m("R702", 74.1, 39.4, 0); m("R706", 76.2, 37.95, 0); m("R710", 76.2, 39.0, 180)
@@ -45,33 +47,30 @@ def moves(d):
 
 
 # ---------------------------------------------------------------- RGMII transmit, L1 without a via
+TXR = dict(TXC="R723", TX_CTL="R724", TXD0="R725", TXD1="R726", TXD2="R727", TXD3="R728")
+
+
 def rgmii_tx(d, tune):
-    # lane in the open channel, lane past C161, x where the first ends
-    lane = dict(TXC=(37.2, 38.15, 66.75), TX_CTL=(37.7, 38.5, 66.62), TXD0=(38.5, 38.95, 66.65), TXD1=(39.56, 39.4, 67.45), TXD2=(40.43, 39.85, 67.5), TXD3=(41.2, 40.3, 67.6))
-    out = {}
-    for k, (ym, yb, x1) in lane.items():
-        net = "RGMII_" + k
-        ball = next(p for p in d.net_pads[net] if p.ref == "U301")
-        pin = next(p for p in d.net_pads[net] if p.ref == "U701")
-        bx, by, px, py = ball.x, ball.y, pin.x, pin.y
-        if k == "TXC":
-            esc = [(bx, by), (bx, 38.0), (60.0, 37.5)]
-        elif k in ("TXD0", "TXD2"):
-            esc = [(bx, by)]
-        else:
-            esc = [(bx, by), (bx + 0.5, by + 0.5)]
-        y0, x0, cr = esc[-1][1], dict(TX_CTL=61.9, TXD0=62.1).get(k, 62.6), 0.35
-        esc += [(x0, y0), (x0 + abs(ym - y0), ym)] if abs(ym - y0) > 1e-6 else [(x0, y0)]
-        tail = [(x1 - abs(ym - yb), ym), (x1, yb), (px - cr, yb), (px, yb - cr), (px, py)]
-        i = len(esc) - 1
-        pts = esc + tail
+    """U301 ball, series resistor beside U301, U701 pin. Four resistors stand in the first column, those of TXD2 and TXD3 in the second.
+    Behind the first column TX_CTL, TXD0 and TXD1 dip one inside the other, which brings the short lines near the long ones. Low bumps in the lanes bring TXD0 and TXD2 the rest.
+    lane = height past C161, cut = corner above the pin, large outside so that TXD3 passes the ground via at 71.15, 40.85"""
+    first = dict(TXC=[(59.5, 38.0), (60.0, 37.5), (62.6, 37.5), (63.0, 37.1)], TX_CTL=[(61.0, 39.0), (62.1, 39.0), (62.95, 38.15)], TXD0=[(62.5, 39.5), (62.8, 39.2)],
+                 TXD1=[(61.0, 40.0), (62.6, 40.0), (62.85, 40.25)], TXD2=[(62.4, 40.5), (62.73, 40.83), (64.62, 40.83)], TXD3=[(61.0, 41.0), (62.4, 41.0), (62.58, 41.18), (65.2, 41.18), (65.53, 40.85)])
+    second = dict(TXC=[(66.0, 37.1), (67.05, 38.15)], TX_CTL=[(64.7, 38.15), (64.8, 38.05), (64.8, 37.6), (64.9, 37.5), (65.89, 37.5), (66.89, 38.5)],
+                  TXD0=[(64.7, 39.2), (65.16, 38.74), (65.16, 37.96), (65.26, 37.86), (65.74, 37.86), (66.73, 38.85)],
+                  TXD1=[(65.3, 39.2), (65.52, 38.98), (65.52, 38.25), (65.62, 38.25), (65.92, 38.55), (65.92, 39.1), (66.02, 39.2), (67.0, 39.2), (67.35, 39.55)], TXD2=[(66.75, 39.9)], TXD3=[(67.0, 40.5)])
+    lane = dict(TXC=38.15, TX_CTL=38.5, TXD0=38.85, TXD1=39.55, TXD2=39.9, TXD3=40.5)
+    cut = dict(TXC=0.35, TX_CTL=0.35, TXD0=0.35, TXD1=0.75, TXD2=1.0, TXD3=1.5)
+    for k, r in TXR.items():
+        px, py = d.p("U701." + next(p.name for p in d.net_pads["PHY_" + k] if p.ref == "U701"))
+        ball = next(p for p in d.net_pads["RGMII_" + k] if p.ref == "U301")
+        half = d.line("RGMII_" + k, "L1", W["L1"], (ball.x, ball.y), *first[k], r + ".1")
+        pts = [d.p(r + ".2"), *second[k], (px - cut[k], lane[k]), (px, lane[k] - cut[k]), (px, py)]
         if k in tune:
             t = dict(tune[k])
-            t["start"] = t.pop("x") - esc[-1][0]
-            extra = (t.pop("ps") - PS["L1"] * length(pts) - PKG[net]) / PS["L1"]
-            pts = meander(pts, i, extra=extra, **t)
-        out[net] = d.line(net, "L1", W["L1"], *pts)
-    return out
+            t["start"] = t.pop("x") - second[k][-1][0]
+            pts = meander(pts, len(second[k]), extra=(t.pop("ps") - PKG["RGMII_" + k]) / PS["L1"] - length(half) - length(pts), **t)
+        d.line("PHY_" + k, "L1", W["L1"], *pts)
 
 
 def rgmii_rx(d, tune):
@@ -402,9 +401,8 @@ def stitching(d, r):
     r.ground_vias(mine, skip=lambda x, y: 46.2 < x < 61.8 and 38.2 < y < 53.8, closed=[("VIA", 67.2, 25.0, 70.3, 30.7), ("VIA", 65.4, 28.2, 69.6, 31.5)], keep=[(61.0, 43.0), (62.0, 43.0), (62.0, 38.0), (61.0, 38.0)])      # via places of L15, L16 and T16
 
 
-# targets in ps and place of the bumps. TXD3 and RXC have no bumps, everything else is brought to them
-TX_TUNE = dict(TXC=dict(ps=197.6, x=63.1, n=2, w=0.45, gap=0.45, side=-1), TX_CTL=dict(ps=200.6, x=63.5, n=3, w=0.4, gap=0.4), TXD0=dict(ps=200.6, x=63.2, n=4, w=0.4, gap=0.4),
-               TXD1=dict(ps=200.6, x=63.4, n=4, w=0.45, gap=0.45), TXD2=dict(ps=200.6, x=63.3, n=4, w=0.4, gap=0.4))
+# targets in ps and place of the bumps. TXC, TX_CTL, TXD1, TXD3 and RXC have none, the others are brought to them
+TX_TUNE = dict(TXD0=dict(ps=186.5, x=67.55, n=4, w=0.4, gap=0.4), TXD2=dict(ps=186.5, x=67.3, n=4, w=0.45, gap=0.45))
 RX_TUNE = dict(RX_CTL=dict(ps=256, i=4, start=1.2, n=1, w=0.5, side=-1), RXD0=dict(ps=256, i=3, start=5.8, n=3, w=0.45, gap=0.45, side=-1), RXD1=dict(ps=256, i=3, start=0.45, n=5, w=0.45, gap=0.45),
                RXD2=dict(ps=256, i=3, start=0.15, n=5, w=0.38, gap=0.38), RXD3=dict(ps=256, i=2, start=0.3, n=5, w=0.4, gap=0.45))
 
@@ -417,7 +415,7 @@ def delay(d, nets, vias):
 
 def report(d, md):
     for k in ("TXC", "TX_CTL", "TXD0", "TXD1", "TXD2", "TXD3"):
-        print(k, round(delay(d, ["RGMII_" + k], 0), 1))
+        print(k, round(delay(d, ["RGMII_" + k, "PHY_" + k], 0), 1))
     for k in ("RXC", "RX_CTL", "RXD0", "RXD1", "RXD2", "RXD3"):
         print(k, round(delay(d, ["RGMII_" + k, "PHY_" + k], 4 if k == "RXD3" else 2), 1))
     for k in range(4):
@@ -432,7 +430,7 @@ if __name__ == "__main__":
     d = Design([p for p in sorted(COPPER.glob("*.psv")) if p.stem not in ("ethernet", "planes", "fanout", "slow")])
     moves(d)
     d.place()
-    tx = rgmii_tx(d, TX_TUNE)
+    rgmii_tx(d, TX_TUNE)
     rx = rgmii_rx(d, RX_TUNE)
     md = mdi(d)
     phy_power(d)

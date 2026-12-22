@@ -7,6 +7,7 @@ Run:  python tools/pinout/vivado_io_check.py <out dir> [swap]
       then in that directory:  vivado -mode batch -source run.tcl
 "swap" writes a control case that trades RGMII_RXC with a pin that is not clock capable,
 which the placer must refuse.
+ssn.rpt is Vivado's noise report, the margin of each output when all switch together.
 """
 import sys
 from pathlib import Path
@@ -75,6 +76,7 @@ opt_design -directive RuntimeOptimized
 set ok [expr {![catch {place_design -directive Quick}]}]
 report_drc -file drc.rpt
 report_io -file io.rpt
+report_ssn -file ssn.rpt
 puts "RESULT [expr {$ok ? {PLACED} : {PLACEFAIL}}]"
 exit
 """)

@@ -71,7 +71,7 @@ R|ADQ_DP_USB|diffpair|InDifferentialPairClass('DP_USB_90')|All|90 ohm pair, PLAN
 R|ADQ_Lay_Byte0_CK|layers|InNetClass('GRP_BYTE0') Or (InNet('DDR_CK_P') Or InNet('DDR_CK_N'))|All|Byte 0 and CK on L3|1|0|1|0|0|0
 R|ADQ_Lay_Byte1|layers|InNetClass('GRP_BYTE1')|All|Byte 1 on L6|1|0|0|0|0|1
 R|ADQ_Lay_Outer|layers|(InNetClass('ADC_LVDS') Or InNetClass('FAST_SE') Or InNetClass('ETH_MDI'))|All|ADC data, flash and MDI on L1 and L6|1|0|0|0|0|1
-R|ADQ_Lay_RGMII|layers|(InNet('PHY_RXC') Or InNet('PHY_RXD0') Or InNet('PHY_RXD1') Or InNet('PHY_RXD2') Or InNet('PHY_RXD3') Or InNet('PHY_RX_CTL') Or InNet('RGMII_RXC') Or InNet('RGMII_RXD0') Or InNet('RGMII_RXD1') Or InNet('RGMII_RXD2') Or InNet('RGMII_RXD3') Or InNet('RGMII_RX_CTL') Or InNet('RGMII_TXC') Or InNet('RGMII_TXD0') Or InNet('RGMII_TXD1') Or InNet('RGMII_TXD2') Or InNet('RGMII_TXD3') Or InNet('RGMII_TX_CTL'))|All|RGMII on L1 and L3, PLAN 4|1|0|1|0|0|0
+R|ADQ_Lay_RGMII|layers|(InNet('PHY_RXC') Or InNet('PHY_RXD0') Or InNet('PHY_RXD1') Or InNet('PHY_RXD2') Or InNet('PHY_RXD3') Or InNet('PHY_RX_CTL') Or InNet('PHY_TXC') Or InNet('PHY_TXD0') Or InNet('PHY_TXD1') Or InNet('PHY_TXD2') Or InNet('PHY_TXD3') Or InNet('PHY_TX_CTL') Or InNet('RGMII_RXC') Or InNet('RGMII_RXD0') Or InNet('RGMII_RXD1') Or InNet('RGMII_RXD2') Or InNet('RGMII_RXD3') Or InNet('RGMII_RX_CTL') Or InNet('RGMII_TXC') Or InNet('RGMII_TXD0') Or InNet('RGMII_TXD1') Or InNet('RGMII_TXD2') Or InNet('RGMII_TXD3') Or InNet('RGMII_TX_CTL'))|All|RGMII on L1 and L3, PLAN 4|1|0|1|0|0|0
 R|ADQ_Lay_Top|layers|(InNetClass('USB_90') Or InNetClass('GRP_ADC_CLK')) Or (InNet('ETH_MDI0_P') Or InNet('ETH_MDI0_N') Or InNet('ETH_MDI1_P') Or InNet('ETH_MDI1_N') Or InNet('ETH_MDI3_P') Or InNet('ETH_MDI3_N'))|All|USB, ADC clock and MDI pairs 0, 1 and 3 on L1 only|1|0|0|0|0|0
 R|ADQ_Lay_Cutout|layers|IsRegion|All|Openings in the ground pours are not signals|1|1|1|1|1|1
 R|ADQ_Edge|outline|Not (OnLayer('Top Overlay') Or OnLayer('Bottom Overlay'))|All|Copper to the edge, PLAN 5|0.3
@@ -81,7 +81,6 @@ R|ADQ_Edge_SMA|outline|IsPad And (InComponent('J501') Or InComponent('J502'))|Al
 R|ADQ_Pref_Match_Byte0|matched|InNetClass('GRP_BYTE0')|All|Coarse, 5 ps target plus package spread on L3|6.7|0
 R|ADQ_Pref_Match_Byte1|matched|InNetClass('GRP_BYTE1')|All|Coarse, 5 ps target plus package spread on L6|6.9|0
 R|ADQ_Pref_Match_ADC|matched|InNetClass('ADC_LVDS')|All|Coarse, 30 ps target plus package spread|18.6|0
-R|ADQ_Pref_Match_RGMII_TX|matched|InNetClass('GRP_RGMII_TX')|All|Coarse, 10 ps target plus package spread|5.8|0
 R|ADQ_Match_DDR_DIFF|matched|InDifferentialPairClass('DP_DDR_DIFF')|All|Halves of a pair, 5 ps accepted plus package skew|1.25|1
 R|ADQ_Match_CLK_DIFF|matched|InDifferentialPairClass('DP_CLK_DIFF')|All|Halves of a pair, 5 ps accepted plus package skew|1.44|1
 R|ADQ_Match_ADC_LVDS|matched|InDifferentialPairClass('DP_ADC_LVDS')|All|Halves of a pair, 10 ps accepted plus package skew|2.63|1

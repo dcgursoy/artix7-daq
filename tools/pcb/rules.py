@@ -103,7 +103,7 @@ def net_classes():
         out.setdefault(r["class"], []).append(r["net"])
     # length groups, with the DQS and CK pairs that the class column keeps apart
     for g, name in (("DDR_BYTE0", "GRP_BYTE0"), ("DDR_BYTE1", "GRP_BYTE1"), ("DDR_CA", "GRP_CA"),
-                    ("RGMII_TX", "GRP_RGMII_TX"), ("ADC_CLK_CHAIN", "GRP_ADC_CLK")):
+                    ("ADC_CLK_CHAIN", "GRP_ADC_CLK")):
         out[name] = by_group(g)
     # 50 ohm lines, PLAN 2: DDR3L, RGMII, flash and the SMA inputs. The impedance column leaves the flash empty, the
     # plan does not. DDR_RESET_N and DDR_CK_TT stay out, both are slow or local
@@ -483,7 +483,7 @@ RULES = [
     ("ADQ_Lay_Byte0_CK", "layers", f"{nc('GRP_BYTE0')} Or {nets('DDR_CK_P', 'DDR_CK_N')}", "", {"off": ["L2", "L4", "L5", "L6"]}, "Byte 0 and CK on L3"),
     ("ADQ_Lay_Byte1", "layers", nc("GRP_BYTE1"), "", {"off": ["L2", "L3", "L4", "L5"]}, "Byte 1 on L6"),
     ("ADQ_Lay_Outer", "layers", nc("ADC_LVDS", "FAST_SE", "ETH_MDI"), "", {"off": ["L2", "L3", "L4", "L5"]}, "ADC data, flash and MDI on L1 and L6"),
-    ("ADQ_Lay_RGMII", "layers", nets(*sorted(n for n in NET if n.startswith(("RGMII_", "PHY_RX")))), "", {"off": ["L2", "L4", "L5", "L6"]},
+    ("ADQ_Lay_RGMII", "layers", nets(*sorted(n for n in NET if n.startswith(("RGMII_", "PHY_RX", "PHY_TX")))), "", {"off": ["L2", "L4", "L5", "L6"]},
      "RGMII on L1 and L3, PLAN 4"),
     ("ADQ_Lay_Top", "layers", f"{nc('USB_90', 'GRP_ADC_CLK')} Or {nets(*[f'ETH_MDI{k}_{s}' for k in (0, 1, 3) for s in 'PN'])}", "",
      {"off": ["L2", "L3", "L4", "L5", "L6"]}, "USB, ADC clock and MDI pairs 0, 1 and 3 on L1 only"),
@@ -499,8 +499,7 @@ RULES = [
     ("ADQ_Pref_Match_Byte0", "matched", nc("GRP_BYTE0"), "", {"tol": group_tol("GRP_BYTE0", 5, PS_L3), "halves": 0}, "Coarse, 5 ps target plus package spread on L3"),
     ("ADQ_Pref_Match_Byte1", "matched", nc("GRP_BYTE1"), "", {"tol": group_tol("GRP_BYTE1", 5, PS_OUTER), "halves": 0}, "Coarse, 5 ps target plus package spread on L6"),
     ("ADQ_Pref_Match_ADC", "matched", nc("ADC_LVDS"), "", {"tol": group_tol("ADC_LVDS", 30, PS_OUTER), "halves": 0}, "Coarse, 30 ps target plus package spread"),
-    ("ADQ_Pref_Match_RGMII_TX", "matched", nc("GRP_RGMII_TX"), "", {"tol": group_tol("GRP_RGMII_TX", 10, PS_OUTER), "halves": 0}, "Coarse, 10 ps target plus package spread"),
-    # address lines run on to VTT behind U401 and RGMII receive passes a resistor, so Altium's net length says nothing there
+    # address lines run on to VTT behind U401 and RGMII passes a resistor, so Altium's net length says nothing there
     *[(f"ADQ_Match_{c[3:]}", "matched", dp(c), "", {"tol": pair_tol(c, ps), "halves": 1}, f"Halves of a pair, {ps} ps accepted plus package skew")
       for c, ps in (("DP_DDR_DIFF", 5), ("DP_CLK_DIFF", 5), ("DP_ADC_LVDS", 10), ("DP_ETH_MDI", 10))],
     ("ADQ_Match_USB_90", "matched", dp("DP_USB_90"), "", {"tol": 1.27, "halves": 1}, "Halves of the USB pair, PLAN 5"),

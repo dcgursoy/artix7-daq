@@ -7,9 +7,9 @@ This folder holds everything JLCPCB needs to make and assemble the board. `MANIF
 | `Artix7_DAQ_RevA_Gerber_Drill.zip` | 13 Gerber files, 3 drill files, the drill report and the fabrication notes | ADQ-FAB-A |
 | `Artix7_DAQ_RevA_ODB.zip` | The same board as ODB++ | |
 | `FAB_NOTES_ADQ-FAB-A.md` | Stack, impedance, holes, vias | ADQ-FAB-A |
-| `Artix7_DAQ_RevA_BOM_JLCPCB.csv` | 414 fitted parts in 97 lines, in the columns JLCPCB reads | ADQ-BOM-A |
-| `Artix7_DAQ_RevA_CPL_JLCPCB.csv` | Place, side and rotation of the same 414 parts | |
-| `Artix7_DAQ_RevA_BOM_full.csv` | All 429 parts with stock figures and their dates | ADQ-BOM-A |
+| `Artix7_DAQ_RevA_BOM_JLCPCB.csv` | 420 fitted parts in 97 lines, in the columns JLCPCB reads | ADQ-BOM-A |
+| `Artix7_DAQ_RevA_CPL_JLCPCB.csv` | Place, side and rotation of the same 420 parts | |
+| `Artix7_DAQ_RevA_BOM_full.csv` | All 435 parts with stock figures and their dates | ADQ-BOM-A |
 | `Artix7_DAQ_RevA_Assembly.pdf` | Both sides with every designator, A2 | ADQ-ASY-A |
 | `Artix7_DAQ_RevA_Schematics.pdf` | 8 sheets | ADQ-SCH-A |
 | `Artix7_DAQ_RevA_Board.step` | The bare board without parts | |

@@ -11,7 +11,7 @@ ADC_LVDS,30,100 ohm width and gap per layer (A). Tolerance to ADC_CLKOUT and in 
 CLK_DIFF,8,100 ohm width and gap per layer (A). Spacing and tolerance in the pair for the ADC clock (C) and for SYSCLK (H),"A, C and H"
 ETH_MDI,8,"100 ohm width and gap per layer (A). Tolerance in and between pairs, spacing, keep out at J701 (E)",A and E
 USB_90,2,"90 ohm width and gap per layer (A). Tolerance in the pair, longest length (E)",A and E
-FAST_SE,24,"50 ohm width per layer (A). Tolerance of RGMII_TX and RGMII_RX, longest QSPI length (H)",A and H
+FAST_SE,30,"50 ohm width per layer (A). Tolerance of RGMII_TX and RGMII_RX, longest QSPI length (H)",A and H
 ANALOG,35,"50 ohm width for CH1_IN and CH2_IN (A). Width of the other nets, spacing, plane openings under the amplifiers (C)",A and C
 LOWSPEED,94,default width and clearance (A),A
 NC,85,nothing,nobody

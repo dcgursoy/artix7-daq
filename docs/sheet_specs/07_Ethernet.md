@@ -53,8 +53,9 @@ Third party reference designs served only as cross checks and never override the
 | R714, R715 | RES | 510 Ω 1 % 0402 | Green and yellow LED series resistors | catalog task | Rev 1.7 Section 7.9 Figure 5 |
 | R716 to R721 | RES | 22 Ω 1 % 0402 | Series resistors on RXC, RXCTL and RXD0 to RXD3 at U701 | catalog task | Decision of Dec 21 2026, value from ROCK64 and NanoPi R5S, rechecked after layout |
 | R722 | RES | 0 Ω 0402 | Series position between U701 XTAL_OUT and Y701 | catalog task | Decision of Dec 21 2026, Calculation 2 |
+| R723 to R728 | RES | 49.9 Ω 1 % 0402 | Series resistors on TXC, TX_CTL and TXD0 to TXD3 at U301 | UNI-ROYAL 0402WGF499JTCE, C25120 in passives.csv | Simulation of Dec 22 2026, Calculation 9 |
 
-41 parts in all. No new non-passive part was chosen on this sheet. The four non-passives come from parts.csv with the JLCPCB stock recorded there (RTL8211F-CG 55,820 on Dec 20, HR911130A 29,127 on Dec 20, L327S250L11L 2,640 on Dec 21, XGL4030-222MEC 3,784 on Dec 20, five needed board wide).
+47 parts in all. No new non-passive part was chosen on this sheet. The four non-passives come from parts.csv with the JLCPCB stock recorded there (RTL8211F-CG 55,820 on Dec 20, HR911130A 29,127 on Dec 20, L327S250L11L 2,640 on Dec 21, XGL4030-222MEC 3,784 on Dec 20, five needed board wide).
 
 ## Connections and values
 
@@ -96,7 +97,9 @@ The RX straps sit on the U701 side of the 22 Ω resistors, on nets PHY_RXC, PHY_
 
 ### RGMII series resistors
 
-R716 to R721 put 22 Ω in series with the six outputs U701 drives, RXC, RXCTL and RXD0 to RXD3, right at the PHY pins. Realtek asks for no series resistors and gives no output impedance, so the value comes from Pine64 ROCK64, which fits 22 Ω on all six lines at the PHY, and FriendlyElec NanoPi R5S, which fits 22 Ω on RXD lines there. The aim is that the driver's own impedance plus the resistor comes near the 50 Ω trace. The value must be checked again once the layout gives the trace lengths. The lines from U301 to U701 have no resistors, because the drive strength and slew of the FPGA outputs are set in the XDC.
+R716 to R721 put 22 Ω in series with the six outputs U701 drives, RXC, RXCTL and RXD0 to RXD3, right at the PHY pins. Realtek asks for no series resistors and gives no output impedance, so the value comes from Pine64 ROCK64, which fits 22 Ω on all six lines at the PHY, and FriendlyElec NanoPi R5S, which fits 22 Ω on RXD lines there. The aim is that the driver's own impedance plus the resistor comes near the 50 Ω trace. A web search on December 22, 2026 found no public model of the PHY outputs, so the value cannot be simulated and is checked on the first board.
+
+R723 to R728 put 49.9 Ω in series with the six lines U301 drives, right at the FPGA. The first plan was to do without them and set only the drive strength in the XDC. The simulation of the finished layout showed that no drive setting works on its own (Calculation 9). RGMII_x is the net between U301 and the resistor, and PHY_x is the net between the resistor and U701.
 
 ### RGMII timing, TXDLY and RXDLY
 
@@ -245,13 +248,33 @@ One IDELAYE2 tap is 1 / (32 × 2 × 200 MHz) = 78 ps with a 200 MHz reference (D
 
 Table 59 gives a 80 ns minimum MDC period with 32 ns minimum high and low times, so MDC may run at up to 12.5 MHz.
 
+### 9. Transmit lines and R723 to R728
+
+The simulation uses the driver model Vivado exports for the exact part and the traces of the finished board. tools/si/README.md describes it. The PHY accepts −0.3 to 3.6 V at its inputs, reads below 0.8 V as low and above 2.0 V as high, and wants 1.0 ns of setup and hold with its own 2 ns clock delay (Tables 11 and 60). Its input threshold can lie anywhere between 0.8 and 2.0 V, so the margins below hold for the worst threshold. The timing covers a PHY pin of 3, 5 and 8 pF, because Realtek gives no value. The table holds the worst of the three model corners.
+
+| Output setting | Series resistor | Voltage at the PHY | Setup left | Hold left |
+|---|---|---|---|---|
+| 16 mA fast | none | −1.86 to 5.07 V | −1206 ps | −1024 ps |
+| 12 mA fast | none | −1.38 to 4.28 V | −846 ps | 46 ps |
+| 8 mA fast | none | −0.28 to 3.65 V | −466 ps | −462 ps |
+| 4 mA fast | none | −0.25 to 3.58 V | −1540 ps | −1478 ps |
+| 12 mA slow | none | −0.70 to 3.77 V | −688 ps | −690 ps |
+| 16 mA fast | 43 Ω | −0.38 to 3.71 V | 86 ps | 70 ps |
+| **16 mA fast** | **49.9 Ω** | **−0.25 to 3.59 V** | **46 ps** | **26 ps** |
+| 16 mA fast | 56 Ω | −0.16 to 3.53 V | 0 ps | −16 ps |
+| 12 mA fast | 49.9 Ω | −0.18 to 3.50 V | −70 ps | −92 ps |
+
+Strong outputs ring past the input limits when nothing slows them, and weak ones are too slow at the threshold. 49.9 Ω with 16 mA is the only row that meets both limits. The typical corner has 216 ps of setup and 208 ps of hold left, and with a threshold at 1.4 V more than 550 ps are left in every corner. The skew between the outputs of U301 and the tolerance of the 2 ns delay inside U701 still come off these margins.
+
+TXC rises in 354 to 708 ps when the PHY pin has 3 or 5 pF, and the PHY wants at most 750 ps. A pin of 8 pF gives 692 to 946 ps, which passes the limit in the typical and the slow corner, so the clock edge is on the list for the first board. Each resistor turns about 12 mW into heat at 125 MHz, estimated from 9 pF charged to 3.3 V, and is rated for 62.5 mW.
+
 ## Interface
 
 | Port | Direction from this sheet | Pin |
 |---|---|---|
-| RGMII_TXC | input | U701 20 |
-| RGMII_TX_CTL | input | U701 19 |
-| RGMII_TXD0 to RGMII_TXD3 | input | U701 18, 17, 16, 15 |
+| RGMII_TXC | input | R723, then U701 20 |
+| RGMII_TX_CTL | input | R724, then U701 19 |
+| RGMII_TXD0 to RGMII_TXD3 | input | R725 to R728, then U701 18, 17, 16, 15 |
 | RGMII_RXC | output | R716, then U701 27 (PHYAD1 strap) |
 | RGMII_RX_CTL | output | R717, then U701 26 (PHYAD2 strap) |
 | RGMII_RXD0 to RGMII_RXD3 | output | R718 to R721, then U701 25, 24, 23, 22 (RXDLY, TXDLY, PLLOFF, PHYAD0 straps) |
@@ -260,7 +283,7 @@ Table 59 gives a 80 ns minimum MDC period with 32 ns minimum high and low times,
 | PHY_INT_N | output | U701 31 |
 | PHY_RST_N | input | U701 12 |
 
-The names and directions match interface.py exactly and every port reaches a U701 pin, the six receive outputs through their 22 Ω resistors. No change to interface.py is proposed. The FPGA sheet should know that RGMII_RXC needs a clock capable pin (architecture doc), that the six RX pins must have no pull constraint, that PUDC_B must be tied high for the PHY_RST_N and strap levels to hold, that PHY_RST_N carries a 1 kΩ pull down and needs at least 4 mA drive, that IDELAYE2 is required on the five RX data and control lines (Calculation 7), and that PHY_INT_N signals when MDIO may start.
+The names and directions match interface.py exactly and every port reaches a U701 pin, the six receive outputs through their 22 Ω resistors and the six transmit inputs through their 49.9 Ω resistors. No change to interface.py is proposed. The FPGA sheet should know that RGMII_RXC needs a clock capable pin (architecture doc), that the six RX pins must have no pull constraint, that PUDC_B must be tied high for the PHY_RST_N and strap levels to hold, that PHY_RST_N carries a 1 kΩ pull down and needs at least 4 mA drive, that IDELAYE2 is required on the five RX data and control lines (Calculation 7), and that PHY_INT_N signals when MDIO may start.
 
 ## Layout notes for later
 
@@ -269,7 +292,7 @@ The names and directions match interface.py exactly and every port reaches a U70
 - Each 100 nF at its own pin with a short via to the GND plane. The exposed pad gets the 3 by 3 paste windowpane from Phase 3 and a via array to GND.
 - Y701, C712, C713 and R722 close to pins 36 and 37 with no other signals under them.
 - MDI pairs as 100 Ω differential pairs from U701 to J701 on L1, except pair 2. The pads of pair 2 sit between those of pair 1 at the jack, so pair 2 changes to L6 with one via per line. Keep the cable side area of J701 and pin 10 clear of other copper, since Phase 3 found only 1.04 mm from pin 10 to pad 8.
-- RGMII as 50 Ω lines kept short and length matched inside the TX group and inside the RX group. R716 to R721 right at the U701 pins, with the strap resistors between the pin and the 22 Ω part on the shortest possible stubs.
+- RGMII as 50 Ω lines kept short and length matched inside the TX group and inside the RX group. R716 to R721 right at the U701 pins, with the strap resistors between the pin and the 22 Ω part on the shortest possible stubs. R723 to R728 go beside U301, as close to its balls as the breakout allows, and TXC must not arrive later than any data line.
 - R714 and R715 may sit near J701 or near U701, wherever the LED traces are shortest.
 
 ## Bring up notes
@@ -278,6 +301,7 @@ The names and directions match interface.py exactly and every port reaches a U70
 - PHY_RST_N. Measure it with U301 unconfigured. It must be below 0.8 V. R713 at 1 kΩ gives that for any internal pull up above 3.4 kΩ (Calculation 4).
 - First MDIO access. Wait for PHY_INT_N to go low after reset.
 - RX capture. Sweep the IDELAYE2 taps around 14 and set the middle of the working range.
+- Transmit lines. Set all six outputs to LVCMOS33 with SLEW FAST and DRIVE 16, as the constraint file does. Look at TXC and TXD3 at the U701 pins. The voltage must stay between −0.3 and 3.6 V and TXC must rise within 750 ps from 20 to 80 percent.
 - Crystal. Measure the frequency at CLKOUT pin 35 and the drive level at Y701.
 - RGMII delays. The undocumented page 0xd08 bits can change TXDLY and RXDLY if a strap value turns out wrong.
 
@@ -287,13 +311,13 @@ The names and directions match interface.py exactly and every port reaches a U70
 2. **Crystal frequency.** C712 and C713 are 18 pF since December 21, 2026. The references imply 1.0 to 9.8 pF of parasitic capacitance per pin, so the crystal sees 9.5 to 13.9 pF against its 12 pF (Calculation 1). Only 18 ppm of the 50 ppm budget is left, so the frequency has to be measured on the first board.
 3. **Crystal drive level.** Calculation 2 puts the drive between about 46 and 504 µW, and up to about 662 µW with the shunt capacitance counted, so the upper end passes 0.5 mW. Lucki lists 10, 100 or 300 µW without saying which applies, and Table 56 can be read as asking for a crystal that tolerates 0.5 mW. Ask Lucki for the rating, measure the drive on the first board, then set R722.
 4. **Lucki sheet gaps.** The sheet does not state AT cut and does not call the 20 Ω a maximum. A related Lucki sheet (L327S250V11L, noted in F_xtal25.json) lists 20 Ω as the maximum, but it is another part number. Ask Lucki together with question 3.
-5. **RGMII series value.** 22 Ω is to be checked again when the layout gives the U701 to U301 trace lengths.
+5. **RGMII receive resistors.** The layout is done, but without a model of the PHY outputs the 22 Ω of R716 to R721 cannot be simulated. Measure the ringing at U301 on the first board and change the value if needed.
 
 ## Settled on December 21, 2026
 
 I made these decisions after the first draft of this sheet.
 
-- 22 Ω series resistors on the six receive outputs, none on the transmit lines.
+- 22 Ω series resistors on the six receive outputs, none on the transmit lines. The simulation of December 22, 2026 changed the second half. R723 to R728 now sit in the transmit lines.
 - A 0 Ω position in series with XTAL_OUT.
 - PUDC_B tied high to +3V3 on the FPGA sheet. R713 stays at 1 kΩ (see Calculation 4).
 - C715, 4.7 µF at DVDD_RG, added after the independent review.

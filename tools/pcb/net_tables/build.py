@@ -188,8 +188,10 @@ for n, e in (('USB_DP', 'J101.A6 J101.B6 > U204.5 > U201.8'), ('USB_DN', 'J101.A
     put(n, 'USB_90', 'USB 2.0', 90, pol(n), topo='point to point', ends=e, src=SP + '02_Config_JTAG_USB.md, layout notes',
         note='UNSURE of the source. 90 ohm is a project note, the stackup section does not list it. Both J101 contacts of the line must be joined')
 R7 = 'RTL8211F Rev. 1.7 Table 60 (PDF p.67). ' + ARCH + '. 07_Ethernet.md, layout notes'
-for s in ('TXC', 'TX_CTL', 'TXD0', 'TXD1', 'TXD2', 'TXD3'):
-    n = 'RGMII_' + s; put(n, 'FAST_SE', 'RGMII transmit', 50, '', 'RGMII_TX', 'point to point', sens='noisy', ends=path(n, 'U301', 'U701'), src=R7)
+TXR = dict(TXC='R723', TX_CTL='R724', TXD0='R725', TXD1='R726', TXD2='R727', TXD3='R728')
+for s, r in TXR.items():
+    put('RGMII_' + s, 'FAST_SE', 'RGMII transmit', 50, '', 'RGMII_TX', 'local', sens='noisy', ends=pin('RGMII_' + s, 'U301') + f' > {r}.1', src=R7, note=f'Short half between the U301 ball and {r}')
+    put('PHY_' + s, 'FAST_SE', 'RGMII transmit', 50, '', 'RGMII_TX', 'point to point', sens='noisy', ends=f'{r}.2 > ' + pin('PHY_' + s, 'U701'), src=R7, note=f'Long half. {r} joins it to RGMII_{s}')
 RXR = dict(RXC='R716', RX_CTL='R717', RXD0='R718', RXD1='R719', RXD2='R720', RXD3='R721')
 for s, r in RXR.items():
     put('RGMII_' + s, 'FAST_SE', 'RGMII receive', 50, '', 'RGMII_RX', 'point to point', sens='noisy', ends=f'{r}.1 > ' + pin('RGMII_' + s, 'U301'), src=R7, note=f'Long half. {r} joins it to PHY_{s}')
@@ -288,7 +290,8 @@ grp('DDR_CK_TO_DQS', 'delay window', 'DDR_CK_P + DDR_CK_N', ['DDR_DQS0_P', 'DDR_
 grp('ADC_LVDS', 'source synchronous', 'ADC_CLKOUT_P + ADC_CLKOUT_N', [n for q in pairs if q['pair'].startswith(('ADC_DA', 'ADC_DB')) for n in (q['positive_net'], q['negative_net'])], [], 'U501 pin to U301 ball, package delay included', [],
     'H', 'SBAS533E PDF p.65 (match, no number) and Table 7-1 p.20 (2.3 ns setup, 0.35 ns hold)', 'DIFF_TERM in U301 ends the pairs, no parts on the board')
 R60 = 'RTL8211F Rev. 1.7 Table 60 (PDF p.67)'
-grp('RGMII_TX', 'source synchronous', 'RGMII_TXC', ['RGMII_TX_CTL', 'RGMII_TXD0', 'RGMII_TXD1', 'RGMII_TXD2', 'RGMII_TXD3'], [], 'U301 ball to U701 pin, package delay included', [], 'H', R60 + ', skew within 0.5 ns at the transmitter')
+grp('RGMII_TX', 'source synchronous', 'RGMII_TXC + PHY_TXC', [f'RGMII_{s}' for s in TXR if s != 'TXC'] + [f'PHY_{s}' for s in TXR if s != 'TXC'], [f'RGMII_{s} > {r} > PHY_{s}' for s, r in TXR.items()],
+    'U301 ball to U701 pin through the resistor, package delay included', [], 'H', R60 + ', skew within 0.5 ns at the transmitter', 'Two nets per path, so Altium needs xSignals here')
 grp('RGMII_RX', 'source synchronous', 'PHY_RXC + RGMII_RXC', [f'PHY_{s}' for s in RXR if s != 'RXC'] + [f'RGMII_{s}' for s in RXR if s != 'RXC'], [f'PHY_{s} > {r} > RGMII_{s}' for s, r in RXR.items()],
     'U701 pin to U301 ball through the resistor, package delay included', [], 'H', R60 + '. 07_Ethernet.md calculation 7', 'Two nets per path, so Altium needs xSignals here')
 for g, a, b, cp, cn, who in (('ADC_CLK_CHAIN', 'ADC_CLK_OSC', 'ADC_CLK', 'C603', 'C604', 'C'), ('SYSCLK_CHAIN', 'SYSCLK_OSC', 'SYSCLK', 'C607', 'C608', 'H')):

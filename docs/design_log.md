@@ -154,7 +154,7 @@ AMD's download of XTP610 is an empty archive, also after signing in and trying a
 - Measure +1V0_PHY after a power cut, because the RTL8211F note asks that it reaches 0 V too and the bleed acts on +3V3 only.
 - Pull PG_1V8 low for about 10 µs and time EN_3V3, because TI gives no discharge time for U109's delay capacitor.
 - Check pin 1 of J301 against a real header and cable before the layout is frozen.
-- Settle the RGMII drive strength once trace lengths are known. Vivado's noise report was run later on December 21, 2026 and passes for all 88 outputs, with at least 42 percent of margin left in every bank.
+- Done on December 22, 2026. The RGMII outputs run at 16 mA behind 49.9 Ω, as the entry on the signal simulation explains. Vivado's noise report was run on December 21 and again after that change, and all 88 outputs pass.
 
 ### Layout plan and the schematic changes it needed
 
@@ -488,3 +488,27 @@ Stage 7.12 is done as far as it can go without JLCPCB. The folder release/RevA h
 **LED polarity.** The footprint has the cathode on pad 1, as on the Würth part it was drawn for. The KENTO data sheet numbers the cathode pin 2. The board is wired correctly, because pad 1 goes to ground, but a machine that follows pin numbers would place the LEDs backwards. The README and the assembly drawing therefore ask to go by the cathode mark.
 
 **Still open before an order.** Pin 1 of J301 needs a look at a real header, because BOOMELE numbers no pins. JLCPCB has to confirm the price and the thickness tolerance of 3313F, the placement of the connectors at the board edges and the soldering of the two bottom legs of the SMA jacks. The AMD Power Estimator run for +1V0 is also still open.
+
+## Dec 22 2026, signal simulation and six more resistors
+
+Section 10 of the layout plan still asked for a simulation of the memory lines and the Ethernet clock. I ran it on the finished board. The memory lines are fine, but the Ethernet transmit lines were not, so six resistors were added before anything was ordered. The release files are rebuilt.
+
+**Method.** Vivado exported the driver models of the exact FPGA with write_ibis. The scripts in tools/si take the traces from the board and simulate every line in the typical, slow and fast corner. The simulator passes 19 checks against known answers, five of them against the waveforms in Vivado's own models. tools/si/README.md lists the assumptions. The most important ones are lines without loss, no crosstalk and a PHY pin of 3 to 8 pF, because Realtek gives no value. A web search found no public model for the memory or the PHY.
+
+**Memory.** Every line passes at the planned 800 Mb/s.
+
+| Lines | Smallest eye | Needed | Largest overshoot |
+|---|---|---|---|
+| Data, writing | 407 mV | 160 mV | none |
+| Data, reading | 311 mV | 90 mV | none |
+| Address and control | 407 mV | 160 mV | 0.125 V of 0.4 V allowed |
+
+**Ethernet transmit lines.** At 12 mA without a resistor the voltage at the PHY swings from −1.38 to 4.28 V in the fast corner, while Realtek allows −0.3 to 3.6 V. The ringing also crosses the input threshold more than once, and the setup time then falls short by 846 ps. More drive rings harder and less drive is too slow, so no output setting works alone.
+
+**Decision.** R723 to R728, 49.9 Ω each, sit in the six lines beside the FPGA, and the outputs run at 16 mA with fast edges. It changes the decision of December 21 to leave the transmit lines without resistors. Of the values I compared, 43 Ω still overshoots to 3.71 V and 56 Ω misses the hold time by 16 ps. 49.9 Ω stays between −0.25 and 3.59 V and keeps at least 46 ps of setup and 26 ps of hold when the threshold of the PHY sits at its worst place. With the threshold at 1.4 V more than 550 ps are left. The resistor is the 0402WGF499JTCE, C25120, which the board already used and JLCPCB lists as Basic with 1,656,488 in stock on December 21.
+
+**What stays uncertain.** The margin is thin in the slow corner, and the skew between the FPGA outputs still comes off it. The clock edge takes 354 to 708 ps when the PHY pin has 3 or 5 pF. At 8 pF it takes up to 946 ps, and Realtek asks for at most 750 ps. The first board has to show both. The resistors can be swapped by hand, and the drive strength is a setting in the FPGA. The receive lines cannot be simulated, so their 22 Ω is also a value to check on the first board.
+
+**Changes to the board.** The parts and nets came in by script, because Altium's own import opens a dialog. tools/pcb/import/make_add.py finds what the board lacks and add_parts.pas adds it. All six lines were routed again. The clock arrives first at 182.8 ps and the data follow within 7.1 ps. Nothing else moved except labels around the PHY. R726 is the only new part with a printed name, since the others have no room, and the assembly drawing shows them all.
+
+**Checks.** The full DRC has 0 violations and the schematic and the board agree. ERC has no error and 158 warnings. The six new ones say that the nets behind the resistors have no driver, as with the other series resistors. All 132 pins place in Vivado. The noise report passes for all 88 outputs, and the smallest margin fell from 42.8 to 28.3 percent, at RGMII_TXD1. The Gerber files agree with the board. The parts list now has 420 fitted parts of 435, still in 97 lines.

@@ -6,7 +6,7 @@ Written December 21, 2026, after the Phase 6 schematic review. This is the plan 
 
 | Item | Choice | Why |
 |---|---|---|
-| Size | 100 x 100 mm, 3 mm corner radius, four M3 holes 4 mm from the edges | All 429 parts take 36 percent of the top side. A 90 x 90 mm board costs almost the same and squeezes the analog filters |
+| Size | 100 x 100 mm, 3 mm corner radius, four M3 holes 4 mm from the edges | All 435 parts take 36 percent of the top side. A 90 x 90 mm board costs almost the same and squeezes the analog filters |
 | Layers | 6, JLC06161H-3313F, 1.55 mm | Section 2 |
 | Order | L1 signal, L2 GND, L3 signal, L4 power, L5 GND, L6 signal | Architecture document. The production oscilloscope ScopeFun v2 uses the same order with this FPGA package and a x16 DDR3 |
 | Large parts | All on top | Simple to assemble and probe |
@@ -193,5 +193,5 @@ These are sums from JLCPCB's public price pages on December 21, 2026 and not a q
 
 - JLCPCB's price and tolerance for 3313F, since the public page does not list it.
 - The swing and rise time of both oscillators, which YXC does not publish.
-- Signal quality of one memory data line, one address line and TXC. A simulation with the vendors' IBIS models follows stage 7.6.
+- The value of the 22 Ω resistors in the Ethernet receive lines, because no public model of the PHY outputs was found.
 - The effect of the FPGA's 8 pF pins on the ADC timing, because TI specifies 5 pF.

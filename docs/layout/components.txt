@@ -385,6 +385,12 @@ R719 | 22 | 1% 50V 62.5mW (1/16 W); thick film; 100ppm/C | 0402WGF220JTCE | C250
 R720 | 22 | 1% 50V 62.5mW (1/16 W); thick film; 100ppm/C | 0402WGF220JTCE | C25092 |  | R0402 | 07_Ethernet.SchDoc
 R721 | 22 | 1% 50V 62.5mW (1/16 W); thick film; 100ppm/C | 0402WGF220JTCE | C25092 |  | R0402 | 07_Ethernet.SchDoc
 R722 | 0 | 1% 50V 62.5mW (1/16 W); thick film | 0402WGF0000TCE | C17168 |  | R0402 | 07_Ethernet.SchDoc
+R723 | 49.9 | 1% 50V 62.5mW (1/16 W); thick film; 100ppm/C | 0402WGF499JTCE | C25120 |  | R0402 | 07_Ethernet.SchDoc
+R724 | 49.9 | 1% 50V 62.5mW (1/16 W); thick film; 100ppm/C | 0402WGF499JTCE | C25120 |  | R0402 | 07_Ethernet.SchDoc
+R725 | 49.9 | 1% 50V 62.5mW (1/16 W); thick film; 100ppm/C | 0402WGF499JTCE | C25120 |  | R0402 | 07_Ethernet.SchDoc
+R726 | 49.9 | 1% 50V 62.5mW (1/16 W); thick film; 100ppm/C | 0402WGF499JTCE | C25120 |  | R0402 | 07_Ethernet.SchDoc
+R727 | 49.9 | 1% 50V 62.5mW (1/16 W); thick film; 100ppm/C | 0402WGF499JTCE | C25120 |  | R0402 | 07_Ethernet.SchDoc
+R728 | 49.9 | 1% 50V 62.5mW (1/16 W); thick film; 100ppm/C | 0402WGF499JTCE | C25120 |  | R0402 | 07_Ethernet.SchDoc
 SW201 | TS-1187A | XKB TS-1187A SMD tactile switch, A and B joined, C and D joined, press joins both pairs | TS-1187A-B-A-B | C318884 |  | XKB_TS-1187A_SMD_5.1x5.1_4PAD | 02_Config_JTAG_USB.SchDoc
 SW301 | TS-1187A | XKB TS-1187A SMD tactile switch, A and B joined, C and D joined, press joins both pairs | TS-1187A-B-A-B | C318884 |  | XKB_TS-1187A_SMD_5.1x5.1_4PAD | 03_FPGA_Banks.SchDoc
 SW302 | TS-1187A | XKB TS-1187A SMD tactile switch, A and B joined, C and D joined, press joins both pairs | TS-1187A-B-A-B | C318884 |  | XKB_TS-1187A_SMD_5.1x5.1_4PAD | 03_FPGA_Banks.SchDoc

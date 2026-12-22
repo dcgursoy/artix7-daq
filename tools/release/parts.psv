@@ -176,21 +176,21 @@ C605|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-
 C606|10uF|C0805|Samsung Electro-Mechanics|CL21A106KAYNNNE|C15850|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
 C607|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
 C608|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C701|4.7uF|C0603|Samsung Electro-Mechanics|CL10A475KO8NNNC|C19666|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C702|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C703|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C704|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C705|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C706|4.7uF|C0603|Samsung Electro-Mechanics|CL10A475KO8NNNC|C19666|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C707|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C708|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C709|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C710|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C711|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C712|18pF|C0402|FH (Guangdong Fenghua Advanced Tech)|0402CG180J500NT|C1549|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C713|18pF|C0402|FH (Guangdong Fenghua Advanced Tech)|0402CG180J500NT|C1549|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C714|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
-C715|4.7uF|C0603|Samsung Electro-Mechanics|CL10A475KO8NNNC|C19666|Capacitor, non-polarised, generic (value, voltage, dielectric, size and MPN per instance)
+C701|4.7uF|C0603|Samsung Electro-Mechanics|CL10A475KO8NNNC|C19666|CAP 4.7uF 10% 16V X5R 0603 (Cin1, DVDD33 pin 29, Rev 1.1 Figure 10)
+C702|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|CAP 100nF 10% 16V X7R 0402 (Cin2, DVDD33 pin 29, Rev 1.1 Figure 10)
+C703|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|CAP 100nF 10% 16V X7R 0402 (DVDD_RG pin 28)
+C704|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|CAP 100nF 10% 16V X7R 0402 (AVDD33 pin 11)
+C705|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|CAP 100nF 10% 16V X7R 0402 (AVDD33 pin 40)
+C706|4.7uF|C0603|Samsung Electro-Mechanics|CL10A475KO8NNNC|C19666|CAP 4.7uF 10% 16V X5R 0603 (Cout1, within 200 mil of L701, Rev 1.1 Figure 10)
+C707|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|CAP 100nF 10% 16V X7R 0402 (Cout2, within 200 mil of L701, Rev 1.1 Figure 10)
+C708|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|CAP 100nF 10% 16V X7R 0402 (AVDD10 pin 3)
+C709|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|CAP 100nF 10% 16V X7R 0402 (AVDD10 pin 8)
+C710|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|CAP 100nF 10% 16V X7R 0402 (AVDD10 pin 38)
+C711|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|CAP 100nF 10% 16V X7R 0402 (DVDD10 pin 21)
+C712|18pF|C0402|FH (Guangdong Fenghua Advanced Tech)|0402CG180J500NT|C1549|CAP 18pF 5% 50V C0G 0402 (XTAL_IN load, see spec for the calculation)
+C713|18pF|C0402|FH (Guangdong Fenghua Advanced Tech)|0402CG180J500NT|C1549|CAP 18pF 5% 50V C0G 0402 (XTAL_OUT load, see spec for the calculation)
+C714|100nF|C0402|Samsung Electro-Mechanics|CL05B104KO5NNNC|C1525|CAP 100nF 10% 16V X7R 0402 (J701 pin 1 chip side centre taps to GND)
+C715|4.7uF|C0603|Samsung Electro-Mechanics|CL10A475KO8NNNC|C19666|CAP 4.7uF 10% 16V X5R 0603 (DVDD_RG pin 28 bulk)
 D101|TVS2200DRVR|TI_DRV0006A_WSON6|Texas Instruments|TVS2200DRVR|C523793|TI TVS2200 22 V flat clamp surge protection diode, WSON-6 DRV with thermal pad
 D102|B5819W|JSCJ_SOD123|JSCJ|B5819W SL|C8598|JSCJ B5819W SL 40 V 1 A Schottky diode, SOD-123 (pin 1 cathode, pin 2 anode)
 D201|Green|LED0603_WE|KENTO|KT-0603G|C12624|LED (pin 1 cathode, pin 2 anode)
@@ -209,7 +209,7 @@ J202|87831-1420|MOLEX_87831-1420_2x7_P2.00_SHROUDED_VERT_TH|Molex|87831-1420|C24
 J301|2x12 2.54mm|BOOMELE_BOX_HEADER_2x12_P2.54_VERT_TH|BOOMELE|2.54-2*12P|C9137|2.54 mm 2x12 shrouded box header (expansion), odd pins left, even right
 J501|SMA|XUNPU_SMA-KE-347-H13.5-1.6_EDGE_1.6MM|XUNPU|SMA-KE-347-H13.5-1.6|C5723200|XUNPU SMA-KE-347 edge launch SMA jack for a 1.6 mm board, 50 ohm
 J502|SMA|XUNPU_SMA-KE-347-H13.5-1.6_EDGE_1.6MM|XUNPU|SMA-KE-347-H13.5-1.6|C5723200|XUNPU SMA-KE-347 edge launch SMA jack for a 1.6 mm board, 50 ohm
-J701|HR911130A|HANRUN_HR911130A_RJ45_1000BT_MAGJACK_2LED_TH|HanRun|HR911130A|C54408|HanRun HR911130A RJ45 with gigabit magnetics and two LEDs, through hole (CT = the four chip side centre taps joined, pin 1; GRN and YEL = LED anode A and cathode K)
+J701|HR911130A|HANRUN_HR911130A_RJ45_1000BT_MAGJACK_2LED_TH|HanRun|HR911130A|C54408|RJ45 with 1000BASE-T magnetics, Bob Smith termination, green and yellow LEDs, through hole
 L101|2.2uH|COILCRAFT_XGL4030_SMD4040|Coilcraft|XGL4030-222MEC|C6616463|Inductor, generic
 L102|2.2uH|COILCRAFT_XGL4030_SMD4040|Coilcraft|XGL4030-222MEC|C6616463|Inductor, generic
 L103|2.2uH|COILCRAFT_XGL4030_SMD4040|Coilcraft|XGL4030-222MEC|C6616463|Inductor, generic
@@ -218,7 +218,7 @@ L501|100nH|MURATA_LQW18A_0603|Murata|LQW18ANR10J00D|C98089|Inductor, generic
 L502|100nH|MURATA_LQW18A_0603|Murata|LQW18ANR10J00D|C98089|Inductor, generic
 L503|100nH|MURATA_LQW18A_0603|Murata|LQW18ANR10J00D|C98089|Inductor, generic
 L504|100nH|MURATA_LQW18A_0603|Murata|LQW18ANR10J00D|C98089|Inductor, generic
-L701|2.2uH|COILCRAFT_XGL4030_SMD4040|Coilcraft|XGL4030-222MEC|C6616463|Inductor, generic
+L701|2.2uH|COILCRAFT_XGL4030_SMD4040|Coilcraft|XGL4030-222MEC|C6616463|Inductor 2.2uH 20% 15 mOhm XGL4030 (REG_OUT, Rev 1.7 Table 8, at least 600 mA per Rev 1.1 Table 50)
 R101|5.1k|R0603|UNI-ROYAL(Uniroyal Elec)|0603WAF5101T5E|C23186|Resistor, generic (value, size and MPN set per instance)
 R102|5.1k|R0603|UNI-ROYAL(Uniroyal Elec)|0603WAF5101T5E|C23186|Resistor, generic (value, size and MPN set per instance)
 R103|470k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4703TCE|C25790|Resistor, generic (value, size and MPN set per instance)
@@ -363,28 +363,34 @@ R604|10k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF1002TCE|C25744|Resistor, generic 
 R605|10k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF1002TCE|C25744|Resistor, generic (value, size and MPN set per instance)
 R606|10k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF1002TCE|C25744|Resistor, generic (value, size and MPN set per instance)
 R607|DNP|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF5600TCE|C25126|Resistor, generic (value, size and MPN set per instance)
-R701|2.49k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF2491TCE|C25884|Resistor, generic (value, size and MPN set per instance)
-R702|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|Resistor, generic (value, size and MPN set per instance)
-R703|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|Resistor, generic (value, size and MPN set per instance)
-R704|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|Resistor, generic (value, size and MPN set per instance)
-R705|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|Resistor, generic (value, size and MPN set per instance)
-R706|1.5k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF1501TCE|C25867|Resistor, generic (value, size and MPN set per instance)
-R707|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|Resistor, generic (value, size and MPN set per instance)
-R708|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|Resistor, generic (value, size and MPN set per instance)
-R709|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|Resistor, generic (value, size and MPN set per instance)
-R710|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|Resistor, generic (value, size and MPN set per instance)
-R711|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|Resistor, generic (value, size and MPN set per instance)
-R712|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|Resistor, generic (value, size and MPN set per instance)
-R713|1k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF1001TCE|C11702|Resistor, generic (value, size and MPN set per instance)
-R714|510|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF5100TCE|C25123|Resistor, generic (value, size and MPN set per instance)
-R715|510|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF5100TCE|C25123|Resistor, generic (value, size and MPN set per instance)
-R716|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|Resistor, generic (value, size and MPN set per instance)
-R717|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|Resistor, generic (value, size and MPN set per instance)
-R718|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|Resistor, generic (value, size and MPN set per instance)
-R719|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|Resistor, generic (value, size and MPN set per instance)
-R720|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|Resistor, generic (value, size and MPN set per instance)
-R721|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|Resistor, generic (value, size and MPN set per instance)
-R722|0|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF0000TCE|C17168|Resistor, generic (value, size and MPN set per instance)
+R701|2.49k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF2491TCE|C25884|RES 2.49k 1% 1/16W 0402 (RSET, U701 pin 39, value from reference designs)
+R702|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|RES 4.7k 1% 1/16W 0402 (RXD3 strap, PHYAD0 = 1)
+R703|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|RES 4.7k 1% 1/16W 0402 (RXD1 strap, TXDLY = 1)
+R704|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|RES 4.7k 1% 1/16W 0402 (RXD0 strap, RXDLY = 1)
+R705|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|RES 4.7k 1% 1/16W 0402 (LED0 strap, CFG_EXT = 1)
+R706|1.5k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF1501TCE|C25867|RES 1.5k 1% 1/16W 0402 (MDIO pull up, Section 7.11.2)
+R707|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|RES 4.7k 1% 1/16W 0402 (INTB/PMEB pull up, Section 7.4)
+R708|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|RES 4.7k 1% 1/16W 0402 (RXC strap, PHYAD1 = 0)
+R709|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|RES 4.7k 1% 1/16W 0402 (RXCTL strap, PHYAD2 = 0)
+R710|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|RES 4.7k 1% 1/16W 0402 (RXD2 strap, PLLOFF = 0)
+R711|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|RES 4.7k 1% 1/16W 0402 (LED1 strap, CFG_LDO0 = 0)
+R712|4.7k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF4701TCE|C25900|RES 4.7k 1% 1/16W 0402 (LED2 strap, CFG_LDO1 = 0)
+R713|1k|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF1001TCE|C11702|RES 1k 1% 1/16W 0402 (PHYRSTB pull down, holds reset until U301 drives it)
+R714|510|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF5100TCE|C25123|RES 510R 1% 1/16W 0402 (J701 green LED cathode, Figure 5)
+R715|510|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF5100TCE|C25123|RES 510R 1% 1/16W 0402 (J701 yellow LED cathode, Figure 5)
+R716|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|RES 22R 1% 1/16W 0402 (RGMII_RXC series, at U701 pin 27)
+R717|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|RES 22R 1% 1/16W 0402 (RGMII_RX_CTL series, at U701 pin 26)
+R718|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|RES 22R 1% 1/16W 0402 (RGMII_RXD0 series, at U701 pin 25)
+R719|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|RES 22R 1% 1/16W 0402 (RGMII_RXD1 series, at U701 pin 24)
+R720|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|RES 22R 1% 1/16W 0402 (RGMII_RXD2 series, at U701 pin 23)
+R721|22|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF220JTCE|C25092|RES 22R 1% 1/16W 0402 (RGMII_RXD3 series, at U701 pin 22)
+R722|0|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF0000TCE|C17168|RES 0R 0402 (XTAL_OUT series position, raise if the crystal drive level is too high)
+R723|49.9|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF499JTCE|C25120|RES 49.9R 1% 1/16W 0402 (RGMII_TXC series, at the U301 ball)
+R724|49.9|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF499JTCE|C25120|RES 49.9R 1% 1/16W 0402 (RGMII_TX_CTL series, at the U301 ball)
+R725|49.9|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF499JTCE|C25120|RES 49.9R 1% 1/16W 0402 (RGMII_TXD0 series, at the U301 ball)
+R726|49.9|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF499JTCE|C25120|RES 49.9R 1% 1/16W 0402 (RGMII_TXD1 series, at the U301 ball)
+R727|49.9|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF499JTCE|C25120|RES 49.9R 1% 1/16W 0402 (RGMII_TXD2 series, at the U301 ball)
+R728|49.9|R0402|UNI-ROYAL(Uniroyal Elec)|0402WGF499JTCE|C25120|RES 49.9R 1% 1/16W 0402 (RGMII_TXD3 series, at the U301 ball)
 SW201|TS-1187A|XKB_TS-1187A_SMD_5.1x5.1_4PAD|XKB|TS-1187A-B-A-B|C318884|XKB TS-1187A SMD tactile switch, A and B joined, C and D joined, press joins both pairs
 SW301|TS-1187A|XKB_TS-1187A_SMD_5.1x5.1_4PAD|XKB|TS-1187A-B-A-B|C318884|XKB TS-1187A SMD tactile switch, A and B joined, C and D joined, press joins both pairs
 SW302|TS-1187A|XKB_TS-1187A_SMD_5.1x5.1_4PAD|XKB|TS-1187A-B-A-B|C318884|XKB TS-1187A SMD tactile switch, A and B joined, C and D joined, press joins both pairs
@@ -423,8 +429,8 @@ U502|THS4541QRGTRQ1|TI_RGT0016A_VQFN16|Texas Instruments|THS4541QRGTRQ1|C2868716
 U503|THS4541QRGTRQ1|TI_RGT0016A_VQFN16|Texas Instruments|THS4541QRGTRQ1|C2868716|TI THS4541-Q1 850 MHz negative rail input fully differential amplifier, VQFN-16 RGT
 U504|LM7705MM/NOPB|TI_DGK0008A_VSSOP8|Texas Instruments|LM7705MM/NOPB|C129980|TI LM7705 low noise minus 0.23 V negative bias generator, VSSOP-8 DGK
 U505|LM7705MM/NOPB|TI_DGK0008A_VSSOP8|Texas Instruments|LM7705MM/NOPB|C129980|TI LM7705 low noise minus 0.23 V negative bias generator, VSSOP-8 DGK
-U701|RTL8211F-CG|REALTEK_QFN40_5X5_P040|Realtek|RTL8211F-CG|C187932|Realtek RTL8211F-CG gigabit Ethernet PHY, RGMII, QFN-40 5x5 with exposed pad
+U701|RTL8211F-CG|REALTEK_QFN40_5X5_P040|Realtek|RTL8211F-CG|C187932|Gigabit Ethernet PHY, RGMII, internal 1.0 V switching regulator, QFN-40 5x5
 Y201|12MHz|HOSONIC_HCX-3SB_3225_4PAD|Hosonic|E3SB12E00004KE|C2757519|Hosonic E3SB 3225 crystal, pins 1 and 3 crystal, pins 2 and 4 ground
 Y601|125MHz|YXC_YSO230LR_3225_6PAD|YXC|OB3225125MLDB6SI-00|C5173622|YXC YSO230LR differential LVDS oscillator, 3225 six pad (Y601 125 MHz, Y602 100 MHz)
 Y602|100MHz|YXC_YSO230LR_3225_6PAD|YXC|OB2EL89CLIB112YLC-100M|C27636948|YXC YSO230LR differential LVDS oscillator, 3225 six pad (Y601 125 MHz, Y602 100 MHz)
-Y701|25MHz|LUCKI_L327S_SMD3225_4PAD|Lucki|L327S250L11L|C5261161|Lucki L327S250L11L 25 MHz 12 pF 3225 crystal (Y701), pins 1 and 3 crystal, 2 and 4 ground
+Y701|25MHz|LUCKI_L327S_SMD3225_4PAD|Lucki|L327S250L11L|C5261161|Crystal 25 MHz fundamental, CL 12 pF, ESR 20 ohm, +/-10 ppm, +/-20 ppm -40 to 85 C, 3225

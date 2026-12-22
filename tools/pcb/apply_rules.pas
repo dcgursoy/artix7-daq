@@ -1,6 +1,6 @@
 // Stage 7.2: net classes, classes of pairs and design rules of Artix7_DAQ.PcbDoc.
 // Body for run_altium_script, timeout_seconds 300. Reads rules\classes.txt and rules\rules.txt, which
-// tools\pcb\rules.py writes, so run that first. Safe to run again. It removes the classes it is about to make and
+// tools\pcb\rules.py writes, so run that first. Safe to run again. It removes the classes it is about to make, all GRP_ classes and
 // every ADQ_ rule except the rooms (ADQ_RM_, see rules\apply_rooms.pas), edits Altium's default rules in place and
 // adds the project rules from general to special, because a rule added by script becomes priority 1 of its kind.
 // WithPref 1 adds the ADQ_Pref_ guidance rules too, 0 leaves them out for the sign off DRC.
@@ -217,7 +217,7 @@ begin
         end;
     end;
     if O.ObjectId = eClassObject then
-        if Ours.IndexOf(O.Name) >= 0 then Victims.Add(O);
+        if (Ours.IndexOf(O.Name) >= 0) or (Copy(O.Name, 1, 4) = 'GRP_') then Victims.Add(O);
     O := It.NextPCBObject;
 end;
 Board.BoardIterator_Destroy(It);

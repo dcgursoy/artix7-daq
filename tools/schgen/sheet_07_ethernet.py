@@ -12,6 +12,10 @@ RXC, RXCTL and RXD0 to RXD3 leave U701 through 22 ohm series resistors. The PHY 
 PHY_RXC, PHY_RX_CTL and PHY_RXD0 to PHY_RXD3 and carry the straps; the FPGA side nets are the
 RGMII_RX ports. R722 is a 0 ohm position in series with XTAL_OUT.
 
+TXC, TXCTL and TXD0 to TXD3 pass R723 to R728 (49.9 ohm) right at U301. The value comes from the simulation in
+tools/si with the IBIS model of the FPGA (docs/design_log.md, December 22, 2026). The PHY side nets are PHY_TXC,
+PHY_TX_CTL and PHY_TXD0 to PHY_TXD3.
+
 Strap summary (Rev 1.7 Tables 10 and 11, Section 7.9 Figure 5), latched during power up or reset:
   PHYAD[2:0] = 001   RXD3 up, RXC down, RXCTL down
   PLLOFF = 0         RXD2 down
@@ -43,6 +47,7 @@ C4U7 = "CAP 4.7uF 10% 16V X5R 0603"
 CXTAL = "CAP 18pF 5% 50V C0G 0402"
 R4K7 = "RES 4.7k 1% 1/16W 0402"
 R22 = "RES 22R 1% 1/16W 0402"
+R49R9 = "RES 49.9R 1% 1/16W 0402"
 
 
 def vpart(sym, ref, x, y, value, desc, top, bottom):
@@ -91,9 +96,9 @@ def build():
     s.add(Part("U701", SYM["RTL8211F_QFN40"], XP, YP, 0, "RTL8211F-CG",
                {**MPN["U701"], "Description": "Gigabit Ethernet PHY, RGMII, internal 1.0 V switching regulator, QFN-40 5x5"},
                {
-                   # RGMII from and to U301 bank 14 (Table 3); the RX outputs run through 22 ohm
-                   "20": "RGMII_TXC", "19": "RGMII_TX_CTL", "18": "RGMII_TXD0", "17": "RGMII_TXD1",
-                   "16": "RGMII_TXD2", "15": "RGMII_TXD3",
+                   # RGMII from and to U301 bank 14 (Table 3); TX comes through 49.9 ohm at U301, RX leaves through 22 ohm
+                   "20": "PHY_TXC", "19": "PHY_TX_CTL", "18": "PHY_TXD0", "17": "PHY_TXD1",
+                   "16": "PHY_TXD2", "15": "PHY_TXD3",
                    "27": "~PHY_RXC", "26": "~PHY_RX_CTL", "25": "~PHY_RXD0", "24": "~PHY_RXD1",
                    "23": "~PHY_RXD2", "22": "~PHY_RXD3",
                    # management, interrupt, reset (Tables 4 and 5)
@@ -116,8 +121,16 @@ def build():
 
     # ---------------- MAC interface ports (U301 bank 14, LVCMOS33) ----------------
     s.text(1100, 14100, "MAC INTERFACE TO U301 BANK 14 (3.3 V)")
-    s.port_row(["RGMII_TXC", "RGMII_TX_CTL", "RGMII_TXD0", "RGMII_TXD1", "RGMII_TXD2", "RGMII_TXD3"],
-               2600, 13600, "L")
+    # transmit lines: port, 49.9 ohm at the U301 ball, label to the U701 pin. Pin 1 of each resistor is the U301 side.
+    # Two columns, so that designators and values fit between rows 200 mil apart
+    for i, k in enumerate(["TXC", "TX_CTL", "TXD0", "TXD1", "TXD2", "TXD3"]):
+        ref, y = f"R{723 + i}", 13600 - 200 * i
+        s.add(Part(ref, RES, 3300 + 800 * (i % 2), y, 0, "49.9",
+                   {"Description": f"{R49R9} (RGMII_{k} series, at the U301 ball)"}, {"1": "~RGMII_" + k, "2": "~PHY_" + k}))
+        s.wire(s.end(ref, "1"), (2400, y))
+        s.label("RGMII_" + k, 2400, y, "L")
+        s.wire(s.end(ref, "2"), (4800, y))
+        s.label("PHY_" + k, 4800, y, "R")
     s.port_row(["PHY_MDC", "PHY_MDIO", "PHY_INT_N", "PHY_RST_N"], 2600, 12200, "L")
 
     # ---------------- RGMII receive outputs: U701 pin, strap node, 22 ohm, port ----------------
@@ -279,7 +292,7 @@ def build():
         "3. TXDLY = 1. Artix-7 has only HR banks and HR banks have no ODELAY (UG471 v1.10 p.134), so U301 sends TXC edge aligned with ODDR and U701 adds 2 ns.",
         "4. RXDLY = 1. U701 delays RXC by 2 ns and gives at least 1.2 ns setup and hold at its pins (Table 60). U301 needs 1.76 ns hold with BUFIO (DS181 Table 47, -1),",
         "   so IDELAYE2 on RX_CTL and RXD0 to RXD3 is required, 0.56 to 1.58 ns, centre 1.07 ns, about 14 taps at 200 MHz.",
-        "5. R716 to R721 (22 ohm) sit at U701. The straps are on the U701 side. Recheck 22 ohm once the layout gives trace lengths. The TX lines have no resistors, U301 sets drive and slew in the XDC.",
+        "5. R716 to R721 (22 ohm) sit at U701 with the straps on the U701 side. R723 to R728 (49.9 ohm, from the simulation in tools/si) sit at U301, whose TX pins use DRIVE 16 and SLEW FAST.",
         "   U301 keeps the RGMII RX pins as inputs with no PULLUP or PULLDOWN. PUDC_B is tied high on the FPGA sheet, so the pins float during configuration (UG470 Table 2-4).",
         "6. PHY_RST_N. R713 1k holds PHYRSTB low until U301 is configured. Realtek gives no value for the internal pull up, and 1k works down to 3.4 k of it. U301 drives the pin with at least 4 mA.",
         "   U301 then holds it low at least 10 ms, releases it, and waits for PHY_INT_N to go low (register accessible interrupt, on by default) before MDIO access.",

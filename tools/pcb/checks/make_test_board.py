@@ -254,17 +254,16 @@ def build(fault=None):
         s.exp.pop("ADC_DA6_P")
     s.pair("ADC_CLKOUT_P", "ADC_CLKOUT_N", y, U3, R5, "L1", ps=max(data) + (6 if F("clkout_longest") else -9), b="U501", dy1=0.25)
     y += 3.5
-    for net, ps in (("RGMII_TXC", 372), ("RGMII_TXD0", 375), ("RGMII_TXD1", 390), ("RGMII_TXD2", 376), ("RGMII_TXD3", 375), ("RGMII_TX_CTL", 377)):
-        s.single(net, y, R5, "L1", 383 if F("txc_long") and net == "RGMII_TXC" else ps, b="U701", n=8)
-        y += 2.5
-    for i, (net, r) in enumerate({"PHY_RXC": "R716", "PHY_RX_CTL": "R717", "PHY_RXD0": "R718", "PHY_RXD1": "R719", "PHY_RXD2": "R720", "PHY_RXD3": "R721"}.items()):
-        far = net.replace("PHY_", "RGMII_")                     # U701 to a resistor 3 mm away, then to U301
+    rgmii = [("TXC", "R723", 383 if F("txc_long") else 372), ("TXD0", "R725", 375), ("TXD1", "R726", 390), ("TXD2", "R727", 376), ("TXD3", "R728", 375), ("TX_CTL", "R724", 377)]
+    rgmii += [(n, f"R{716 + i}", 362 + i + 3 * V["L1", 1]) for i, n in enumerate(("RXC", "RX_CTL", "RXD0", "RXD1", "RXD2", "RXD3"))]
+    for sig, r, ps in rgmii:                                    # U701 to a resistor 3 mm away, then to U301. ps for both together
+        net, far = "PHY_" + sig, "RGMII_" + sig
         s.pad(s.ball(net, "U701")[0], net, R5, y, 0.24)
         s.trk(net, "L1", [(R5, y), (R5 - 3, y)], 0.16)
         s.pad(r + ".2", net, R5 - 3, y, 0.5, 0.5, 2)
-        s.single(far, y, R5 - 4, "L1", 362 + i, b=r)
+        s.single(far, y, R5 - 4, "L1", ps - 3 * V["L1", 1], b=r, n=8 if sig[0] == "T" else 12)
         t, mm = s.exp.pop(far)
-        s.exp[net] = (t + 3 * V["L1", 1], mm + 3)
+        s.exp[far if sig[0] == "T" else net] = (t + 3 * V["L1", 1], mm + 3)      # a path goes by the net at its driver
         y += 2.5
     clk = 43 if F("cclk_long") else 32
     for i, (net, more) in enumerate({"CCLK": 0, "QSPI_DQ0": 1, "QSPI_DQ1": 2, "QSPI_DQ2": 9.5 if F("flash_long") else 7.5, "QSPI_DQ3": 3, "QSPI_CS_N": 4}.items()):
