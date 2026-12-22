@@ -495,7 +495,7 @@ Section 10 of the layout plan still asked for a simulation of the memory lines a
 
 **Method.** Vivado exported the driver models of the exact FPGA with write_ibis. The scripts in tools/si take the traces from the board and simulate every line in the typical, slow and fast corner. The simulator passes 19 checks against known answers, five of them against the waveforms in Vivado's own models. tools/si/README.md lists the assumptions. The most important ones are lines without loss, no crosstalk and a PHY pin of 3 to 8 pF, because Realtek gives no value. A web search found no public model for the memory or the PHY.
 
-**Memory.** Every line passes at the planned 800 Mb/s.
+**Memory.** Every line passes at the planned 650 Mb/s. The needed eyes are Micron's limits for DDR3L-800.
 
 | Lines | Smallest eye | Needed | Largest overshoot |
 |---|---|---|---|
