@@ -85,7 +85,8 @@ class Rules:
         c = s.of.get(o.net, ())
         e.update(All=True, HoleSize=o.hole if o.kind in ("pad", "via") else 0.0, AsMM=lambda v: v, Name=f"{o.ref}-{o.pin}",
                  InNetClass=lambda n: n in c, InNet=lambda n: n == o.net, InComponent=lambda n: n == o.ref and o.ref != "", HasFootprint=lambda n: n == o.fp,
-                 WithinRoom=lambda n: n in o.rooms, OnLayer=lambda n: bool(BIT.get(n[:2], 0) & o.bits), InDifferentialPairClass=lambda n: False)
+                 WithinRoom=lambda n: n in o.rooms, OnLayer=lambda n: bool(BIT.get(n[:2], 0) & o.bits), InDifferentialPairClass=lambda n: False,
+                 InNamedPolygon=lambda n: o.kind == "pour" and n == o.pin, IsPolygon=False)      # pin of a pour = name of its polygon
         return e
 
     def place(s, o, box=None):
@@ -95,7 +96,7 @@ class Rules:
 
     def match(s, o, kind):
         """bit masks of the rules whose first and whose second scope holds this object"""
-        k = (kind, o.kind, o.net, o.ref, o.pin if o.kind == "pad" else "", o.bits, o.rooms, o.hole)
+        k = (kind, o.kind, o.net, o.ref, o.pin if o.kind in ("pad", "pour") else "", o.bits, o.rooms, o.hole)
         if k not in s.cache:
             env, a, b = s._env(o), 0, 0
             for i, (_, x, y, _) in enumerate(s.kinds[kind]):

@@ -18,7 +18,7 @@ The rows of tools/pcb/checks/dump_board.pas, 15 fields split by `|`, millimetres
 
 A pour is poured by Altium with the clearance rules, so the outline may run over other nets. Priority 1 is poured first,
 larger numbers later, and a later pour keeps clear of an earlier one. Same net pads join a pour solid, through hole pads
-by relief spokes. Only through vias exist (L1-L6).
+and the small pads in the ground fills of L1 and L6 by relief spokes. Only through vias exist (L1-L6).
 
 ## Inputs
 
@@ -58,6 +58,7 @@ each decoupling capacitor pad pair at least. Ground via within 1.27 mm of every 
 | usb.psv | J101 data and CC lines, U204, U201, Y201, U202, J202, FB201, FB202, the JTAG and UART lines up to the edge of the room of U301 |
 | analog.psv | J501, J502, U502 to U505, U105, U106, U108, all of U501 except the LVDS pairs, the ADC clock and the serial lines |
 | fanout.psv | Ground and supply balls and bottom capacitors of U301 and U401, all other ground and supply pads that no block covers |
+| stitch.psv | Ground vias every 5 mm that tie the ground fills together. Written by route_slow/stitch.mjs after everything else is routed |
 | slow.psv | Expansion header J301, LEDs, buttons, resets, configuration straps, and everything still open |
 | planes.psv | L2 and L5 ground, the L4 shapes, ground on L1, L3 and L6, stitching vias |
 

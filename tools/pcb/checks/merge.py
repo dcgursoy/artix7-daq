@@ -153,7 +153,7 @@ def pour(rows, polys, cuts, ids):
         out += [f"region|{lay}|||{ids}||||||||0|1|", f"contour|{lay}|||{ids}|||||||||s|" + "".join(f"{x},{y};" for x, y in list(g.exterior.coords)[:-1])] if g.geom_type == "Polygon" else []
     for prio, _, src, r, g, pts in polys:
         lay, net, name = r[1], r[2], r[4]
-        me = gaps.Obj("pour", net, gaps.BIT[lay], g, 0.0, src, layer=lay)
+        me = gaps.Obj("pour", net, gaps.BIT[lay], g, 0.0, src, pin=name, layer=lay)
         take, by = [c[4] for c in cuts if c[0] in (lay, "ALL")], collections.defaultdict(list)
         hit = tree.query(g, predicate="dwithin", distance=1.1 + (rad.max() if len(rad) else 0))
         same = []

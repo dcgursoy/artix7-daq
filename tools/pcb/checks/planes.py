@@ -162,7 +162,10 @@ def rail_shape(bd, planes, net, layer):
     pl = planes.get(layer)
     if pl is None or pl.empty:
         return cu
-    others = unary_union([g for n, g in pl.nets.items() if n != net]).buffer(0.1)
+    # the ground fill of an outer layer pours last and creeps into the via holes of a rail, so only the ground areas drawn on purpose count
+    local = unary_union([g for name, n, l, _, g in bd.polys if n == "GND" and l == layer and name != f"{layer}_GND"])
+    fill = layer in ("L1", "L3", "L6")
+    others = unary_union([g.intersection(local) if n == "GND" and fill else g for n, g in pl.nets.items() if n != net]).buffer(0.1)
     return unary_union([cu, pl.discs.intersection(drawn).difference(others)]).buffer(0.001)
 
 

@@ -371,6 +371,7 @@ VREF_PARTS = parts_on("VREF_DDR")
 CLK_NETS = CLASSES["GRP_ADC_CLK"]
 CLK_PARTS = parts_on(*CLK_NETS)
 # solid connection: high current pads and every thermal pad. 0402 parts keep the relief so they do not tombstone
+FILLS = "(InNamedPolygon('L1_GND') Or InNamedPolygon('L3_GND') Or InNamedPolygon('L6_GND'))"
 SOLID_PARTS = ("U100", "U101", "U102", "U103", "U104", "L101", "L102", "L103", "L104", "L701")
 THERMAL_PADS = ("U402-11", "U501-65", "U502-17", "U503-17", "U701-41")
 for _p in THERMAL_PADS:
@@ -406,6 +407,10 @@ RULES = [
     # breakout, REVIEW 1. Anything that lies wholly in a room may come down to 0.10. A line that crosses the edge of the
     # room does not count as inside, so the router has to end a segment inside the edge
     ("ADQ_Clr_Breakout", "clearance", room("U301", "U401"), "All", {"gap": MIN}, "Ball fields of U301 and U401 plus 2 mm"),
+    # the ground fills of L1, L3 and L6 would come to 0.10 mm of the lines in the two ball fields and pull their impedance down. InNamedPolygon
+    # holds for the poured copper, while a connection rule sees the polygon itself and needs IsPolygon and its name (tested Dec 22)
+    ("ADQ_Clr_Fill", "clearance", FILLS, f"(Not InNet('VREF_DDR')) Or {room('U301', 'U401')}", {"gap": 0.20}, "Ground fills in the ball fields, OWN"),
+    ("ADQ_Clr_Fill_Imp", "clearance", FILLS, nc("IMP_SE50", "IMP_P100", "USB_90"), {"gap": 0.30}, "Ground fills to impedance lines in the ball fields, OWN"),
     # analog against fast and switching copper. The plan asks for 30 mm to the bucks, which the floorplan holds. OWN 1.0
     ("ADQ_Clr_Analog", "clearance", f"{nc('ANALOG')} And {CU}", f"{nc('NOISY')} And {CU}", {"gap": 0.998},
      "Analog copper to fast and switching copper"),
@@ -451,10 +456,13 @@ RULES = [
     *mask_rules(),
     ("ADQ_Mask_ViaTent", "mask", "IsVia", "All", {"expansion": -0.508}, "All vias tented (GaN D-068), OWN"),
     # ------------------------------------------------------------ polygon connection
-    ("ADQ_Poly_Solid", "polyconnect", f"IsPad And ({' Or '.join([comps(*SOLID_PARTS)] + [f'(Name = {chr(39)}{p}{chr(39)})' for p in THERMAL_PADS])})",
-     "All", {"style": "direct"}, "Converter, inductor and thermal pads, OWN"),
+    # the last rule of a kind wins, so SMD pads in general come first, then the fills, then the pads that must stay solid even there
     ("ADQ_Poly_SMD", "polyconnect", "IsPad And (HoleSize = 0)", "All", {"style": "direct"},
      "SMD pads join the small power and ground areas directly, relief spokes did not fit there (DRC of Dec 22), OWN"),
+    ("ADQ_Poly_Fill", "polyconnect", "IsPad And (HoleSize = 0)", "IsPolygon And ((Name = 'L1_GND') Or (Name = 'L6_GND'))",
+     {"style": "relief", "conductor": 0.25, "gap": 0.25, "entries": 4}, "Small pads in the large ground fills keep spokes for soldering, OWN"),
+    ("ADQ_Poly_Solid", "polyconnect", f"IsPad And ({' Or '.join([comps(*SOLID_PARTS)] + [f'(Name = {chr(39)}{p}{chr(39)})' for p in THERMAL_PADS])})",
+     "All", {"style": "direct"}, "Converter, inductor and thermal pads, OWN"),
     ("ADQ_Poly_Hole", "polyconnect", "IsPad And (HoleSize > 0)", "All", {"style": "relief", "conductor": 0.25, "gap": 0.25, "entries": 4},
      "Through hole pads need the relief for soldering"),
     ("ADQ_Poly_Via", "polyconnect", "IsVia", "All", {"style": "direct"}, "Vias join a pour directly"),
