@@ -31,9 +31,12 @@ const M=new Maps(B), K=costMaps(B);
   for(const p of B.polys.filter(p=>ko.includes(p.name))){const e={v:[...p.v,p.v[0],p.v[1]],r:0};let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<p.v.length;i+=2){a=Math.min(a,p.v[i]);c=Math.max(c,p.v[i]);b=Math.min(b,p.v[i+1]);d=Math.max(d,p.v[i+1])}
     for(let j=Math.ceil((b-.6)/G);j<=(d+.6)/G;j++)for(let i=Math.ceil((a-.6)/G);i<=(c+.6)/G;i++){const x=i*G,y=j*G,k=j*NX+i,s=inside(p.v,x,y)?0:distPt(e,x,y);if(s<.3+.075+1e-6&&!(x>RM[0]&&x<RM[2]&&y>RM[1]&&y<RM[3]))K.ban[2][k]=1;if(s<.3+VS.r+1e-6&&!(x>F[0]&&x<F[2]&&y>F[1]&&y<F[3]))K.banV[k]=1}}
   // no via of this tool in the narrow parts of the L4 shapes, nor within 0.35 mm of them: the +1V8 column under U301, the top strip of +1V0
-  // under U301 and the +5V0 strip and tongue that feed U102 and U104 (a via there cut C121, C122 and R113 off on Dec 21)
-  for(const [n,bx] of [['+1V8',[55.3,44.4,57.65,48.8]],['+1V0',[52.2,48.2,57.9,50.9]],['+5V0',[46.9,21.5,56.5,27.8]]])for(const v of B.l4[n]??[]){const e={v:[...v,v[0],v[1]],r:0};let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<v.length;i+=2){a=Math.min(a,v[i]);c=Math.max(c,v[i]);b=Math.min(b,v[i+1]);d=Math.max(d,v[i+1])}
+  // under U301 and the +5V0 strip and tongue that feed U102 and U104 (a via there cut C121, C122 and R113 off on Dec 21), and the +5V0 column north of U103 whose channels carry U102 and U104
+  for(const [n,bx] of [['+1V8',[55.3,44.4,57.65,48.8]],['+1V0',[52.2,48.2,57.9,50.9]],['+5V0',[46.9,21.5,56.5,27.8]],['+5V0',[41.4,20,47.6,27.8]]])for(const v of B.l4[n]??[]){const e={v:[...v,v[0],v[1]],r:0};let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<v.length;i+=2){a=Math.min(a,v[i]);c=Math.max(c,v[i]);b=Math.min(b,v[i+1]);d=Math.max(d,v[i+1])}
     for(let j=Math.ceil((b-.4)/G);j<=(d+.4)/G;j++)for(let i=Math.ceil((a-.4)/G);i<=(c+.4)/G;i++){const x=i*G,y=j*G;if(x>bx[0]&&x<bx[2]&&y>bx[1]&&y<bx[3]&&(inside(v,x,y)||distPt(e,x,y)<.35))K.banV[j*NX+i]=1}}}
+// the +5V0 strip on L1 beside that column takes no foreign track (EXP_IO2 crossed it on Dec 21 and left U104 one 1.39 mm channel)
+{const v=B.polys.find(p=>p.name=='PWR_5V0_L1')?.v;if(v){K.ban??=[null,null,null];const b=K.ban[0]=new Uint8Array(N),e={v:[...v,v[0],v[1]],r:0};
+  for(let j=Math.ceil(16.7/G);j<=30.8/G;j++)for(let i=Math.ceil(39.2/G);i<=45.7/G;i++){const x=i*G,y=j*G;if(inside(v,x,y)||distPt(e,x,y)<.375)b[j*NX+i]=1}}}
 const  R=new Maze(M,K,{via:num('via',3),gapc:num('gapc',8),pour:num('pour',20),bend:num('bend',.12)}); R.gnd=B.netId.GND;
 const pat=A.nets&&A.nets!='all'?A.nets.split(',').map(p=>new RegExp('^'+p.replace(/[+.]/g,'\\$&').replace(/\*/g,'.*')+'$')):null;
 const L=[],wait={},left=[];
