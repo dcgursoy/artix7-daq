@@ -147,7 +147,7 @@ poly("+5V0", "L1", "PWR_5V0_L1", 4, (39.7, 30.4), (41.75, 30.4), (41.75, 27.55),
 via("+5V0", *[(x, y) for x in (42.75, 43.45) for y in (18.15, 18.85, 19.55)])
 
 # U102, +1V8. The +5V0 shape on L4 reaches it only below C121, so its input area turns down there
-buck(2, "+1V8", "PG_1V0", "PG_1V8",
+buck(2, "+1V8", "PG_1V0", "PG_1V8", pg_via=False,
      vias_in=[(x, y) for x in (-4.7, -4.05) for y in (-2.4, -3.05, -3.7)], vin=[(-5.0, 0.17), (-5.0, -4.05), (-3.75, -4.05), (-3.75, -0.92)],
      # the vias to the L6 feed stand at the right end of L102, so that the header lines get through on L3 and L6 left of them
      vias_out=[(5.55, -3.35), (6.15, -3.35), (6.8, -2.7), (6.8, -2.05)], gnd_box=(-3.75, -4.75, 2.9, 4.2),
@@ -156,7 +156,7 @@ track("+5V0", "L1", 0.25, (53.4, 26.0), (53.4, 30.0), (53.7, 30.3), (59.75, 30.3
 track("+5V0", "L1", 0.25, (53.4, 30.0), (52.95, 30.45), (52.5, 30.45), (52.2, 30.75), (52.2, 31.9), (51.9, 32.2), (48.25, 32.2))  # pull-up R113
 
 # U103, +1V35. One ground via less at C131 keeps the +5V0 strip on L4 3 mm wide there
-buck(3, "+1V35", "PG_3V3", "PG_1V35", gnd=[v for v in VIAS_GND if v != (-2.8, -2.95)], vout_more=[(6.6, -3.75), (5.5, -3.75), (5.5, -5.1), (4.1, -5.1), (4.1, -3.75)])
+buck(3, "+1V35", "PG_3V3", "PG_1V35", pg_via=False, gnd=[v for v in VIAS_GND if v != (-2.8, -2.95)], vout_more=[(6.6, -3.75), (5.5, -3.75), (5.5, -5.1), (4.1, -5.1), (4.1, -3.75)])
 
 # pull-up R133 stands over the +1V35 shape, the nearest +3V3 on L4 is beside U201
 via("+3V3", (18.75, 27.55))

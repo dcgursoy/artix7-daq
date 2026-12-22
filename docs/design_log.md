@@ -442,3 +442,25 @@ The worst ball now sits 9.9 mV below the point where the feedback divider of U10
 Smaller corrections were the QSPI_DQ2 via, which was 0.001 mm too close to QSPI_CS_N, the short pair tracks at the DDR3L strobes and clock, which went from 0.16 to 0.125 mm, and two unused vias on PG_1V8 and PG_1V35, which are gone.
 
 The second DRC has no violation in any electrical rule, and every net is connected. What remains is 4110 silkscreen reports, because the designators are not placed yet, and 38 reports of touching courtyards, which come from the line width of the courtyard drawings. The offline clearance check still lists 33 spots that Altium accepts. Twenty seven are pours at rounded chip pads, which the offline model draws slightly too large. Six are at the vias of DDR_BA1 and DDR_A2 on the border of the FPGA and memory rooms, where Altium applies the 0.10 mm breakout spacing and the plane keeps 0.099 mm from the via pad.
+
+## Dec 22 2026, ground fills, stitching, courtyards and silkscreen, DRC at zero
+
+Stage 7.11 is done. The full DRC runs to the end with 0 violations on every rule. The board matches the copper files object for object.
+
+**Ground fills.** L1, L3 and L6 carry ground wherever nothing else needs the area, and 190 vias tie the fills to L2 and L5. The vias sit on a 5 mm grid, and 22 grid points had no free place. Five of the 190 are extra vias for fill pieces that no grid via reached. Under J701 the fills are open on L3 and L6 as well as on L1 and L2, so no ground lies behind the pin rows of the transformer.
+
+- Small ground pads join the fill on L1 and L6 with four spokes of 0.25 mm. The spokes keep the solder joint of a small part from cooling faster on its ground side. Altium ignores the scope InNamedPolygon in a connection rule, so the rule names the polygon with IsPolygon and Name.
+- The fills keep 0.20 mm from everything and 0.30 mm from the 50, 90 and 100 ohm lines, and this now holds inside the BGA rooms too. Before that rule the breakout spacing of 0.10 mm let the fill come to 0.099 mm of ADC and DDR3L lines, which would have lowered their impedance.
+
+**Courtyards.** Altium counts the width of a courtyard line, so 38 touching pairs were reported. The lines on the board now have the smallest width there is. The library footprints did not change. One pair remained, C303 and C344 below the FPGA, whose pads are 0.325 mm apart. DDR_DQ10 on one side and VREF_DDR on the other leave neither part a place to move to. Their two facing sides therefore keep 0.15 mm around the pads instead of 0.25 mm. IPC-7351 allows 0.10 mm for chip parts on a dense board.
+
+**Silkscreen.** JLCPCB prints lines from 0.15 mm and letters from 1.0 mm. The texts use Altium's sans serif stroke font with a 0.15 mm line and exactly 1.0 mm of printed height. Arial Narrow Bold would be a little narrower, but its thinnest bars are 0.128 mm at that height.
+
+- Altium's own placement tool left 417 of 429 designators with a problem. tools/pcb/silk/place.py collects every legal spot for each text and then solves for the best choice over all texts at once.
+- 270 designators are shown. Every IC, connector, inductor, diode, crystal, ferrite and switch is among them, and 11 of 13 test points. The other 159 are 157 resistors and capacitors and the test points TP102 and TP401, which show their rail names 5V and VTT instead. The assembly drawing will carry all 429.
+- Labels name the USB C supply of 5 V and 3 A, both inputs with their 1 Vpp full scale, the buttons, the LEDs, the rail of each test point and every pin of J301. The two lines below J301 follow its two pin rows. A number there is the HDR_IO number.
+- The rule for the gap between two texts went from Altium's default of 0.254 mm to 0.15 mm, the same as the thinnest line JLCPCB prints.
+
+The offline clearance check still lists 169 spots that Altium accepts. At 163 of them it draws a rounded pad with square corners, which costs up to 0.02 mm. The other six are the DDR_BA1 and DDR_A2 vias described in the entry before this one. The two PHY receive vias without a ground via beside them stay as accepted earlier.
+
+Altium crashed once during this work, with a fault inside its .NET runtime while it reloaded the board. The board had been saved and committed before, so nothing was lost.

@@ -218,7 +218,7 @@ def phy_power(d):
         for y in (30.6, 31.4, 32.6, 33.4):
             d.via(G, x, y, True)
     # under J701 nothing behind the pin rows, layout_plan.md section 5
-    for l in ("L1", "L2"):
+    for l in ("L1", "L2", "L3", "L6"):
         d.cutout(l, f"J701_{l}", [(83.7, 23.0), (99.4, 23.0), (99.4, 41.0), (83.7, 41.0)])
 
 

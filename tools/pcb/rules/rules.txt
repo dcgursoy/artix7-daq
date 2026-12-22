@@ -6,6 +6,7 @@ D|HoleToHoleClearance|h2h|All|All||0.25
 D|SolderMaskExpansion|mask|All|All||0.05
 D|MinimumSolderMaskSliver|sliver|All|All||0.1
 D|SilkToSolderMaskClearance|silkmask|All|All||0.15
+D|SilkToSilkClearance|silksilk|All|All||0.15
 D|PolygonConnect|polyconnect|All|All||0|0.25|0.25|4
 D|DiffPairsRouting|diffpair|All|All||0.099|0.2|1|0.099|0.2|5|0.099|0.2|1|0.099|0.2|5|0.099|0.2|1|0.099|0.2|5|0.099|0.2|1|0.099|0.2|5|0.099|0.2|1|0.099|0.2|5|0.099|0.2|1|0.099|0.2|5|25
 D|RoutingLayers|layers|All|All||1|0|1|0|0|1

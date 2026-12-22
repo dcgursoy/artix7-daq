@@ -4,7 +4,7 @@ import sys
 import boardlib as B
 from shapely.geometry import MultiPoint
 
-ACCEPTED = {("C303", "C344")}      # 0.325 mm between the pads. DDR_DQ10 and VREF_DDR leave no other place (design log, Dec 22)
+ACCEPTED = set()                    # pairs of designators that may overlap, none today
 rows = [l.rstrip("\n").split("|") for l in open(sys.argv[1] if len(sys.argv) > 1 else B.DUMP, encoding="utf-8")]
 side = {r[3]: r[1] for r in rows if r[0] == "comp"}
 pts = {}

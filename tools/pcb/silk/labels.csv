@@ -1,0 +1,29 @@
+text,size,anchor,place,note
+USB-C 5V 3A,1.0,J101,near,power_tree.md asks for this note
+JTAG,1.0,J202,near,
+CH1 1VPP,1.0,J501,near,full scale 1 Vpp (05_ADC_AFE.md)
+CH2 1VPP,1.0,J502,near,full scale 1 Vpp (05_ADC_AFE.md)
+GBE,1.5,J701,near,
+PROG,1.0,SW201,near,PROGRAM_B
+RESET,1.0,SW301,near,SW_RST_N
+USER,1.0,SW302,near,SW_USER_N
+DONE,1.0,D201,left,
+LED0,1.0,D301,left,
+LED1,1.0,D302,left,
+LED2,1.0,D303,left,
+LED3,1.0,D304,left,
+VBUS,1.0,TP101,near,
+5V,1.0,TP102,near,+5V0. 5V0 does not fit
+1V0,1.0,TP103,near,
+1V8,1.0,TP104,near,
+3V3,1.0,TP105,near,
+1V35,1.0,TP106,near,
+AVDD,1.0,TP107,near,+1V8_AVDD
+DRVDD,1.0,TP108,near,+1V8_DRVDD
+ANA,1.0,TP109,near,+3V3_ANA
+2V5,1.0,TP110,near,
+GND,1.0,TP111,near,
+VTT,1.0,TP401,near,
+VREF,1.0,TP402,near,
+ARTIX-7 DAQ,2.5,,at 11 86,title
+REV A  2026,1.5,,at 11 82.5,title

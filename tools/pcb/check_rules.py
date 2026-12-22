@@ -82,7 +82,7 @@ def read_dump(path):
 
 # ------------------------------------------------------------------------------------------------ the saved file
 KINDS = {"Clearance": "clearance", "Width": "width", "RoutingVias": "via", "HoleSize": "hole", "HoleToHoleClearance": "h2h",
-         "SolderMaskExpansion": "mask", "MinimumSolderMaskSliver": "sliver", "SilkToSolderMaskClearance": "silkmask",
+         "SolderMaskExpansion": "mask", "MinimumSolderMaskSliver": "sliver", "SilkToSolderMaskClearance": "silkmask", "SilkToSilkClearance": "silksilk",
          "PolygonConnect": "polyconnect", "DiffPairsRouting": "diffpair", "RoutingLayers": "layers",
          "BoardOutlineClearance": "outline", "MinimumAnnularRing": "annular", "MatchedLengths": "matched",
          "Length": "length", "ComponentClearance": "component", "ConfinementConstraint": "room", "RoomDefinition": "room"}
@@ -137,7 +137,7 @@ def file_values(kind, r, origin):
     keys = {"clearance": ("GAP",), "h2h": ("GAP",), "outline": ("GENERICCLEARANCE",), "mask": ("EXPANSION",),
             "via": ("MINHOLEWIDTH", "HOLEWIDTH", "MAXHOLEWIDTH", "MINWIDTH", "WIDTH", "MAXWIDTH"),
             "hole": ("MINLIMIT", "MAXLIMIT"), "length": ("MINLIMIT", "MAXLIMIT"), "sliver": ("MINSOLDERMASKWIDTH",),
-            "silkmask": ("MINSILKSCREENTOMASKGAP",), "annular": ("MINIMUMRING",), "component": ("GAP", "VERTICALGAP")}[kind]
+            "silkmask": ("MINSILKSCREENTOMASKGAP",), "silksilk": ("SILKTOSILKCLEARANCE",), "annular": ("MINIMUMRING",), "component": ("GAP", "VERTICALGAP")}[kind]
     return [mil(r, k) for k in keys]
 
 

@@ -75,6 +75,7 @@ begin
     if Kind = 'mask' then Q.Expansion := Num(6);
     if Kind = 'sliver' then Q.MinSolderMaskSliver := Num(6);
     if Kind = 'silkmask' then Q.SilkToMaskGap := Num(6);
+    if Kind = 'silksilk' then Q.SilkToSilkClearance := Num(6);
     if Kind = 'annular' then Q.Minimum := Num(6);
     if Kind = 'polyconnect' then
     begin

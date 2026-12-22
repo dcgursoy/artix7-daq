@@ -34,6 +34,7 @@ begin
     if RK = eRule_SolderMaskExpansion then Result := 'mask';
     if RK = eRule_MinimumSolderMaskSliver then Result := 'sliver';
     if RK = eRule_SilkToSolderMaskClearance then Result := 'silkmask';
+    if RK = eRule_SilkToSilkClearance then Result := 'silksilk';
     if RK = eRule_PolygonConnectStyle then Result := 'polyconnect';
     if RK = eRule_DifferentialPairsRouting then Result := 'diffpair';
     if RK = eRule_RoutingLayers then Result := 'layers';
@@ -72,6 +73,7 @@ begin
     if K = 'mask' then V := Bar(Q.Expansion);
     if K = 'sliver' then V := Bar(Q.MinSolderMaskSliver);
     if K = 'silkmask' then V := Bar(Q.SilkToMaskGap);
+    if K = 'silksilk' then V := Bar(Q.SilkToSilkClearance);
     if K = 'annular' then V := Bar(Q.Minimum);
     if K = 'polyconnect' then
     begin

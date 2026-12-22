@@ -64,3 +64,11 @@ each decoupling capacitor pad pair at least. Ground via within 1.27 mm of every 
 
 A block may use another block's area only on a layer the owner leaves free, and lists that in its report. Outside its own
 area a block keeps to short, straight crossings.
+
+## After the copper
+
+Three steps finish the board once the copper is drawn. All of them can run again at any time.
+
+1. Paste `tools/pcb/finish_courtyards.pas`. It thins the courtyard lines on the board, so that touching parts are not reported.
+2. Run `python tools/pcb/silk/strings.py`, paste `tools/pcb/silk/measure.pas`, then run `tools/pcb/silk/place.py`. The labels for people stand in `tools/pcb/silk/labels.csv`. `tools/pcb/silk/draw.py` makes a picture.
+3. Paste `tools/pcb/silk/apply_silk.pas`. It moves the designators, hides those without a clear spot and writes the labels.

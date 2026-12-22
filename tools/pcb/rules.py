@@ -333,6 +333,7 @@ DEFAULTS = [
     ("SolderMaskExpansion", "mask", {"expansion": 0.05}),           # GaN and docs/part_verification/phase3/A_power.md
     ("MinimumSolderMaskSliver", "sliver", {"gap": 0.10}),           # PLAN 5
     ("SilkToSolderMaskClearance", "silkmask", {"gap": 0.15}),       # F1, pad to legend
+    ("SilkToSilkClearance", "silksilk", {"gap": 0.15}),             # as wide as the thinnest legend line JLCPCB prints, PLAN 5
     ("PolygonConnect", "polyconnect", {"style": "relief", "conductor": 0.25, "gap": 0.25, "entries": 4}),  # GaN
     # the eight analog filter pairs have no impedance (diff_pairs.csv), so this only keeps them drawable. OWN
     ("DiffPairsRouting", "diffpair", {"layers": {l: (MIN, 0.20, 1.0, MIN, 0.20, 5.0) for l in LAYERS}, "uncoupled": 25.0}),
@@ -521,7 +522,7 @@ def flat(kind, v):
     if kind == "polyconnect":
         return [1, 0, 0, 0] if v["style"] == "direct" else [0, v["conductor"], v["gap"], v["entries"]]
     return [v[k] for k in {"clearance": ("gap",), "hole": ("min", "max"), "h2h": ("gap",), "mask": ("expansion",),
-                           "sliver": ("gap",), "silkmask": ("gap",), "component": ("gap", "vgap"), "annular": ("min",),
+                           "sliver": ("gap",), "silkmask": ("gap",), "silksilk": ("gap",), "component": ("gap", "vgap"), "annular": ("min",),
                            "outline": ("gap",), "matched": ("tol", "halves"), "length": ("min", "max")}[kind]]
 
 
