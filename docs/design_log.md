@@ -464,3 +464,27 @@ Stage 7.11 is done. The full DRC runs to the end with 0 violations on every rule
 The offline clearance check still lists 169 spots that Altium accepts. At 163 of them it draws a rounded pad with square corners, which costs up to 0.02 mm. The other six are the DDR_BA1 and DDR_A2 vias described in the entry before this one. The two PHY receive vias without a ground via beside them stay as accepted earlier.
 
 Altium crashed once during this work, with a fault inside its .NET runtime while it reloaded the board. The board had been saved and committed before, so nothing was lost.
+
+## Dec 22 2026, release files for Rev A
+
+Stage 7.12 is done as far as it can go without JLCPCB. The folder release/RevA holds the Gerber and drill files, ODB++, parts list, placement file, schematics, assembly drawing, fabrication notes and a README with the order steps. The files still have to be uploaded and ordered.
+
+**State of the design.** The full DRC has 0 violations. ERC has no error and the same 152 warnings as before, which come from pin types. The netlist of the schematic and the board agree, and every document is saved.
+
+**Comparison of the files with the board.** tools/release/check_fab.py reads the finished Gerber and drill files and compares them with the board, because an output job can leave something out without a message. All six copper layers, 1629 holes, 1690 mask openings, the paste and the outline agree. The script also looks for copper that the mask leaves open without a pad. I tested that with a false opening, and two of its checks reported it.
+
+**Changes to the board.**
+
+- The outline is now also drawn on Mechanical 1, because the Gerber job needs a layer to take it from.
+- The 13 test pads no longer get solder paste. A new rule for the paste layer does this, since the pads stay bare.
+- U301 and U401 now have a white dot at ball A1. The script that made the footprints sets its dot beside a pad named 1, and a BGA has none, so the two most expensive placements had no mark. The dots are drawn on the board and the library footprints did not change.
+
+**Changes to the sheets.** The title blocks now show title, number, revision, sheet number and author. The name D. Gursoy is taken from the GaN project.
+
+**Vias.** All vias should be ordered filled and capped. 73 of them sit in solder pads, mostly under the regulators, amplifiers, ADC and PHY, and would draw solder away if they stayed open. JLCPCB lists the fill as the default for 6 layers.
+
+**Parts list.** 414 of 429 parts are fitted, in 97 lines, and 13 of them sit on the bottom. C419 and R607 stay empty and the 13 test points are bare pads. The script checks that the schematic, the placement file and the board name the same parts with the same footprint, side and rotation. Two parts are short. JLCPCB had 3 of the ADS4245IRGCR and none of the TVS2200DRVR.
+
+**LED polarity.** The footprint has the cathode on pad 1, as on the Würth part it was drawn for. The KENTO data sheet numbers the cathode pin 2. The board is wired correctly, because pad 1 goes to ground, but a machine that follows pin numbers would place the LEDs backwards. The README and the assembly drawing therefore ask to go by the cathode mark.
+
+**Still open before an order.** Pin 1 of J301 needs a look at a real header, because BOOMELE numbers no pins. JLCPCB has to confirm the price and the thickness tolerance of 3313F, the placement of the connectors at the board edges and the soldering of the two bottom legs of the SMA jacks. The AMD Power Estimator run for +1V0 is also still open.

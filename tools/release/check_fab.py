@@ -173,6 +173,10 @@ def copper(a):
         for p in pieces(d.buffer(-THIN)):
             c = p.representative_point()
             out.append((p.area, f"{name} at {c.x:.3f},{c.y:.3f}, core {p.area:.4f} mm2"))
+    if ext in ("GTL", "GBL"):                    # the mask may show pads and nothing else, above all in the rings of the fiducials
+        mask = Gerber(Path(fab) / f"{STEM}.{ext[:2]}S").image()
+        bare = gb.intersection(mask).difference(unary_union([p.geom for p in bd.pads if layer in p.layers]).buffer(0.06))
+        out += [(p.area, f"open copper without a pad at {p.centroid.x:.3f},{p.centroid.y:.3f}, {p.area:.4f} mm2") for p in pieces(bare.buffer(-THIN))]
     return ext, layer, gb.area, own.area, loose, sorted(out, reverse=True)
 
 
@@ -218,6 +222,7 @@ def main():
     with cf.ProcessPoolExecutor(6) as ex:
         jobs = ex.map(copper, [(e, l, str(fab), dump) for e, l in COPPER.items()])
         gs = {e: Gerber(fab / f"{STEM}.{e}") for e in ("GTS", "GBS", "GTP", "GBP", "GTO", "GBO", "GM1")}
+        line("polarity", "only the copper files erase", [f"{e} erases a shape" for e, g in gs.items() if not all(d for d, _ in g.items)])
         for ext, layer, a, b, n, d in jobs:
             line(f"copper {ext}", f"{layer}, {a:.1f} mm2 in the Gerber, {b:.1f} mm2 on the board" + (f", {n} lands without a connection left out" if n else ""), [t for _, t in d])
 
