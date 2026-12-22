@@ -82,7 +82,7 @@ def read_dump(path):
 
 # ------------------------------------------------------------------------------------------------ the saved file
 KINDS = {"Clearance": "clearance", "Width": "width", "RoutingVias": "via", "HoleSize": "hole", "HoleToHoleClearance": "h2h",
-         "SolderMaskExpansion": "mask", "MinimumSolderMaskSliver": "sliver", "SilkToSolderMaskClearance": "silkmask", "SilkToSilkClearance": "silksilk",
+         "SolderMaskExpansion": "mask", "PasteMaskExpansion": "paste", "MinimumSolderMaskSliver": "sliver", "SilkToSolderMaskClearance": "silkmask", "SilkToSilkClearance": "silksilk",
          "PolygonConnect": "polyconnect", "DiffPairsRouting": "diffpair", "RoutingLayers": "layers",
          "BoardOutlineClearance": "outline", "MinimumAnnularRing": "annular", "MatchedLengths": "matched",
          "Length": "length", "ComponentClearance": "component", "ConfinementConstraint": "room", "RoomDefinition": "room"}
@@ -134,7 +134,7 @@ def file_values(kind, r, origin):
         if None in v:
             return v
         return [min(v[0], v[2]) - origin[0], min(v[1], v[3]) - origin[1], max(v[0], v[2]) - origin[0], max(v[1], v[3]) - origin[1]]
-    keys = {"clearance": ("GAP",), "h2h": ("GAP",), "outline": ("GENERICCLEARANCE",), "mask": ("EXPANSION",),
+    keys = {"clearance": ("GAP",), "h2h": ("GAP",), "outline": ("GENERICCLEARANCE",), "mask": ("EXPANSION",), "paste": ("EXPANSION",),
             "via": ("MINHOLEWIDTH", "HOLEWIDTH", "MAXHOLEWIDTH", "MINWIDTH", "WIDTH", "MAXWIDTH"),
             "hole": ("MINLIMIT", "MAXLIMIT"), "length": ("MINLIMIT", "MAXLIMIT"), "sliver": ("MINSOLDERMASKWIDTH",),
             "silkmask": ("MINSILKSCREENTOMASKGAP",), "silksilk": ("SILKTOSILKCLEARANCE",), "annular": ("MINIMUMRING",), "component": ("GAP", "VERTICALGAP")}[kind]

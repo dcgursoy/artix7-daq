@@ -32,6 +32,7 @@ begin
     if RK = eRule_MaxMinHoleSize then Result := 'hole';
     if RK = eRule_HoleToHoleClearance then Result := 'h2h';
     if RK = eRule_SolderMaskExpansion then Result := 'mask';
+    if RK = eRule_PasteMaskExpansion then Result := 'paste';
     if RK = eRule_MinimumSolderMaskSliver then Result := 'sliver';
     if RK = eRule_SilkToSolderMaskClearance then Result := 'silkmask';
     if RK = eRule_SilkToSilkClearance then Result := 'silksilk';
@@ -70,7 +71,7 @@ begin
     if K = 'via' then
         V := Bar(Q.MinHoleWidth) + Bar(Q.PreferedHoleWidth) + Bar(Q.MaxHoleWidth) + Bar(Q.MinWidth) + Bar(Q.PreferedWidth) + Bar(Q.MaxWidth);
     if (K = 'hole') or (K = 'length') then V := Bar(Q.MinLimit) + Bar(Q.MaxLimit);
-    if K = 'mask' then V := Bar(Q.Expansion);
+    if (K = 'mask') or (K = 'paste') then V := Bar(Q.Expansion);
     if K = 'sliver' then V := Bar(Q.MinSolderMaskSliver);
     if K = 'silkmask' then V := Bar(Q.SilkToMaskGap);
     if K = 'silksilk' then V := Bar(Q.SilkToSilkClearance);

@@ -59,6 +59,7 @@ R|ADQ_Ring_PTH|annular|IsPad And (HoleSize > 0)|All|F1 asks 0.15 at 1 oz, J101 h
 R|ADQ_Mask_045um|mask|IsPad And (HasFootprint('FTDI_LQFP64_10X10_P050') Or HasFootprint('HRO_TYPE-C-31-M-12_USBC16') Or HasFootprint('TI_DGK0008A_VSSOP8') Or HasFootprint('TI_DRL0005A_SOT5X3') Or HasFootprint('TI_RPW0010A_VQFNHR10'))|All|Pad gap down to 0.200, the web stays 0.10 (PLAN 5)|0.045
 R|ADQ_Mask_025um|mask|IsPad And (HasFootprint('REALTEK_QFN40_5X5_P040'))|All|Pad gap down to 0.177, the web stays 0.10 (PLAN 5)|0.025
 R|ADQ_Mask_ViaTent|mask|IsVia|All|All vias tented (GaN D-068), OWN|-0.508
+R|ADQ_Paste_TP|paste|IsPad And HasFootprint('TP_SMD_1R0')|All|No solder paste on the bare test pads, OWN|-0.51
 R|ADQ_Poly_SMD|polyconnect|IsPad And (HoleSize = 0)|All|SMD pads join the small power and ground areas directly, relief spokes did not fit there (DRC of Dec 22), OWN|1|0|0|0
 R|ADQ_Poly_Fill|polyconnect|IsPad And (HoleSize = 0)|IsPolygon And ((Name = 'L1_GND') Or (Name = 'L6_GND'))|Small pads in the large ground fills keep spokes for soldering, OWN|0|0.25|0.25|4
 R|ADQ_Poly_Solid|polyconnect|IsPad And ((InComponent('U100') Or InComponent('U101') Or InComponent('U102') Or InComponent('U103') Or InComponent('U104') Or InComponent('L101') Or InComponent('L102') Or InComponent('L103') Or InComponent('L104') Or InComponent('L701')) Or (Name = 'U402-11') Or (Name = 'U501-65') Or (Name = 'U502-17') Or (Name = 'U503-17') Or (Name = 'U701-41'))|All|Converter, inductor and thermal pads, OWN|1|0|0|0

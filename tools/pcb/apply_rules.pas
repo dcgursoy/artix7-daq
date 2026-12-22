@@ -35,6 +35,7 @@ begin
     if Kind = 'width' then Result := eRule_MaxMinWidth;
     if Kind = 'via' then Result := eRule_RoutingViaStyle;
     if Kind = 'mask' then Result := eRule_SolderMaskExpansion;
+    if Kind = 'paste' then Result := eRule_PasteMaskExpansion;
     if Kind = 'polyconnect' then Result := eRule_PolygonConnectStyle;
     if Kind = 'diffpair' then Result := eRule_DifferentialPairsRouting;
     if Kind = 'layers' then Result := eRule_RoutingLayers;
@@ -72,7 +73,7 @@ begin
         Q.MinLimit := Num(6);
         Q.MaxLimit := Num(7);
     end;
-    if Kind = 'mask' then Q.Expansion := Num(6);
+    if (Kind = 'mask') or (Kind = 'paste') then Q.Expansion := Num(6);
     if Kind = 'sliver' then Q.MinSolderMaskSliver := Num(6);
     if Kind = 'silkmask' then Q.SilkToMaskGap := Num(6);
     if Kind = 'silksilk' then Q.SilkToSilkClearance := Num(6);

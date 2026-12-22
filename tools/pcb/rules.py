@@ -456,6 +456,7 @@ RULES = [
     # ------------------------------------------------------------ mask
     *mask_rules(),
     ("ADQ_Mask_ViaTent", "mask", "IsVia", "All", {"expansion": -0.508}, "All vias tented (GaN D-068), OWN"),
+    ("ADQ_Paste_TP", "paste", "IsPad And HasFootprint('TP_SMD_1R0')", "All", {"expansion": -0.51}, "No solder paste on the bare test pads, OWN"),
     # ------------------------------------------------------------ polygon connection
     # the last rule of a kind wins, so SMD pads in general come first, then the fills, then the pads that must stay solid even there
     ("ADQ_Poly_SMD", "polyconnect", "IsPad And (HoleSize = 0)", "All", {"style": "direct"},
@@ -521,7 +522,7 @@ def flat(kind, v):
         return [0 if l in v["off"] else 1 for l in LAYERS]
     if kind == "polyconnect":
         return [1, 0, 0, 0] if v["style"] == "direct" else [0, v["conductor"], v["gap"], v["entries"]]
-    return [v[k] for k in {"clearance": ("gap",), "hole": ("min", "max"), "h2h": ("gap",), "mask": ("expansion",),
+    return [v[k] for k in {"clearance": ("gap",), "hole": ("min", "max"), "h2h": ("gap",), "mask": ("expansion",), "paste": ("expansion",),
                            "sliver": ("gap",), "silkmask": ("gap",), "silksilk": ("gap",), "component": ("gap", "vgap"), "annular": ("min",),
                            "outline": ("gap",), "matched": ("tol", "halves"), "length": ("min", "max")}[kind]]
 
