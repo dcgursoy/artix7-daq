@@ -453,6 +453,8 @@ RULES = [
     # ------------------------------------------------------------ polygon connection
     ("ADQ_Poly_Solid", "polyconnect", f"IsPad And ({' Or '.join([comps(*SOLID_PARTS)] + [f'(Name = {chr(39)}{p}{chr(39)})' for p in THERMAL_PADS])})",
      "All", {"style": "direct"}, "Converter, inductor and thermal pads, OWN"),
+    ("ADQ_Poly_SMD", "polyconnect", "IsPad And (HoleSize = 0)", "All", {"style": "direct"},
+     "SMD pads join the small power and ground areas directly, relief spokes did not fit there (DRC of Dec 22), OWN"),
     ("ADQ_Poly_Hole", "polyconnect", "IsPad And (HoleSize > 0)", "All", {"style": "relief", "conductor": 0.25, "gap": 0.25, "entries": 4},
      "Through hole pads need the relief for soldering"),
     ("ADQ_Poly_Via", "polyconnect", "IsVia", "All", {"style": "direct"}, "Vias join a pour directly"),

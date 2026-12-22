@@ -706,10 +706,10 @@ track|L1|QSPI_DQ2||ethernet|61|44|63.1|44|0.16|||||
 track|L1|QSPI_DQ2||ethernet|63.1|44|63.55|43.55|0.16|||||
 track|L1|QSPI_DQ2||ethernet|63.55|43.55|63.55|41.75|0.16|||||
 track|L1|QSPI_DQ2||ethernet|63.55|41.75|63.78|41.52|0.16|||||
-track|L1|QSPI_DQ2||ethernet|63.78|41.52|67.16|41.52|0.16|||||
-track|L1|QSPI_DQ2||ethernet|67.16|41.52|67.6|41.08|0.16|||||
-track|L6|QSPI_DQ2||ethernet|67.6|41.08|67.6|41.2|0.16|||||
-track|L6|QSPI_DQ2||ethernet|67.6|41.2|68|41.6|0.16|||||
+track|L1|QSPI_DQ2||ethernet|63.78|41.52|67.14|41.52|0.16|||||
+track|L1|QSPI_DQ2||ethernet|67.14|41.52|67.59|41.07|0.16|||||
+track|L6|QSPI_DQ2||ethernet|67.59|41.07|67.59|41.19|0.16|||||
+track|L6|QSPI_DQ2||ethernet|67.59|41.19|68|41.6|0.16|||||
 track|L6|QSPI_DQ2||ethernet|68|41.6|69.15|41.6|0.16|||||
 track|L6|QSPI_DQ2||ethernet|69.15|41.6|70.52|42.97|0.16|||||
 track|L6|QSPI_DQ2||ethernet|70.52|42.97|76|42.97|0.16|||||
@@ -987,7 +987,7 @@ via|L1-L6|QSPI_DQ3||ethernet|62|44.55|||0.45|||0.2||
 via|L1-L6|QSPI_DQ3||ethernet|71.85|47.365|||0.45|||0.2||
 via|L1-L6|QSPI_DQ1||ethernet|60|45|||0.45|||0.2||
 via|L1-L6|QSPI_DQ1||ethernet|75.9|47.365|||0.45|||0.2||
-via|L1-L6|QSPI_DQ2||ethernet|67.6|41.08|||0.45|||0.2||
+via|L1-L6|QSPI_DQ2||ethernet|67.59|41.07|||0.45|||0.2||
 via|L1-L6|QSPI_DQ2||ethernet|76.5|48.635|||0.45|||0.2||
 via|L1-L6|QSPI_CS_N||ethernet|58|43|||0.45|||0.2||
 via|L1-L6|QSPI_CS_N||ethernet|64.15|42.3|||0.45|||0.2||

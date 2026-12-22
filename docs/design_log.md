@@ -415,10 +415,30 @@ The DDR3L, ADC, analog, power, USB and Ethernet blocks are routed and accepted. 
 
 Two layer changes of the PHY receive lines, PHY_RXD3 at (68.85, 33.50) and PHY_RXD2 at (69.00, 34.90), keep no ground via within 1.27 mm. U701's pins, its +1V0_PHY via and R719 to R721 leave no room, and making room would move resistors more than 2 mm. Both go from L1 to L3, and both layers use L2 as their reference, so the return current passes from one side of L2 to the other through the opening around the via and needs no stitching via. The +1V8 neck on L4 east of U301 was widened from 0.95 to 1.05 mm, which is as far as the 0.15 mm gap to +3V3 below allows.
 
-The +1V0 path on L4 from the converter to U301 measures 2.95 mm at its narrowest, where the plan asks 3.1 mm. Two lines of ball vias of U301 bound it, and M9 and R9 have no other place. The +1V0 area on L6 carries current in parallel, so the drop stays near the 3.6 mV calculated by the power block, against about 28 mV of margin. The value is accepted. To close the last six short nets the slow router may run ball escapes on L6 inside the room of U301 as long as +1V0 keeps 2.95 mm and one piece, VTT_SNS may come to 0.25 mm of DDR3L lines for at most 5 mm because it carries a DC sense voltage, and five pull and series resistors of U301 may move up to 4 mm.
+The +1V0 path on L4 from the converter to U301 measures 2.95 mm at its narrowest, where the plan asks 3.1 mm. Two lines of ball vias of U301 bound it, and M9 and R9 have no other place. The +1V0 area on L6 carries current in parallel, so the neck was accepted. (Corrected on Dec 22. This entry first gave a drop of 3.6 mV with 28 mV of margin. The solved drop was 13.5 mV, see the entry on the first full DRC.) To close the last six short nets the slow router may run ball escapes on L6 inside the room of U301 as long as +1V0 keeps 2.95 mm and one piece, VTT_SNS may come to 0.25 mm of DDR3L lines for at most 5 mm because it carries a DC sense voltage, and five pull and series resistors of U301 may move up to 4 mm.
 
 ## Dec 22 2026, all 59 slow nets closed
 
 The slow router closed the last net, BTN_RST_N, by letting ground ball N15 share the via of its neighbour. That freed the place at (60, 40.75) for the via of ball N14. The full set of offline checks then found one new fault. EXP_IO2 crossed the +5V0 strip on L1 and had a via in the +5V0 channel on L4, which left 1.39 mm for the current of U102 and U104 where 1.5 mm is planned. The router now keeps foreign vias and L1 tracks out of that channel, and EXP_IO2 was routed again alone through the free area east of it.
 
 All 309 nets are now in one piece, with no short and no spacing fault. The only open points are the three accepted ones, the two PHY receive vias without a ground via beside them and the 2.95 mm neck of +1V0. The via of QSPI_CS_N that lay too far from ground in the earlier run moved, so it needs no exception.
+
+## Dec 22 2026, first full DRC with all copper on the board
+
+All ten copper files are drawn in Altium. The first full DRC found no short, but it did find 19 pads and one supply feed that were not connected. The offline checks had missed them for two reasons, and both are fixed.
+
+- Altium joins SMD pads to a pour with four thin spokes, and in the small power areas these spokes often did not fit. SMD pads now join pours directly. Through hole pads keep the spokes for soldering. The ground fills on L1 and L6 are not on the board yet, and their small pads get spokes again when they are added.
+- The +1V8 feed on L6 was only 0.15 mm wide between two vias at (65.1, 31.85) and (65.95, 31.8), and Altium removes copper that narrow. planes.py reported 1.52 mm there because it fills the holes around foreign vias. The feed now bulges 0.95 mm to the west at that spot.
+
+A new check, tools/pcb/checks/drop.py, solves the voltage drop of 13 supply nets on the copper that was really poured. It showed that the 3.6 mV given earlier for +1V0 was wrong. The real drop to the worst ball was 13.5 mV at 1.5 A. The rail may lose 11.4 mV, because 31.4 mV remain to the lower edge of the FPGA window and UG483 expects up to 20 mV of ripple. Four changes brought it down.
+
+- The border between +1V0 and +1V35 on L4 moved 1.1 mm west under the FPGA.
+- The +3V3 link of ball L6 moved from L6 to L3, because it cut the +1V0 area on L6.
+- The +1V0 tracks between the balls went from 0.2 to 0.3 mm.
+- Two more +1V0 vias were added at (56.7, 50) and (52.9, 50).
+
+The worst ball now sits 9.9 mV below the point where the feedback divider of U101 takes its voltage, and the ground return adds 1.3 mV. That is 11.2 mV at 20 °C, just inside the limit. Copper at 70 °C has about 20 percent more resistance, which gives 13.4 mV and leaves 18 mV for ripple, a little less than UG483 assumes. I accept this because 1.5 A is our own upper estimate. The AMD Power Estimator run that is still open will show the real current, and at 1.25 A the hot case fits as well. Moving the feedback tap closer to the FPGA would gain about 2 mV more, but R111 is closed in on L1, so it would need new places for the parts around U101.
+
+Smaller corrections were the QSPI_DQ2 via, which was 0.001 mm too close to QSPI_CS_N, the short pair tracks at the DDR3L strobes and clock, which went from 0.16 to 0.125 mm, and two unused vias on PG_1V8 and PG_1V35, which are gone.
+
+The second DRC has no violation in any electrical rule, and every net is connected. What remains is 4110 silkscreen reports, because the designators are not placed yet, and 38 reports of touching courtyards, which come from the line width of the courtyard drawings. The offline clearance check still lists 33 spots that Altium accepts. Twenty seven are pours at rounded chip pads, which the offline model draws slightly too large. Six are at the vias of DDR_BA1 and DDR_A2 on the border of the FPGA and memory rooms, where Altium applies the 0.10 mm breakout spacing and the plane keeps 0.099 mm from the via pad.

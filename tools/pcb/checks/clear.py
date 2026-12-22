@@ -15,7 +15,7 @@ import boardlib as B, gaps, merge
 from boardlib import collections, math, np, shapely, Point
 from vias import THERMAL
 
-TOL = 0.0015                      # mm. Altium rounds to 0.1 um, the rules already leave 0.001 for exact fits
+TOL = 0.0008                      # mm. Altium rounds to 0.1 um, the rules already leave 0.001 for exact fits
 MASK = 0.05                       # solder mask opening beyond a pad. A hole nearer than this lets solder in
 PLANES = {"L2", "L5"}
 

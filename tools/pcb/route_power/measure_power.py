@@ -29,9 +29,11 @@ def copper(bd, net, layer):
     return unary_union(g)
 
 
-def drop(bd, net, source, loads, extra=(), layers=("L1", "L3", "L4", "L6")):
-    """volts lost to each load. source: pins held at 0 V, loads: {pin: A}, extra: virtual vias (x, y, hole)"""
+def drop(bd, net, source, loads, extra=(), layers=("L1", "L3", "L4", "L6"), window=None):
+    """volts lost to each load. source: pins held at 0 V, loads: {pin: A}, extra: virtual vias (x, y, hole), window: only this box"""
     cu = {l: copper(bd, net, l) for l in layers}
+    if window:
+        cu = {l: g.intersection(shapely.box(*window)) for l, g in cu.items()}
     for x, y, h in extra:
         for l in layers:
             cu[l] = cu[l].union(Point(x, y).buffer(0.225))
@@ -160,4 +162,5 @@ def main():
                 print(net, what, "not joined")
 
 
-main()
+if __name__ == "__main__":
+    main()

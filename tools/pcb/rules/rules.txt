@@ -57,6 +57,7 @@ R|ADQ_Mask_045um|mask|IsPad And (HasFootprint('FTDI_LQFP64_10X10_P050') Or HasFo
 R|ADQ_Mask_025um|mask|IsPad And (HasFootprint('REALTEK_QFN40_5X5_P040'))|All|Pad gap down to 0.177, the web stays 0.10 (PLAN 5)|0.025
 R|ADQ_Mask_ViaTent|mask|IsVia|All|All vias tented (GaN D-068), OWN|-0.508
 R|ADQ_Poly_Solid|polyconnect|IsPad And ((InComponent('U100') Or InComponent('U101') Or InComponent('U102') Or InComponent('U103') Or InComponent('U104') Or InComponent('L101') Or InComponent('L102') Or InComponent('L103') Or InComponent('L104') Or InComponent('L701')) Or (Name = 'U402-11') Or (Name = 'U501-65') Or (Name = 'U502-17') Or (Name = 'U503-17') Or (Name = 'U701-41'))|All|Converter, inductor and thermal pads, OWN|1|0|0|0
+R|ADQ_Poly_SMD|polyconnect|IsPad And (HoleSize = 0)|All|SMD pads join the small power and ground areas directly, relief spokes did not fit there (DRC of Dec 22), OWN|1|0|0|0
 R|ADQ_Poly_Hole|polyconnect|IsPad And (HoleSize > 0)|All|Through hole pads need the relief for soldering|0|0.25|0.25|4
 R|ADQ_Poly_Via|polyconnect|IsVia|All|Vias join a pour directly|1|0|0|0
 R|ADQ_DP_100|diffpair|(InDifferentialPairClass('DP_DDR_DIFF') Or InDifferentialPairClass('DP_ADC_LVDS') Or InDifferentialPairClass('DP_CLK_DIFF'))|All|100 ohm pairs, PLAN 2|0.099|0.125|0.13|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.135|0.14|0.099|0.2|0.21|0.099|0.125|0.13|0.099|0.2|0.21|12
