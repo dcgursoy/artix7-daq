@@ -1,9 +1,9 @@
 # Artix-7 DAQ, Rev A
 
-A two channel data acquisition board built around an Artix-7 FPGA. It samples both inputs at
-125 MSPS with 14 bits, keeps the capture in DDR3L memory and sends it to a computer over gigabit
-Ethernet. I designed it in Altium Designer, from the part choice to a release that a fab and an
-assembler can order from.
+This is a two channel data acquisition board I designed around an Artix-7 FPGA. It is meant to
+sample both inputs at 125 MSPS with 14 bits, keep the capture in DDR3L memory and send it to a
+computer over gigabit Ethernet. I did the whole design in Altium Designer, from picking the parts to
+a release that a fab and an assembler can order from.
 
 ![Rev A in Altium's 3D view, top side](docs/figures/board_3d.webp)
 
@@ -19,19 +19,20 @@ assembler can order from.
 
 ## Status
 
-The Rev A design is finished. It has not been built or measured yet, so every performance figure
-here is a design target, a calculation or a simulation. There is no FPGA code yet.
+Rev A is designed but not built, and I have not measured anything yet. The performance figures here
+are design targets, calculations or simulation results. I have not written any FPGA code for it
+either.
 
-- The full design rule check in Altium reports 0 violations, and the schematic and the board match.
-- AMD's memory generator accepts the DDR3L pinout, and all 132 user pins place in Vivado.
+- Altium's full design rule check finds 0 violations, and the board matches the schematic.
+- AMD's memory generator accepts the DDR3L pinout, and Vivado places all 132 user pins.
 - I simulated the memory and Ethernet transmit lines on the finished layout with the driver models
-  that Vivado exports for this FPGA. Every memory line passes. The Ethernet lines overshot at first,
-  so I added a 49.9 Ω resistor to each of the six lines.
-- The thinnest margin is the Ethernet timing. The slowest case leaves 46 ps of setup time and 26 ps
-  of hold time, before the skew between the FPGA's outputs is taken off.
+  that Vivado exports for this FPGA. The memory lines all pass. The Ethernet lines overshot, so I
+  added a 49.9 Ω resistor to each of the six.
+- Ethernet timing is where the margin is thinnest. The slowest case has 46 ps of setup time and 26 ps
+  of hold time left, and the skew between the FPGA's outputs still comes off that.
 
-The release files are in [`release/RevA`](release/RevA/README.md). Its README lists what still has to
-be checked before an order.
+The files to order from are in [`release/RevA`](release/RevA/README.md). The README there also lists
+what I still have to check before an order.
 
 ![Ethernet transmit lines without and with the 49.9 Ω resistors, simulated](docs/figures/ethernet_simulation.webp)
 
@@ -41,7 +42,7 @@ be checked before an order.
 |---|---|
 | `Artix7_DAQ.PrjPcb` with the `.SchDoc`, `.PcbDoc` and library files | The Altium project |
 | [`docs/Artix7_DAQ_Architecture.md`](docs/Artix7_DAQ_Architecture.md) | The architecture, the main parts and the pin and bank plan |
-| [`docs/design_log.md`](docs/design_log.md) | Every decision with its reason and the datasheet section behind it |
+| [`docs/design_log.md`](docs/design_log.md) | What I decided, why, and the datasheet section behind it |
 | [`docs/power_tree.md`](docs/power_tree.md) | Regulators, dividers, limits and the order in which the rails start |
 | [`docs/sheet_specs`](docs/sheet_specs) | One record per schematic sheet with the source of every value |
 | [`docs/layout_plan.md`](docs/layout_plan.md) | The layout plan, with the stack, the widths and the length limits |
@@ -55,9 +56,9 @@ be checked before an order.
 
 ## Notes on the scripts
 
-Some scripts read `docs/ref/xc7a35tftg256pkg.txt`. That is AMD's own package file, so it is not in
-this repository. It can be downloaded from
-[AMD](https://www.xilinx.com/content/dam/xilinx/support/packagefiles/a7packages/xc7a35tftg256pkg.txt).
-The datasheets named in the documents and Murata's simulation models are not included either.
+Some of them read `docs/ref/xc7a35tftg256pkg.txt`. That is AMD's own package file, so I left it out.
+AMD has it for download
+[here](https://www.xilinx.com/content/dam/xilinx/support/packagefiles/a7packages/xc7a35tftg256pkg.txt).
+I also left out the datasheets the documents cite and Murata's simulation models.
 
-The scripts exchange files with Altium through a fixed working folder, `C:\Users\Public\altium_mcp\artix7`.
+The scripts swap files with Altium through a fixed folder, `C:\Users\Public\altium_mcp\artix7`.
